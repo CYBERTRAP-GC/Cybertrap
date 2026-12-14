@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CYBERTRAP – Game Design Document</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light;
+  --paper:#F2F3F0;
+  --surface:#FFFFFF;
+  --ink:#17202C;
+  --muted:#586270;
+  --line:#C8CCD1;
+  --rule:#E1E4E7;
+  --red:#C21F2B;
+  --red-tint:rgba(194,31,43,.10);
+  --blue:#2E5C88;
+  --blue-tint:rgba(46,92,136,.10);
+  --head:"Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body:"Source Serif 4", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --paper:#141A22;
+    --surface:#1B232D;
+    --ink:#E7EAEE;
+    --muted:#9AA4B1;
+    --line:#3A4552;
+    --rule:#28323D;
+    --red:#F0525C;
+    --red-tint:rgba(240,82,92,.16);
+    --blue:#7FAEDC;
+    --blue-tint:rgba(127,174,220,.14);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:2px}
+
+/* Hero : la seule audace de la page */
+.hero{position:relative;overflow:hidden;background:var(--surface);border-bottom:1px solid var(--line)}
+.hero-inner{position:relative;max-width:1180px;margin:0 auto;padding:72px 32px 56px;z-index:1}
+.hero h1{font-family:var(--head);font-stretch:62%;font-weight:800;font-size:clamp(4rem,13vw,10rem);line-height:.86;letter-spacing:-.01em;margin:0;color:var(--red)}
+.hero .subtitle{font-family:var(--head);font-stretch:100%;font-weight:600;font-size:1.25rem;margin:18px 0 0}
+.hero .pitch{max-width:36em;margin:16px 0 0;color:var(--muted)}
+.hero dl{display:flex;flex-wrap:wrap;gap:12px 40px;margin:36px 0 0;font-family:var(--head)}
+.hero dt{font-size:.8rem;color:var(--muted)}
+.hero dd{margin:2px 0 0;font-weight:600;font-size:.95rem}
+.hero svg.ticker{position:absolute;right:0;bottom:0;width:62%;height:100%;z-index:0}
+.ticker .area{fill:var(--red-tint)}
+.ticker .ln{fill:none;stroke:var(--red);stroke-width:2.5}
+.ticker .dot{fill:var(--red)}
+@media (max-width:720px){.hero svg.ticker{width:100%;opacity:.55}}
+
+/* Mise en page */
+.layout{max-width:1180px;margin:0 auto;padding:48px 32px 96px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px}
+nav.toc{position:sticky;top:24px;align-self:start;font-family:var(--head);font-size:.875rem}
+nav.toc p{font-weight:700;margin:0 0 12px}
+nav.toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+nav.toc li a{display:block;padding:5px 0 5px 14px;text-decoration:none;color:var(--muted);margin-left:-1px;border-left:2px solid transparent}
+nav.toc li a:hover{color:var(--ink);border-left-color:var(--red)}
+main{max-width:46rem}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr;gap:24px;padding-top:32px}
+  nav.toc{position:static}
+  nav.toc ol{columns:2;column-gap:24px}
+}
+
+/* Typographie */
+section{padding-top:8px;margin-bottom:64px;scroll-margin-top:16px}
+h2{font-family:var(--head);font-stretch:75%;font-weight:800;font-size:2.25rem;line-height:1.05;margin:0 0 20px;padding-top:20px;border-top:3px solid var(--ink)}
+h2 .num{display:block;font-stretch:100%;font-weight:600;font-size:.9rem;color:var(--red);margin-bottom:6px}
+h3{font-family:var(--head);font-weight:700;font-size:1.15rem;margin:36px 0 10px}
+p{margin:0 0 14px}
+.lead{font-size:1.2rem;line-height:1.55}
+ul,ol{margin:0 0 16px;padding-left:1.3em}
+li{margin:0 0 6px}
+li > ul{margin-top:6px}
+strong{font-weight:650}
+.todo{font-family:var(--head);font-size:.875rem;color:var(--muted);border:1px dashed var(--line);border-radius:6px;padding:10px 14px;margin:8px 0 16px}
+
+/* Tableaux */
+.tw{overflow-x:auto;margin:12px 0 20px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-family:var(--head);font-size:.9rem;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--rule)}
+th{font-weight:700;background:var(--paper);border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+table.kv td:first-child{width:34%;color:var(--muted);font-weight:500}
+table.kv td:last-child{font-weight:600}
+
+/* Figures */
+figure{margin:24px 0 28px;padding:20px 16px 14px;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-family:var(--head);font-size:.875rem;color:var(--muted);margin-top:10px}
+figcaption strong{color:var(--ink)}
+.d text{font-family:var(--head);fill:var(--ink)}
+.d .q{fill:var(--muted)}
+.d .b{font-weight:600}
+.d .bx{fill:none;stroke:var(--line);stroke-width:1.25}
+.d .acc{fill:var(--blue-tint);stroke:var(--blue);stroke-width:2}
+.d .crit{fill:var(--red-tint);stroke:var(--red);stroke-width:2}
+.d .cn{fill:none;stroke:var(--muted);stroke-width:1.25}
+.d .cn-crit{fill:none;stroke:var(--red);stroke-width:2}
+.d .ah{fill:var(--muted)}
+.d .ah-crit{fill:var(--red)}
+.d .tint{fill:var(--paper);stroke:var(--line);stroke-width:1.25}
+.d .dash{stroke-dasharray:4 3}
+
+/* Liste des USP */
+ol.usp{list-style:none;padding:0;counter-reset:u}
+ol.usp li{counter-increment:u;position:relative;padding-left:2.4em;margin-bottom:12px}
+ol.usp li::before{content:counter(u);position:absolute;left:0;top:-.05em;font-family:var(--head);font-weight:800;font-size:1.35rem;color:var(--red)}
+
+footer{font-family:var(--head);font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+
+@media print{
+  body{background:#fff;font-size:10.5pt}
+  .hero svg.ticker,nav.toc{display:none}
+  .layout{display:block;padding:0 12mm}
+  main{max-width:none}
+  section{break-inside:auto}
+  h2{break-after:avoid}
+  figure,.tw{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="ticker" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true">
+    <path class="area" d="M0 70 L60 64 L110 78 L150 72 L200 96 L230 150 L270 140 L300 200 L340 188 L380 250 L420 238 L460 296 L500 282 L540 330 L600 318 L600 400 L0 400 Z"/>
+    <path class="ln" d="M0 70 L60 64 L110 78 L150 72 L200 96 L230 150 L270 140 L300 200 L340 188 L380 250 L420 238 L460 296 L500 282 L540 330 L600 318"/>
+  </svg>
+  <div class="hero-inner">
+    <h1>CYBER<br>TRAP</h1>
+    <p class="subtitle">Game Design Document · Cellule de crise</p>
+    <p class="pitch">Un serious game de gestion de crise cyber. En solo ou en équipe, les étudiants pilotent l’IT d’un groupe financier coté face à un rançongiciel, pendant que le cours de bourse chute en temps réel.</p>
+    <dl>
+      <div><dt>Plateforme</dt><dd>PC Windows, WebGL en option</dd></div>
+      <div><dt>Public</dt><dd>Étudiants de 18 à 25 ans, PEGI 7</dd></div>
+      <div><dt>Modes</dt><dd>Solo ou équipe de 2 à 5</dd></div>
+      <div><dt>Production</dt><dd>4 mois</dd></div>
+    </dl>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc" aria-label="Sommaire">
+    <p>Sommaire</p>
+    <ol>
+      <li><a href="#one-page">Le GDD en 1 page</a></li>
+      <li><a href="#p1">1. Titre</a></li>
+      <li><a href="#p2">2. Aperçu</a></li>
+      <li><a href="#p3">3. L’expérience</a></li>
+      <li><a href="#p4">4. Déroulement</a></li>
+      <li><a href="#p5">5. Les 3C</a></li>
+      <li><a href="#p6">6. Gameplay</a></li>
+      <li><a href="#p7">7. Monde du jeu</a></li>
+      <li><a href="#p8">8. Mécaniques</a></li>
+      <li><a href="#p9">9. Ennemis et boss</a></li>
+      <li><a href="#p10">10. Rejouabilité</a></li>
+      <li><a href="#p11">11. L’interface</a></li>
+      <li><a href="#annexe">Annexe : production</a></li>
+    </ol>
+  </nav>
+
+  <main>
+
+<!-- ONE PAGE -->
+<section id="one-page">
+  <h2><span class="num">Synthèse</span>Le GDD en 1 page</h2>
+  <p class="lead"><strong>CYBERTRAP</strong> est un serious game de gestion de crise cyber : en solo ou en équipe, les étudiants pilotent l’IT d’un groupe financier coté face à un rançongiciel, pendant que le cours de bourse chute en temps réel.</p>
+
+  <h3>Titre du jeu</h3>
+  <p>CYBERTRAP (titre provisoire). Nom de code interne : <em>Projet Brèche</em>.</p>
+
+  <h3>Plateforme cible</h3>
+  <p>PC (Windows), clavier et souris. Une version web (WebGL) est envisagée pour le déploiement en salle de formation, sous réserve des performances de la vue 3D.</p>
+
+  <h3>Public cible</h3>
+  <ul>
+    <li>Étudiants de 18 à 25 ans en informatique, cybersécurité, réseaux ou management des SI (BTS SIO, BUT R&amp;T, licences pro, écoles d’ingénieurs).</li>
+    <li>PEGI 7 visé : aucun contenu violent ou choquant.</li>
+    <li>Usage encadré par un formateur, en session de 90 à 120 minutes, suivie d’un débriefing.</li>
+  </ul>
+
+  <h3>Thème</h3>
+  <p>Le joueur fait partie de l’équipe IT d’Orséa Capital, une société financière cotée de plusieurs milliers de postes. Le groupe compte quatre sites : le siège à Paris et trois filiales à Istanbul, Londres et Stockholm. Quelques mois plus tôt, la direction générale a fait déployer des agents IA par un prestataire externe. L’un d’eux, mal sécurisé et jamais audité, ouvre une porte dans le réseau. Un attaquant s’y engouffre, installe des keyloggers puis déclenche un cryptolocker, et une demande de rançon tombe. L’équipe doit communiquer, contenir l’attaque, trouver la faille et la refermer avant que la valeur de l’entreprise ne s’effondre.</p>
+
+  <h3>Gameplay</h3>
+  <p>CYBERTRAP est un jeu de simulation et de gestion en temps réel, joué sur quatre écrans métier :</p>
+  <ul>
+    <li>les plateaux de bureaux en 3D, avec un onglet par site ;</li>
+    <li>la topologie réseau, à la manière de Packet Tracer ;</li>
+    <li>le SOC (alertes, journaux, postes) ;</li>
+    <li>la cellule de crise, qui s’ouvre au déclenchement de l’attaque.</li>
+  </ul>
+  <p>Une partie commence en exploitation normale, avec des signaux faibles à repérer. Elle bascule ensuite en crise : il faut détecter, isoler et communiquer, puis remédier. Elle se termine par un débriefing qui rejoue les décisions de l’équipe sur la courbe du cours de bourse. En équipe, chaque joueur tient un rôle et un écran. En solo, le joueur passe de l’un à l’autre, dans un tempo ajusté.</p>
+
+  <h3>Unique Selling Points</h3>
+  <ol class="usp">
+    <li><strong>Une crise complète, de la détection à la sortie de crise</strong>, technique et communication menées en parallèle.</li>
+    <li><strong>Le cours de bourse comme jauge vivante</strong> : chaque minute perdue et chaque mauvais communiqué se lisent à l’écran.</li>
+    <li><strong>Quatre sites, quatre pays</strong> : propagation entre filiales et obligations différentes selon les juridictions.</li>
+    <li><strong>Une menace d’actualité</strong> : un agent IA déployé sans contrôle devient le vecteur d’attaque.</li>
+    <li><strong>Jouable seul ou en cellule de crise de 2 à 5 joueurs</strong>, avec des rôles distincts et un débriefing guidé.</li>
+  </ol>
+
+  <h3>Inspirations</h3>
+  <p>Packet Tracer (lecture du réseau), Papers, Please (pression et décisions sous contrainte), Keep Talking and Nobody Explodes (communication obligatoire entre joueurs), Frostpunk (jauges de crise), Hacknet et Uplink (interfaces de terminal), la série Mr. Robot (ambiance), ainsi que les exercices de crise de l’ANSSI.</p>
+  <p class="todo">Visuels des inspirations à insérer.</p>
+
+  <h3>Compétition</h3>
+  <p>Kaspersky Interactive Protection Simulation (KIPS), Backdoors &amp; Breaches (jeu de cartes d’exercice d’incident), CyberCIEGE et les simulateurs de crise d’Immersive Labs. CYBERTRAP se distingue par la combinaison d’une vue 3D des sites, d’une vraie lecture réseau et SOC, et d’une jauge boursière.</p>
+  <p class="todo">Visuels de la compétition à insérer.</p>
+</section>
+
+<!-- PARTIE 1 -->
+<section id="p1">
+  <h2><span class="num">Partie 1</span>Titre</h2>
+  <p><strong>CYBERTRAP</strong>, sous-titre provisoire <em>Cellule de crise</em>. Le logo reprendra un bandeau d’alerte rouge et une typographie monospace de terminal, pour évoquer à la fois le SOC et l’urgence.</p>
+  <p class="todo">Logo provisoire à insérer.</p>
+  <div class="tw"><table class="kv">
+    <tbody>
+      <tr><td>Plateforme</td><td>PC Windows ; WebGL en option</td></tr>
+      <tr><td>Public</td><td>Étudiants de 18 à 25 ans en informatique et cybersécurité, PEGI 7</td></tr>
+      <tr><td>Contexte d’usage</td><td>Session encadrée de 90 à 120 minutes et débriefing</td></tr>
+      <tr><td>Modes</td><td>Solo ou équipe de 2 à 5 joueurs</td></tr>
+      <tr><td>Durée du projet</td><td>4 mois</td></tr>
+      <tr><td>Date de livraison</td><td>À fixer (fin du 4<sup>e</sup> mois de production)</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- PARTIE 2 -->
+<section id="p2">
+  <h2><span class="num">Partie 2</span>Aperçu</h2>
+  <h3>Résumé de l’histoire</h3>
+  <p><strong>Début.</strong> Orséa Capital, groupe financier coté à Paris, a fait déployer par le prestataire Nexalys plusieurs agents IA en production. L’un d’eux, ARIA, automatise le support interne. Il dispose d’un compte de service trop privilégié, et son interface est accessible sans contrôle suffisant. L’entreprise n’a jamais audité le déploiement. La partie s’ouvre sur une journée ordinaire de l’équipe IT : tickets, maintenance et quelques alertes jugées bénignes.</p>
+  <p><strong>Milieu.</strong> Un attaquant exploite ARIA pour obtenir un premier accès. Il se déplace dans le réseau, installe des keyloggers sur des postes du siège et des filiales, puis récupère des identifiants. Un matin, des postes se chiffrent et une note de rançon apparaît. La cellule de crise s’active. L’équipe doit à la fois contenir la propagation entre sites, informer la direction, les collaborateurs, les régulateurs, la presse et les marchés, et décider de sa position face à la rançon.</p>
+  <p><strong>Fin.</strong> L’équipe identifie ARIA comme point d’entrée, coupe l’accès, réinitialise les identifiants compromis et restaure les systèmes. Elle obtient la sécurisation de l’agent auprès du prestataire. La fin dépend de ses choix : sortie de crise maîtrisée, sortie coûteuse ou crise hors de contrôle. Le cours de bourse final et la chronologie des décisions servent de bilan au débriefing.</p>
+
+  <h3>Résumé du gameplay</h3>
+  <p>C’est un jeu de <strong>simulation et de gestion de crise en temps réel</strong>, sans avatar. Le joueur agit depuis un poste de travail virtuel à quatre écrans : plateaux 3D, réseau, SOC et cellule de crise. Il lit des indices, prend des décisions techniques (isoler, bloquer, réinitialiser, restaurer) et rédige ou choisit les communications.</p>
+  <p>La partie se déroule en cinq actes :</p>
+  <ol>
+    <li><strong>Exploitation normale</strong> : prise en main et signaux faibles.</li>
+    <li><strong>Détection</strong> : les alertes s’accumulent et il faut comprendre ce qui se passe.</li>
+    <li><strong>Crise déclarée</strong> : rançon, ouverture de la cellule de crise et chute du cours.</li>
+    <li><strong>Confinement</strong> : stopper la propagation et identifier l’origine.</li>
+    <li><strong>Remédiation et sortie de crise</strong> : refermer la faille, restaurer et communiquer la reprise.</li>
+  </ol>
+</section>
+
+<!-- PARTIE 3 -->
+<section id="p3">
+  <h2><span class="num">Partie 3</span>L’expérience</h2>
+  <p class="lead">Le joueur doit vivre la <strong>pression d’une cellule de crise réelle</strong> : trop d’informations, pas assez de temps, et des décisions techniques qui ont des conséquences business visibles. Il doit en ressortir avec des réflexes concrets plutôt qu’avec des connaissances théoriques.</p>
+
+  <h3>Objectifs pédagogiques</h3>
+  <p>À l’issue d’une session, l’étudiant sait :</p>
+  <ol>
+    <li>Reconnaître des signaux faibles et qualifier un incident dans un SOC.</li>
+    <li>Appliquer le cycle de réponse à incident : détection, analyse, confinement, éradication, restauration, retour d’expérience (cycle NIST, en cohérence avec les guides de l’ANSSI).</li>
+    <li>Prioriser le confinement (isoler plutôt qu’éteindre, préserver les preuves) et limiter la propagation entre sites.</li>
+    <li>Organiser une cellule de crise : rôles, main courante, registre des décisions.</li>
+    <li>Communiquer en interne et en externe (direction, salariés, clients, presse, marchés, régulateurs) dans les délais.</li>
+    <li>Argumenter une position face à une demande de rançon.</li>
+    <li>Identifier la cause racine, ici un agent IA tiers non audité, et proposer une remédiation durable (moindre privilège, gestion des tiers, revue des accès).</li>
+  </ol>
+
+  <h3>Émotions recherchées</h3>
+  <ul>
+    <li>Calme trompeur, puis inquiétude, en phase 1.</li>
+    <li>Urgence et surcharge au déclenchement de la crise.</li>
+    <li>Sentiment de maîtrise à mesure que la propagation ralentit.</li>
+    <li>Soulagement ou frustration constructive au débriefing.</li>
+  </ul>
+
+  <h3>Comment le jeu renforce l’expérience</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Levier</th><th>Choix de conception</th></tr></thead>
+    <tbody>
+      <tr><td>Gameplay</td><td>Temps réel continu : rien n’attend le joueur, la propagation avance pendant qu’il réfléchit.</td></tr>
+      <tr><td>Caméra</td><td>Vue 3D calme et lisible en temps normal ; postes qui passent au rouge un à un pendant la crise.</td></tr>
+      <tr><td>Contrôles</td><td>Clavier et souris de bureau, pour reproduire les gestes d’un poste d’administrateur.</td></tr>
+      <tr><td>Graphisme</td><td>Style épuré, sobre et corporate ; la palette bascule vers le rouge quand la crise est déclarée.</td></tr>
+      <tr><td>Son</td><td>Ambiance d’open space, puis notifications SOC, sonneries de téléphone et musique de tension progressive.</td></tr>
+      <tr><td>Cinématiques</td><td>Courtes séquences : note de rançon, flash info, appel de la DG.</td></tr>
+      <tr><td>Interface</td><td>Bandeau boursier permanent en haut de l’écran et horloge de crise.</td></tr>
+      <tr><td>Communication</td><td>En équipe, les informations sont réparties entre les écrans, ce qui oblige les joueurs à se parler.</td></tr>
+      <tr><td>Débriefing</td><td>Rejeu chronologique des décisions, superposé à la courbe de l’action.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- PARTIE 4 -->
+<section id="p4">
+  <h2><span class="num">Partie 4</span>Déroulement</h2>
+  <p class="lead"><strong>En une phrase :</strong> on incarne l’équipe IT d’Orséa Capital, depuis un poste à quatre écrans, et l’enjeu est de sauver le système d’information et la valeur boursière du groupe.</p>
+
+  <h3>Principaux challenges</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Challenge</th><th>Comment le surmonter</th><th>Récompense</th></tr></thead>
+    <tbody>
+      <tr><td>Repérer les signaux faibles</td><td>Corréler les alertes SOC avec le trafic réseau</td><td>Détection précoce : la crise démarre avec moins de postes touchés</td></tr>
+      <tr><td>Stopper la propagation</td><td>Isoler postes, VLAN et liens inter-sites ; bloquer les flux suspects</td><td>Le compteur de postes chiffrés ralentit ; le cours se stabilise</td></tr>
+      <tr><td>Identifier l’origine</td><td>Collecter des indices (IOC) et remonter jusqu’à l’agent ARIA</td><td>Débloque les actions de remédiation</td></tr>
+      <tr><td>Communiquer</td><td>Choisir et envoyer les bons messages, aux bonnes cibles, dans les délais</td><td>Remontée de la confiance et du cours</td></tr>
+      <tr><td>Décider face à la rançon</td><td>Arbitrer avec la direction, en s’appuyant sur les sauvegardes et les recommandations officielles</td><td>Évite une sanction réputationnelle et réglementaire</td></tr>
+      <tr><td>Remédier</td><td>Couper et sécuriser l’agent, réinitialiser les identifiants, restaurer depuis des sauvegardes saines</td><td>Sortie de crise et score final</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Environnements traversés</h3>
+  <p>Les quatre sites (Paris, Istanbul, Londres, Stockholm) ont chacun leur plateau 3D et leur segment réseau. Le gameplay change selon le site :</p>
+  <ul>
+    <li>Paris concentre les serveurs critiques et la direction.</li>
+    <li>Londres et Stockholm imposent leurs propres obligations de notification.</li>
+    <li>Istanbul a un décalage horaire, ce qui veut dire moins d’équipes sur place au début de la crise.</li>
+  </ul>
+
+  <h3>Progression</h3>
+  <p>Il n’y a pas d’XP de personnage : la progression est <strong>scénaristique et par actes</strong>. Chaque acte débloque des outils et des écrans : l’écran de cellule de crise s’ouvre à l’acte 3, les actions de remédiation après identification de la cause. Entre les sessions, le formateur débloque des niveaux de difficulté et des variantes de scénario.</p>
+
+  <h3>Lien avec l’histoire</h3>
+  <p>Les moments clés jouent le rôle de « boss » narratifs : la note de rançon, l’appel du DG, la question d’un journaliste, la réunion de crise avec la direction et l’échange avec le prestataire Nexalys. Pour franchir chaque étape, l’équipe doit avoir les bonnes informations au bon moment.</p>
+
+  <h3>Conditions de victoire et de défaite</h3>
+  <ul>
+    <li><strong>Victoire</strong> : la faille est refermée, la propagation stoppée et les systèmes critiques restaurés avant la fin du temps imparti. La note dépend du cours final, du nombre de postes perdus, des délais de notification respectés et de la qualité de la communication.</li>
+    <li><strong>Défaite</strong> : le cours passe sous un seuil critique (par exemple −40 %), le siège est entièrement chiffré, ou une fuite massive de données est rendue publique. La partie ne s’arrête pas net : elle passe directement au débriefing, qui explique ce qui a mené à l’échec.</li>
+    <li><strong>Payer la rançon</strong> n’entraîne pas de défaite automatique. En revanche, ce choix a des conséquences : aucune garantie de déchiffrement, coût réputationnel et réglementaire, et il est analysé au débriefing.</li>
+  </ul>
+</section>
+
+<!-- PARTIE 5 -->
+<section id="p5">
+  <h2><span class="num">Partie 5</span>Les 3C</h2>
+  <h3>Caméra</h3>
+  <p>La caméra dépend de l’écran actif :</p>
+  <ul>
+    <li><strong>Plateaux 3D</strong> : vue isométrique en 3/4 plongeant, à distance moyenne, avec un plateau entier visible. Le joueur peut faire pivoter la vue de 90° et zoomer jusqu’au poste. Un onglet par site ; changer d’onglet téléporte la caméra sur le plateau choisi.</li>
+    <li><strong>Réseau</strong> : vue 2D de dessus, défilable et zoomable, du groupe entier jusqu’au détail d’un VLAN.</li>
+    <li><strong>SOC et cellule de crise</strong> : interfaces 2D fixes, sans caméra.</li>
+  </ul>
+  <p>Pendant la crise, la caméra 3D peut se recentrer automatiquement sur un événement majeur, comme un poste qui se chiffre devant un salarié. Le joueur peut désactiver ce recentrage.</p>
+
+  <h3>Personnage</h3>
+  <p>Le joueur n’a pas d’avatar visible : <strong>il incarne un rôle</strong> dans l’équipe IT. Chaque rôle a son écran principal et ses actions propres.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Rôle</th><th>Écran principal</th><th>Actions spécifiques</th></tr></thead>
+    <tbody>
+      <tr><td>Responsable de crise (RSSI)</td><td>Cellule de crise</td><td>Déclarer la crise, arbitrer, valider les décisions, gérer la rançon</td></tr>
+      <tr><td>Analyste SOC</td><td>SOC</td><td>Qualifier les alertes, collecter les IOC, remonter à la source</td></tr>
+      <tr><td>Administrateur réseau</td><td>Réseau</td><td>Isoler, segmenter, bloquer les flux, couper les liens inter-sites</td></tr>
+      <tr><td>Administrateur systèmes</td><td>Plateaux 3D</td><td>Agir sur les postes et les serveurs, réinitialiser les comptes, restaurer</td></tr>
+      <tr><td>Responsable communication</td><td>Cellule de crise</td><td>Rédiger et envoyer les communications internes et externes</td></tr>
+    </tbody>
+  </table></div>
+  <p>En solo, le joueur cumule tous les rôles. Les personnages non joueurs (DG, DSI, juriste, prestataire, salariés) forment la galerie d’interlocuteurs ; chacun a une fiche de type « dossier » avec sa personnalité et ses réactions.</p>
+  <p class="todo">Concept arts des PNJ à insérer.</p>
+
+  <h3>Contrôles</h3>
+  <p>Clavier et souris :</p>
+  <ul>
+    <li>clic gauche pour sélectionner ;</li>
+    <li>clic droit pour le menu contextuel d’actions sur un poste ou un équipement ;</li>
+    <li>molette pour zoomer ;</li>
+    <li>touches 1 à 4 pour changer d’écran ;</li>
+    <li>Tab pour passer d’un site à l’autre ;</li>
+    <li>un champ de commande simplifié dans l’écran réseau, pour les joueurs avancés.</li>
+  </ul>
+  <p class="todo">Schéma des contrôles à insérer.</p>
+</section>
+
+<!-- PARTIE 6 -->
+<section id="p6">
+  <h2><span class="num">Partie 6</span>Gameplay</h2>
+  <p>Le jeu mêle trois genres : <strong>simulation de gestion en temps réel</strong> (réseau, postes, ressources), <strong>enquête</strong> (corréler des indices dans le SOC) et <strong>dialogue à choix</strong> (communications et négociations).</p>
+
+  <h3>Boucles OCR</h3>
+  <figure>
+    <svg class="d" viewBox="0 44 760 306" role="img" aria-label="Boucles OCR micro et macro">
+      <defs>
+        <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker>
+      </defs>
+      <text class="q b" x="36" y="66" font-size="11.5">Boucle micro · quelques minutes</text>
+      <text class="q b" x="36" y="218" font-size="11.5">Boucle macro · un acte</text>
+      <g>
+        <path class="cn" d="M236 110H280" marker-end="url(#a1)"/>
+        <path class="cn" d="M480 110H524" marker-end="url(#a1)"/>
+        <path class="cn" d="M624 138V162H136V138" marker-end="url(#a1)"/>
+        <path class="cn" d="M236 262H280" marker-end="url(#a1)"/>
+        <path class="cn" d="M480 262H524" marker-end="url(#a1)"/>
+        <path class="cn" d="M624 290V314H136V290" marker-end="url(#a1)"/>
+      </g>
+      <rect class="bx" x="36" y="82" width="200" height="56" rx="8"/>
+      <text class="b" x="136" y="106" text-anchor="middle" font-size="13">Objectif</text>
+      <text class="q" x="136" y="126" text-anchor="middle" font-size="11.5">Traiter une alerte</text>
+      <rect class="bx" x="280" y="82" width="200" height="56" rx="8"/>
+      <text class="b" x="380" y="106" text-anchor="middle" font-size="13">Challenge</text>
+      <text class="q" x="380" y="126" text-anchor="middle" font-size="11.5">Indices noyés dans le bruit</text>
+      <rect class="bx" x="524" y="82" width="200" height="56" rx="8"/>
+      <text class="b" x="624" y="106" text-anchor="middle" font-size="13">Récompense</text>
+      <text class="q" x="624" y="126" text-anchor="middle" font-size="11.5">Propagation freinée, IOC</text>
+      <rect class="bx" x="36" y="234" width="200" height="56" rx="8"/>
+      <text class="b" x="136" y="258" text-anchor="middle" font-size="13">Objectif</text>
+      <text class="q" x="136" y="278" text-anchor="middle" font-size="11.5">Contenir, puis remédier</text>
+      <rect class="bx" x="280" y="234" width="200" height="56" rx="8"/>
+      <text class="b" x="380" y="258" text-anchor="middle" font-size="13">Challenge</text>
+      <text class="q" x="380" y="278" text-anchor="middle" font-size="11.5">Minuteurs, PNJ, attaquant</text>
+      <rect class="acc" x="524" y="234" width="200" height="56" rx="8"/>
+      <text class="b" x="624" y="258" text-anchor="middle" font-size="13">Récompense</text>
+      <text x="624" y="278" text-anchor="middle" font-size="11.5">Cours qui remonte, outils</text>
+      <text class="q" x="380" y="180" text-anchor="middle" font-size="11.5">nouvelle alerte, nouvel indice</text>
+      <text class="q" x="380" y="332" text-anchor="middle" font-size="11.5">acte suivant</text>
+    </svg>
+    <figcaption><strong>Les boucles courtes font avancer l’acte, qui se paie en cours de bourse.</strong> La boucle micro tourne sur chaque écran ; la somme des boucles micro fait progresser l’acte en cours.</figcaption>
+  </figure>
+
+  <div class="tw"><table>
+    <thead><tr><th>Écran</th><th>Objectif</th><th>Challenge</th><th>Récompense</th></tr></thead>
+    <tbody>
+      <tr><td>Plateaux 3D</td><td>Agir sur les postes touchés</td><td>Repérer les bons postes parmi des milliers, sur 4 sites</td><td>Postes sauvés, salariés rassurés</td></tr>
+      <tr><td>Réseau</td><td>Couper les chemins de propagation</td><td>Isoler sans arrêter toute l’activité</td><td>Propagation stoppée, activité préservée</td></tr>
+      <tr><td>SOC</td><td>Qualifier les alertes et remonter à la source</td><td>Faux positifs, journaux volumineux</td><td>IOC collectés, cause racine identifiée</td></tr>
+      <tr><td>Cellule de crise</td><td>Informer et décider dans les délais</td><td>Messages contradictoires, pression des PNJ</td><td>Confiance et cours en hausse</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Scènes clés</h3>
+  <ol>
+    <li><strong>Le premier signal</strong> : une alerte SOC banale, liée à ARIA, que le joueur peut ignorer ou creuser. C’est elle qui décide de l’avance qu’il aura sur l’attaque.</li>
+    <li><strong>La note de rançon</strong> : l’écran de cellule de crise s’ouvre et la palette bascule au rouge.</li>
+    <li><strong>La propagation inter-sites</strong> : un poste de Londres se chiffre et il faut choisir entre couper le lien VPN et laisser une filiale opérationnelle.</li>
+    <li><strong>La découverte d’ARIA</strong> : les journaux de l’agent révèlent ses actions anormales. C’est le retournement de l’enquête.</li>
+    <li><strong>Le point presse</strong> : une communication publique qui fait bouger le cours en direct.</li>
+  </ol>
+
+  <h3>Développement des USP</h3>
+  <ul>
+    <li><strong>Crise complète</strong> : les cinq actes couvrent tout le cycle de réponse à incident, du signal faible au retour d’expérience.</li>
+    <li><strong>Jauge boursière</strong> : le cours réagit à chaque événement et reste visible en permanence ; au débriefing, sa courbe est annotée avec les décisions.</li>
+    <li><strong>Quatre sites</strong> : chaque filiale a son segment réseau, ses horaires et son régulateur, ce qui crée des dilemmes de priorité.</li>
+    <li><strong>Agent IA comme vecteur</strong> : la cause racine est un problème de gouvernance (prestataire non audité, privilèges excessifs) et pas seulement une faille technique.</li>
+    <li><strong>Solo ou équipe</strong> : en équipe, les informations sont réparties entre les écrans, ce qui force la coordination.</li>
+  </ul>
+</section>
+
+<!-- PARTIE 7 -->
+<section id="p7">
+  <h2><span class="num">Partie 7</span>Monde du jeu</h2>
+  <p>Le monde se compose de <strong>quatre sites reliés au siège par VPN</strong>, vus à travers quatre écrans métier. Le joueur ne se déplace pas physiquement : il change d’onglet (site) ou d’écran (métier).</p>
+
+  <h3>Les sites</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Site</th><th>Ambiance</th><th>Lien avec l’histoire</th><th>Gameplay propre</th></tr></thead>
+    <tbody>
+      <tr><td>Paris (siège)</td><td>Open space moderne, étage de direction vitré</td><td>Héberge ARIA, les serveurs critiques et la DG</td><td>Chiffrement du siège = défaite ; pression directe du DG</td></tr>
+      <tr><td>Londres</td><td>Salle de marchés dense, écrans partout</td><td>Activité la plus sensible pour la bourse</td><td>Une interruption y fait chuter le cours plus vite</td></tr>
+      <tr><td>Stockholm</td><td>Bureaux clairs et calmes, peu de personnel</td><td>Filiale récente, sauvegardes d’état incertain</td><td>La restauration peut y échouer si les sauvegardes sont touchées</td></tr>
+      <tr><td>Istanbul</td><td>Bureaux en début de journée, équipe réduite</td><td>Fuseau horaire différent</td><td>Actions plus lentes au début de la crise faute de personnel</td></tr>
+    </tbody>
+  </table></div>
+  <p class="todo">Concept arts des plateaux à insérer.</p>
+
+  <h3>Les écrans</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Écran</th><th>Ce qu’on y trouve</th><th>Ambiance</th></tr></thead>
+    <tbody>
+      <tr><td>Plateaux 3D</td><td>Postes et serveurs colorés par état (sain, suspect, infecté, chiffré, isolé), salariés qui réagissent</td><td>Vivant, puis gagné par le rouge</td></tr>
+      <tr><td>Réseau</td><td>Topologie façon Packet Tracer : routeurs, pare-feux, VLAN, liens VPN, flux animés</td><td>Technique, lisible</td></tr>
+      <tr><td>SOC</td><td>Fil d’alertes, journaux, fiche poste, dossier d’enquête</td><td>Sombre, dense, notifications sonores</td></tr>
+      <tr><td>Cellule de crise</td><td>Main courante, registre des décisions, boîte de communications, parties prenantes, cours de bourse</td><td>Sobre, chronométré ; verrouillé jusqu’à la rançon</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Musique</h3>
+  <p>Ambiance d’open space sans musique au départ, puis nappe électronique de tension à la détection. Rythme plus soutenu pendant la crise, et thème apaisé à la sortie de crise.</p>
+
+  <h3>Navigation</h3>
+  <figure>
+    <svg class="d" viewBox="0 40 760 380" role="img" aria-label="Carte des sites : trois filiales reliées au siège par VPN, attaque entrant par ARIA">
+      <defs>
+        <marker id="a2c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="ah-crit" d="M0 0L10 5L0 10z"/></marker>
+      </defs>
+      <path class="cn" d="M270 200H220"/>
+      <path class="cn" d="M490 200H540"/>
+      <path class="cn" d="M380 260V320"/>
+      <text class="q" x="245" y="192" text-anchor="middle" font-size="11.5">VPN</text>
+      <text class="q" x="515" y="192" text-anchor="middle" font-size="11.5">VPN</text>
+      <text class="q" x="390" y="294" font-size="11.5">VPN</text>
+      <rect class="crit" x="360" y="52" width="180" height="40" rx="8"/>
+      <text class="b" x="450" y="76" text-anchor="middle" font-size="13">Attaquant Sable Noir</text>
+      <path class="cn-crit" d="M450 92V204" marker-end="url(#a2c)"/>
+      <text class="q" x="462" y="124" font-size="11.5">accès par l’API d’ARIA</text>
+      <rect class="bx" x="270" y="140" width="220" height="120" rx="8"/>
+      <text class="b" x="286" y="166" font-size="13">Paris · siège</text>
+      <text class="q" x="286" y="186" font-size="11.5">Serveurs, AD, direction</text>
+      <rect class="crit" x="300" y="204" width="160" height="40" rx="8"/>
+      <text class="b" x="380" y="228" text-anchor="middle" font-size="13">Agent IA ARIA</text>
+      <rect class="bx" x="24" y="164" width="196" height="72" rx="8"/>
+      <text class="b" x="122" y="194" text-anchor="middle" font-size="13">Londres</text>
+      <text class="q" x="122" y="214" text-anchor="middle" font-size="11.5">Filiale · Royaume-Uni</text>
+      <rect class="bx" x="540" y="164" width="196" height="72" rx="8"/>
+      <text class="b" x="638" y="194" text-anchor="middle" font-size="13">Stockholm</text>
+      <text class="q" x="638" y="214" text-anchor="middle" font-size="11.5">Filiale · Suède</text>
+      <rect class="bx" x="282" y="320" width="196" height="72" rx="8"/>
+      <text class="b" x="380" y="350" text-anchor="middle" font-size="13">Istanbul</text>
+      <text class="q" x="380" y="370" text-anchor="middle" font-size="11.5">Filiale · décalage horaire</text>
+    </svg>
+    <figcaption><strong>Les filiales passent par le siège, où ARIA ouvre la porte.</strong> Le joueur passe d’un site à l’autre par onglets ; la propagation suit les liens VPN, qui sont aussi les points de coupure possibles.</figcaption>
+  </figure>
+</section>
+
+<!-- PARTIE 8 -->
+<section id="p8">
+  <h2><span class="num">Partie 8</span>Mécaniques de gameplay</h2>
+  <p>Toutes les mécaniques s’appliquent à des objets métier : postes, serveurs, équipements réseau, comptes et messages.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Catégorie</th><th>Éléments</th><th>Effet</th></tr></thead>
+    <tbody>
+      <tr><td>Mécaniques</td><td>Isoler un poste ; isoler un VLAN ; couper un lien inter-sites ; bloquer une IP ou un port ; désactiver un compte ; réinitialiser des identifiants ; faire une capture forensique ; restaurer depuis sauvegarde ; couper ou reconfigurer l’agent ARIA</td><td>Les actions de base du joueur ; chacune prend du temps et peut gêner l’activité (un site isolé ne produit plus)</td></tr>
+      <tr><td>Dangers</td><td>Propagation du cryptolocker ; keyloggers qui capturent des identifiants ; sauvegardes en ligne chiffrées ; fuite de données ; rumeurs sur les réseaux sociaux ; délais réglementaires qui expirent</td><td>Sans IA : des règles et des minuteurs qui font monter la pression</td></tr>
+      <tr><td>Collectibles</td><td>Indices de compromission (IOC) : IP, hash, comptes suspects, journaux d’ARIA</td><td>Rangés dans le dossier d’enquête ; sans effet immédiat, mais nécessaires pour identifier la cause racine et évalués au débriefing</td></tr>
+      <tr><td>Power-ups</td><td>Playbook de réponse à incident ; appel à un prestataire de réponse à incident ; sauvegardes hors ligne ; cyber-assurance ; renfort d’équipe</td><td>Effet immédiat : accélèrent une action, débloquent une option ou réduisent une pénalité ; ressources limitées</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Économie</h3>
+  <p>Trois ressources structurent la partie :</p>
+  <ul>
+    <li><strong>La valeur boursière</strong> est la jauge principale et sert de score. Elle baisse en continu pendant la crise, et plus vite à chaque mauvais événement : propagation, fuite, communication absente ou maladroite, notification en retard. Elle remonte avec les bonnes décisions.</li>
+    <li><strong>Le temps</strong> : chaque action a une durée, et les joueurs et équipes disponibles sont limités.</li>
+    <li><strong>Le budget de crise</strong> : il paie les power-ups (prestataires, renforts) et force à arbitrer.</li>
+  </ul>
+  <p>Il n’y a pas d’achat au sens marchand : dépenser du budget est une décision de crise comme une autre, tracée dans le registre des décisions.</p>
+</section>
+
+<!-- PARTIE 9 -->
+<section id="p9">
+  <h2><span class="num">Partie 9</span>Ennemis et boss</h2>
+  <p>Les ennemis sont les éléments dotés d’un comportement adaptatif. Dans un serious game de crise, ce sont des menaces techniques et des interlocuteurs sous pression.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Ennemi</th><th>Environnement</th><th>Challenge</th><th>Comment le surmonter</th></tr></thead>
+    <tbody>
+      <tr><td>L’attaquant (groupe fictif <em>Sable Noir</em>)</td><td>Réseau, tous les sites</td><td>S’adapte au joueur : si un chemin est bloqué, il en cherche un autre ; relance une pression si la rançon est ignorée</td><td>Couper ses accès, réinitialiser les comptes volés, fermer la porte d’entrée</td></tr>
+      <tr><td>Le cryptolocker</td><td>Postes et serveurs</td><td>Se propage de poste en poste et de site en site</td><td>Isolement rapide et segmentation</td></tr>
+      <tr><td>Les keyloggers</td><td>Postes</td><td>Fournissent de nouveaux identifiants à l’attaquant, ce qui le fait revenir</td><td>Repérer les postes infectés, nettoyer et réinitialiser</td></tr>
+      <tr><td>L’agent IA ARIA compromis</td><td>Réseau et SOC</td><td>Comportement légitime en apparence ; ses actions sont noyées dans le bruit</td><td>Analyse de ses journaux et de ses privilèges</td></tr>
+      <tr><td>Parties prenantes sous pression : DG, journalistes, salariés, clients</td><td>Cellule de crise</td><td>Exigent des réponses rapides, réagissent mal aux silences et aux contradictions</td><td>Communication claire, cohérente et dans les délais</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Boss</h3>
+  <ol>
+    <li><strong>La note de rançon</strong> : un ultimatum chronométré et une négociation possible. L’enjeu est de tenir une position argumentée.</li>
+    <li><strong>La réunion avec la direction</strong> : le DG veut payer pour redémarrer vite. L’équipe doit convaincre avec des faits (sauvegardes saines, périmètre, risques).</li>
+    <li><strong>Le point presse et marchés</strong> : à cause de la cotation, il faut une information du marché maîtrisée. Un communiqué raté fait plonger le cours.</li>
+    <li><strong>Le prestataire Nexalys</strong> : il minimise sa responsabilité. L’équipe doit obtenir les accès et la correction de l’agent.</li>
+  </ol>
+  <p>Chaque boss surmonté rapporte un regain de valeur boursière et débloque l’étape suivante.</p>
+  <p class="todo">Concept arts des PNJ à insérer.</p>
+</section>
+
+<!-- PARTIE 10 -->
+<section id="p10">
+  <h2><span class="num">Partie 10</span>Rejouabilité</h2>
+  <p>On rejoue pour mieux faire et pour tester d’autres stratégies, c’est le principe de l’apprentissage par l’erreur.</p>
+  <ul>
+    <li><strong>Variables de scénario</strong> : le site du premier poste infecté, l’heure de déclenchement, l’état des sauvegardes et les postes porteurs de keyloggers sont tirés au sort à chaque partie.</li>
+    <li><strong>Niveaux de difficulté</strong> :
+      <ul>
+        <li><em>Découverte</em> : indices guidés, propagation lente.</li>
+        <li><em>Standard</em>.</li>
+        <li><em>Expert</em> : attaquant plus agressif, informations partielles, délais réglementaires stricts.</li>
+      </ul>
+    </li>
+    <li><strong>Rotation des rôles</strong> en équipe, pour faire vivre chaque métier.</li>
+    <li><strong>Score et classement</strong> de session, pour comparer les équipes d’une même promotion.</li>
+    <li><strong>Mode formateur</strong> : le formateur injecte des événements en direct (fuite dans la presse, panne d’une sauvegarde, appel d’un régulateur).</li>
+    <li><strong>Contenus futurs</strong> (hors périmètre des 4 mois) : autres vecteurs d’attaque (hameçonnage, chaîne d’approvisionnement logicielle), autres secteurs (santé, industrie).</li>
+  </ul>
+</section>
+
+<!-- PARTIE 11 -->
+<section id="p11">
+  <h2><span class="num">Partie 11</span>L’interface</h2>
+  <p>Le joueur découvre d’abord un <strong>écran titre sobre</strong> : le logo CYBERTRAP sur fond d’open space nocturne, avec un écran de veille qui affiche le cours d’Orséa. Les menus reprennent l’esthétique d’un poste d’administration (police monospace, fenêtres d’OS), pour mettre le joueur dans la peau de l’équipe IT dès le départ.</p>
+
+  <h3>Pendant la partie</h3>
+  <ul>
+    <li><strong>Bandeau supérieur permanent</strong> : cours de bourse et variation, horloge de crise, acte en cours.</li>
+    <li><strong>Barre d’écrans</strong> (touches 1 à 4) ; l’écran de cellule de crise reste grisé et cadenassé jusqu’à la rançon.</li>
+    <li><strong>Notifications</strong> cliquables qui mènent à l’écran concerné.</li>
+    <li><strong>Panneau contextuel</strong> d’actions sur l’objet sélectionné (poste, lien, compte, message).</li>
+  </ul>
+
+  <h3>Navigation</h3>
+  <figure>
+    <svg class="d" viewBox="0 44 760 290" role="img" aria-label="Flowchart de navigation, de l’écran titre au débriefing">
+      <defs>
+        <marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker>
+      </defs>
+      <path class="cn" d="M174 110H204" marker-end="url(#a3)"/>
+      <path class="cn" d="M354 110H384" marker-end="url(#a3)"/>
+      <path class="cn" d="M534 110H564" marker-end="url(#a3)"/>
+      <path class="cn" d="M279 86V66H639V86" marker-end="url(#a3)"/>
+      <path class="cn" d="M639 134V160H520V190" marker-end="url(#a3)"/>
+      <path class="cn" d="M584 274H598" marker-end="url(#a3)"/>
+      <text class="q" x="459" y="58" text-anchor="middle" font-size="11.5">solo</text>
+      <text class="q" x="369" y="152" text-anchor="middle" font-size="11.5">équipe</text>
+      <rect class="bx" x="24" y="86" width="150" height="48" rx="8"/>
+      <text class="b" x="99" y="114" text-anchor="middle" font-size="13">Écran titre</text>
+      <rect class="bx" x="204" y="86" width="150" height="48" rx="8"/>
+      <text class="b" x="279" y="114" text-anchor="middle" font-size="13">Choix du mode</text>
+      <rect class="bx" x="384" y="86" width="150" height="48" rx="8"/>
+      <text class="b" x="459" y="114" text-anchor="middle" font-size="13">Salon et rôles</text>
+      <rect class="bx" x="564" y="86" width="150" height="48" rx="8"/>
+      <text class="b" x="639" y="114" text-anchor="middle" font-size="13">Briefing</text>
+      <rect class="acc" x="24" y="190" width="560" height="128" rx="8" style="fill-opacity:.6"/>
+      <text class="b" x="40" y="218" font-size="13">Partie · quatre écrans, touches 1 à 4, bandeau boursier permanent</text>
+      <rect class="bx" x="40" y="246" width="124" height="56" rx="8"/>
+      <rect class="bx" x="178" y="246" width="124" height="56" rx="8"/>
+      <rect class="bx" x="316" y="246" width="124" height="56" rx="8"/>
+      <rect class="bx dash" x="454" y="246" width="124" height="56" rx="8"/>
+      <text class="b" x="102" y="278" text-anchor="middle" font-size="13">Plateaux 3D</text>
+      <text class="b" x="240" y="278" text-anchor="middle" font-size="13">Réseau</text>
+      <text class="b" x="378" y="278" text-anchor="middle" font-size="13">SOC</text>
+      <text class="b" x="516" y="270" text-anchor="middle" font-size="12">Cellule de crise</text>
+      <text class="q" x="516" y="288" text-anchor="middle" font-size="11">après la rançon</text>
+      <rect class="bx" x="598" y="246" width="136" height="56" rx="8"/>
+      <text class="b" x="666" y="270" text-anchor="middle" font-size="13">Débriefing</text>
+      <text class="q" x="666" y="288" text-anchor="middle" font-size="11.5">puis retour au titre</text>
+    </svg>
+    <figcaption><strong>Du titre au débriefing, le mode solo saute le salon.</strong> Depuis l’écran titre, on accède aussi aux options (son, accessibilité, langue) et, pour le formateur, au tableau de bord de session (suivi des équipes, injection d’événements, export des résultats).</figcaption>
+  </figure>
+</section>
+
+<!-- ANNEXE -->
+<section id="annexe">
+  <h2><span class="num">Annexe</span>Périmètre de production sur 4 mois</h2>
+  <p class="lead">En 4 mois, la priorité est un <strong>scénario unique, complet et rejouable en solo</strong>, puis le mode équipe. Tout le reste est optionnel.</p>
+
+  <figure>
+    <svg class="d" viewBox="0 44 760 208" role="img" aria-label="Planning de production sur quatre mois avec quatre jalons">
+      <rect class="bx" x="24" y="60" width="166" height="136" rx="8"/>
+      <rect class="bx" x="206" y="60" width="166" height="136" rx="8"/>
+      <rect class="bx" x="388" y="60" width="166" height="136" rx="8"/>
+      <rect class="bx" x="570" y="60" width="166" height="136" rx="8"/>
+      <text class="q" x="36" y="82" font-size="11.5">Mois 1</text>
+      <text class="b" x="36" y="102" font-size="13">Préproduction</text>
+      <text x="36" y="130" font-size="11.5">GDD et maquettes UI</text>
+      <text x="36" y="148" font-size="11.5">Prototype réseau + SOC</text>
+      <text x="36" y="166" font-size="11.5">Moteur de propagation</text>
+      <text class="q" x="218" y="82" font-size="11.5">Mois 2</text>
+      <text class="b" x="218" y="102" font-size="13">Production du cœur</text>
+      <text x="218" y="130" font-size="11.5">Plateaux 3D (4 sites)</text>
+      <text x="218" y="148" font-size="11.5">Écrans réseau et SOC</text>
+      <text x="218" y="166" font-size="11.5">Scénario actes 1 et 2</text>
+      <text class="q" x="400" y="82" font-size="11.5">Mois 3</text>
+      <text class="b" x="400" y="102" font-size="13">Crise et équipe</text>
+      <text x="400" y="130" font-size="11.5">Cellule de crise</text>
+      <text x="400" y="148" font-size="11.5">Comms, jauge boursière</text>
+      <text x="400" y="166" font-size="11.5">Mode équipe en réseau</text>
+      <text class="q" x="582" y="82" font-size="11.5">Mois 4</text>
+      <text class="b" x="582" y="102" font-size="13">Tests et finition</text>
+      <text x="582" y="130" font-size="11.5">Playtests étudiants</text>
+      <text x="582" y="148" font-size="11.5">Débriefing</text>
+      <text x="582" y="166" font-size="11.5">Équilibrage, bugs</text>
+      <path class="tint" d="M198 187l9 9l-9 9l-9 -9z"/>
+      <path class="tint" d="M380 187l9 9l-9 9l-9 -9z"/>
+      <path class="tint" d="M562 187l9 9l-9 9l-9 -9z"/>
+      <path class="acc" d="M736 187l9 9l-9 9l-9 -9z" style="fill:var(--blue)"/>
+      <text class="q" x="198" y="230" text-anchor="middle" font-size="11.5">Vertical slice validée</text>
+      <text class="q" x="380" y="230" text-anchor="middle" font-size="11.5">Alpha jouable en solo</text>
+      <text class="q" x="562" y="230" text-anchor="middle" font-size="11.5">Bêta complète</text>
+      <text class="b" x="736" y="230" text-anchor="end" font-size="11.5">Livraison</text>
+    </svg>
+    <figcaption><strong>Quatre mois, quatre jalons : un cœur jouable dès la fin du mois 2.</strong></figcaption>
+  </figure>
+
+  <h3>Périmètre</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Indispensable</th><th>Souhaitable</th><th>Hors périmètre</th></tr></thead>
+    <tbody>
+      <tr><td>Scénario ARIA complet en 5 actes</td><td>Mode équipe en réseau</td><td>Autres vecteurs d’attaque</td></tr>
+      <tr><td>Quatre écrans et quatre sites</td><td>Niveaux de difficulté</td><td>Autres secteurs d’activité</td></tr>
+      <tr><td>Jauge boursière et conditions de fin</td><td>Mode formateur (injections en direct)</td><td>Version mobile</td></tr>
+      <tr><td>Mode solo</td><td>Version WebGL</td><td>Doublage voix</td></tr>
+      <tr><td>Débriefing avec chronologie des décisions</td><td>Classement de session</td><td></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Risques et questions ouvertes</h3>
+  <ul>
+    <li><strong>Moteur</strong> : Unity est l’hypothèse de travail (vue 3D et interfaces 2D dans le même projet). À confirmer.</li>
+    <li><strong>Mode équipe</strong> : le multijoueur en réseau est le plus gros risque de planning. En repli, on peut le jouer à plusieurs sur un seul poste, avec un écran par joueur.</li>
+    <li><strong>Taille de l’équipe de développement</strong> : non précisée ; le planning ci-dessus suppose une petite équipe dédiée.</li>
+    <li><strong>Contenu réglementaire</strong> : les délais et obligations de notification par pays (France, Royaume-Uni, Suède, Turquie) et pour le secteur financier sont à valider par un expert cyber avant l’intégration.</li>
+    <li><strong>Intégration pédagogique</strong> : le format d’export des résultats (PDF, tableur, LMS) est à définir avec l’équipe pédagogique.</li>
+  </ul>
+</section>
+
+<footer>CYBERTRAP – Game Design Document, version du 9 novembre 2026.</footer>
+
+  </main>
+</div>
+</body>
+</html>

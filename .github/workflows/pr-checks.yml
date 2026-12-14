@@ -1,0 +1,107 @@
+name: PR checks
+
+# Cheap checks, no Unity. They re-run when the title, the labels or the code change,
+# so the status of each check always matches the PR as it is now.
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, edited, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  pr-title:
+    name: PR title (Conventional Commits)
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    steps:
+      - uses: amannn/action-semantic-pull-request@v5
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          types: |
+            feat
+            fix
+            docs
+            style
+            refactor
+            perf
+            test
+            build
+            ci
+            chore
+            revert
+          scopes: |
+            core
+            sim
+            scenario
+            eco
+            floors
+            netmap
+            soc
+            crisis
+            ui
+            debrief
+            multi
+            audio
+            assets
+            data
+            ci
+            docs
+            build
+            deps
+          requireScope: false
+          subjectPattern: ^(?![A-Z]).+(?<!\.)$
+          subjectPatternError: |
+            The description "{subject}" must start with a lower case letter and must not end with a period.
+
+  branch-name:
+    name: Branch name
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the branch format
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          if [[ "$BRANCH" =~ ^(feat|fix|docs|refactor|perf|test|build|ci|chore|revert)/(T[0-9]+-)?[a-z0-9._-]+$ ]] || [[ "$BRANCH" == dependabot/* ]]; then
+            echo "Valid branch: $BRANCH"
+          else
+            echo "::error::Invalid branch name. Expected format: type/T123-short-description (see CONTRIBUTING.md)."
+            exit 1
+          fi
+
+  pr-size:
+    name: PR size
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const WARN = 400;
+            const FAIL = 1000;
+            // Files ignored in the count: Unity metadata, scenes, prefabs, binary assets.
+            const ignored = /(\.(meta|unity|prefab|asset|mat|anim|controller|png|jpg|jpeg|psd|fbx|wav|mp3|ogg|ttf|otf)|^Packages\/packages-lock\.json)$/i;
+            const files = await github.paginate(github.rest.pulls.listFiles, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: context.payload.pull_request.number,
+              per_page: 100,
+            });
+            const total = files
+              .filter((f) => !ignored.test(f.filename))
+              .reduce((n, f) => n + f.additions + f.deletions, 0);
+            const labels = context.payload.pull_request.labels.map((l) => l.name);
+            core.info(`${total} changed lines (excluding .meta, scenes, prefabs and binary assets).`);
+            if (total > FAIL && !labels.includes('size-approved')) {
+              core.setFailed(`PR too big (${total} lines, limit ${FAIL}). Split it, or ask the lead to set the "size-approved" label.`);
+            } else if (total > WARN) {
+              core.warning(`Large PR (${total} lines, target ${WARN}). Consider splitting it.`);
+            }

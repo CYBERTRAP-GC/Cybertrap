@@ -1,0 +1,64 @@
+# CYBERTRAP
+
+Serious game about cyber-crisis management. Alone or in a team of 2 to 5, players run the IT department of a fictional financial group (Orséa Capital) facing a ransomware attack while the stock price falls in real time.
+
+Course project by the Game Tech team, with the Cyber Security group.
+The full design is in [`docs/GDD_CYBERTRAP.html`](docs/GDD_CYBERTRAP.html), which remains the source of truth for game design (it is in French).
+
+## Status
+
+Pre-production. Planned milestones: vertical slice (S4), solo alpha (S8), beta (S12), delivery (S16).
+
+## Requirements
+
+- Unity **6.3 LTS (6000.3.x)** with the Windows and WebGL modules. The exact patch version is the one in `ProjectSettings/ProjectVersion.txt` _(to be pinned in task T001)_.
+- Git and [Git LFS](https://git-lfs.com). Run `git lfs install` **before** the first clone.
+
+## Getting started
+
+```bash
+git lfs install
+git clone https://github.com/CYBERTRAP-GC/Cybertrap.git
+cd Cybertrap
+```
+
+Then open the folder with Unity Hub (the first open is slow: asset import).
+
+## Tests
+
+In Unity: _Window > General > Test Runner_ (EditMode and PlayMode).
+From the command line:
+
+```bash
+"<path to Unity>" -batchmode -nographics -projectPath . \
+  -runTests -testPlatform EditMode -testResults TestResults/editmode.xml
+```
+
+## Layout
+
+```
+Assets/_Project/     game code, data and scenes (see CONVENTIONS.md)
+docs/                GDD, architecture decisions
+.github/             CI, contribution rules, templates
+```
+
+## Contributing
+
+Read [`CONTRIBUTING.md`](CONTRIBUTING.md) (branches, commits, PRs, reviews) and [`CONVENTIONS.md`](CONVENTIONS.md) (code, constants, UI).
+AI assistants: see [`AGENTS.md`](AGENTS.md).
+
+Quick reference:
+
+- Branch: `type/T020-short-description` (the task id is the board task, `T` upper case).
+- Commit and PR title: `type(scope): description`, in English.
+- No push on `main`: one approval and a green CI are required, then squash merge.
+
+## CI
+
+| Workflow                | Duration                                      |
+| ----------------------- | --------------------------------------------- |
+| Windows build on `main` | _to be filled once the CI exists (task T032)_ |
+
+## License
+
+_To be decided by the team._ Without an explicit license, public code stays "all rights reserved".

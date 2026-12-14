@@ -1,0 +1,78 @@
+name: Unity tests
+
+# Heavy job. It runs when code changes or when a draft becomes ready, never on title, label
+# or description edits, and never on draft PRs.
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: unity-tests-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  unity-license:
+    name: Unity license available
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    outputs:
+      available: ${{ steps.check.outputs.available }}
+    steps:
+      - id: check
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          IS_FORK: ${{ github.event.pull_request.head.repo.full_name != github.repository }}
+        run: |
+          if [ -n "$UNITY_LICENSE" ] && [ "$IS_FORK" = "false" ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Unity tests skipped: UNITY_LICENSE secret missing, or PR coming from a fork."
+          fi
+
+  unity-tests:
+    name: Unity tests
+    needs: unity-license
+    if: needs.unity-license.outputs.available == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      checks: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: |
+            Library-
+
+      # unityVersion: auto reads ProjectSettings/ProjectVersion.txt (Unity 6.3 LTS).
+      - uses: game-ci/unity-test-runner@v4
+        id: tests
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: auto
+          testMode: all
+          githubToken: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results
+          path: ${{ steps.tests.outputs.artifactsPath }}
+
+  # --- Sonar analysis ----------------------------------------------------
+  # No job here: we rely on SonarQube Cloud's automatic analysis
+  # (C# in a Unity project is hard to scan in CI). See docs/SETUP_REPO.md, section 6.

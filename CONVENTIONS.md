@@ -1,0 +1,98 @@
+# Code conventions
+
+**V1, to be validated by the team.** The "Architecture" and "Performance" sections are proposals from the lead, to be discussed before committing to them.
+
+## 1. Project structure
+
+```
+Assets/_Project/
+  Core/          clock, event bus, game state, commands
+  Simulation/    IT model, propagation, actions, attacker
+  Scenario/      acts, triggers, events
+  Economy/       stock price, budget, score, end conditions
+  Multiplayer/   team mode (synchronization, lobby)
+  Screens/
+    Floors3D/  NetworkMap/  Soc/  CrisisCell/  Debrief/
+  UI/            shared components, theme, navigation
+  Audio/
+  Data/          ScriptableObjects and content files
+    Balance/     balance values
+    Scenario/    acts, messages, alerts, logs
+    Localization/ game texts
+  Tests/
+    EditMode/    PlayMode/
+```
+
+Assets produced by the team go in `Assets/_Art/`, third-party packs in `Assets/ThirdParty/` (both outside `_Project`, so excluded from Sonar).
+
+## 2. Architecture (proposal)
+
+- **One assembly definition (`.asmdef`) per module**: `Cybertrap.Core`, `Cybertrap.Simulation`, etc. It enforces modularity and speeds up compilation.
+- **Dependency direction**: `Screens`, `UI`, `Multiplayer` depend on `Simulation` and `Economy`, which depend on `Core`. **Never the reverse**: the simulation knows neither the UI nor the 3D.
+- **The simulation is plain C#**, testable without a scene. Screens are views of the game state. This makes team mode realistic.
+- **Player actions are commands** (`ICommand`), serializable, run through a command bus. A single path then applies the action, logs it (decision registry, debrief replay) and synchronizes it over the network.
+- **Time**: the simulation uses the game clock (pausable and accelerable), never `Time.deltaTime` directly.
+- **Randomness**: a seeded generator (`SimRandom`) fed by the game seed, never `UnityEngine.Random` in the simulation. Same seed, same game.
+- **Events**: systems talk through the event bus, not through direct references between modules.
+
+## 3. C# style
+
+- Types, methods, properties, constants: `PascalCase`. Parameters and locals: `camelCase`. Private fields: `_camelCase`. Interfaces: `IPascalCase`.
+- Fields exposed to the inspector: `[SerializeField] private`, never `public`.
+- One file = one main type, file name identical to the type.
+- Namespace = assembly (`Cybertrap.Simulation.Propagation`).
+- Short methods, one responsibility. No catch-all "manager" class.
+- Comments: the **why**, not the what. Code and identifiers are in English, game texts in French (see §6).
+- No `Find`, `FindObjectOfType` or `GetComponent` in a loop or an `Update`.
+
+## 4. Constants and values: zero magic numbers
+
+Each literal value has a place depending on its nature:
+
+| Nature                          | Where                                                      | Example                                                                  |
+| ------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Technical constant, never tuned | `const` or `static readonly` in a module `Constants` class | buffer size, channel name                                                |
+| Balance or gameplay value       | ScriptableObject in `Data/Balance/`                        | action duration, propagation probability, defeat threshold, stock impact |
+| Visual value                    | central theme (`UITheme`, see §5)                          | state color, font size, animation duration                               |
+| Text shown to the player        | localization table (see §6)                                | button label, crisis message                                             |
+
+The only tolerated exceptions: `0`, `1`, `-1` and `2` in obvious contexts (index, comparison, half).
+Balance values go in data rather than constants: they are tuned without recompiling.
+
+## 5. Interface and art direction
+
+- **All visual values** (palette, fonts, spacing, animation durations) live in a single theme: `Assets/_Project/UI/Theme/`. No hardcoded color or size in a script or a screen prefab.
+- Host states (healthy, suspect, infected, encrypted, isolated) are defined **once** in the theme, with a color **and** a pictogram.
+- **State must never rely on color alone** (color blindness). The crisis shift to red is a palette change in the theme, not screen code.
+- Shared UI components live in `UI/`. A screen does not recreate a button.
+
+## 6. Texts and localization
+
+- **No hardcoded player text** in code or prefabs. Reference a key (`Loc.Get("crisis.ransom_note.title")`).
+- Tables live in `Data/Localization/`. French by default (board story US46), but the structure allows adding a language.
+- The localization mechanism is to be chosen **in sprint 1-2** (Unity Localization or a home-made JSON format). Set it up early: the board only schedules text externalization in sprint 13 (T168), and doing it that late means rewriting every screen.
+
+## 7. Performance (proposal)
+
+The GDD aims at several thousand simulated hosts.
+
+- The simulation is data-oriented: arrays and structs, **no `MonoBehaviour` or `GameObject` per host**. The 3D shows a subset using GPU instancing.
+- No allocations in hot loops (no LINQ, no `foreach` over non-struct collections, no string concatenation).
+- Pooling for frequently created objects (notifications, log lines).
+- Target to hold and measure (task T044): more than 3,000 simulated hosts at 60 frames per second on a classroom PC.
+
+## 8. Tests
+
+- All simulation and economy logic has **EditMode** tests, with a **fixed seed**.
+- Naming: `Method_Condition_ExpectedResult` (for example `Propagate_IsolatedVlan_DoesNotInfectNeighbors`).
+- PlayMode tests validate screen integration.
+- A fixed bug first gets a test that catches it.
+
+## 9. Unity: team practices
+
+- `.meta` files are **always** committed with their asset.
+- Avoid several people editing the same scene. One scene per screen, loaded additively.
+- Prefer prefabs and prefab variants over scene edits.
+- ScriptableObjects hold **data**, not game state (runtime state lives in the serializable game state).
+- Never change the Unity version or packages in a feature PR: dedicated PR, announced to the team.
+- Unity YAML is merged by `unityyamlmerge` (see `.gitattributes` and `docs/SETUP_REPO.md`).
