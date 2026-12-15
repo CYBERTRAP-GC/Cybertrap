@@ -3,7 +3,7 @@
 Serious game about cyber-crisis management. Alone or in a team of 2 to 5, players run the IT department of a fictional financial group (Orséa Capital) facing a ransomware attack while the stock price falls in real time.
 
 Course project by the Game Tech team, with the Cyber Security group.
-The full design is in [`docs/GDD_CYBERTRAP.html`](docs/GDD_CYBERTRAP.html), which remains the source of truth for game design (it is in French).
+The full design is in [`docs/GDD_CYBERTRAP.html`](https://cybertrap-gc.github.io/Cybertrap/GDD_CYBERTRAP.html), which remains the source of truth for game design (it is in French).
 How the code is organised: [architecture page](https://cybertrap-gc.github.io/Cybertrap/architecture/).
 
 ## Status
@@ -12,7 +12,7 @@ Pre-production. Planned milestones: vertical slice (S4), solo alpha (S8), beta (
 
 ## Requirements
 
-- Unity **6.3 LTS**, patch `6000.3.PATCH` (the one in `ProjectSettings/ProjectVersion.txt`), with the Windows and WebGL modules. Render pipeline: **URP** (Universal Render Pipeline). Why: [ADR 0001](docs/decisions/0001-unity-6-3-lts-and-urp.md).
+- Unity **6.3 LTS**, patch `6000.3.30f1` (the one in `ProjectSettings/ProjectVersion.txt`), with the Windows and WebGL modules. Render pipeline: **URP** (Universal Render Pipeline). Why: [ADR 0001](docs/decisions/0001-unity-6-3-lts-and-urp.md).
 - Git and [Git LFS](https://git-lfs.com). Run `git lfs install` **before** the first clone.
 
 ## Getting started
@@ -47,9 +47,9 @@ docs/                GDD, architecture, mockups, decision records (published wit
 
 The `docs/` folder is published at <https://cybertrap-gc.github.io/Cybertrap/>:
 
-- [`docs/GDD_CYBERTRAP.html`](docs/GDD_CYBERTRAP.html): game design (French), the source of truth.
-- [`docs/architecture/`](docs/architecture/index.html): how the code is organised.
-- [`docs/mockups/`](docs/mockups/index.html): screens and art direction.
+- [`docs/GDD_CYBERTRAP.html`](https://cybertrap-gc.github.io/Cybertrap/GDD_CYBERTRAP.html): game design (French), the source of truth.
+- [`docs/architecture/`](https://cybertrap-gc.github.io/Cybertrap/architecture/): how the code is organised.
+- [`docs/mockups/`](https://cybertrap-gc.github.io/Cybertrap/mockups/): screens and art direction.
 - [`docs/decisions/`](docs/decisions): one record per technical decision (`0000-template.md` to start a new one).
 
 ## Contributing

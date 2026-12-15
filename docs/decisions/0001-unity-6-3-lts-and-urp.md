@@ -29,7 +29,7 @@ The GDD names Unity as the working hypothesis: a 3D view and 2D interfaces in th
 
 ## Decision
 
-- **Unity 6.3 LTS, patch `6000.3.PATCH`**, pinned in `ProjectSettings/ProjectVersion.txt`.
+- **Unity 6.3 LTS, patch `6000.3.30f1`**, pinned in `ProjectSettings/ProjectVersion.txt`.
 - **URP**, created from the Unity Hub template **Universal 3D**. Not "Universal 3D sample", which brings demo scenes and assets we would have to delete.
 
 Why URP, in one line for each need of this project:
