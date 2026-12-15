@@ -1,6 +1,6 @@
 # Contributing to CYBERTRAP
 
-These rules apply to everyone, lead included. **V1, to be validated at the first daily.**
+These rules apply to everyone, lead included.
 
 ## In short
 

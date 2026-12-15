@@ -75,4 +75,4 @@ jobs:
 
   # --- Sonar analysis ----------------------------------------------------
   # No job here: we rely on SonarQube Cloud's automatic analysis
-  # (C# in a Unity project is hard to scan in CI). See docs/SETUP_REPO.md, section 6.
+  # (C# in a Unity project is hard to scan in CI).
