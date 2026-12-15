@@ -36,6 +36,24 @@ Assets produced by the team go in `Assets/_Art/`, third-party packs in `Assets/T
 - **Randomness**: a seeded generator (`SimRandom`) fed by the game seed, never `UnityEngine.Random` in the simulation. Same seed, same game.
 - **Events**: systems talk through the event bus, not through direct references between modules.
 
+### Assembly definitions
+
+Each module folder holds one `.asmdef` named after its assembly (`Assets/_Project/Core/Cybertrap.Core.asmdef`). Copy an existing one to start a new module, then:
+
+- `rootNamespace` is the assembly name, `autoReferenced` is `false`.
+- `noEngineReferences` is `true` for `Core`, `Simulation`, `Scenario`, `Economy` and `Content`. `Content` reads JSON with `Newtonsoft.Json.dll` (`overrideReferences` and `precompiledReferences`), only there.
+- A module references only what the table allows. Screens reference `Core` and `UI` only.
+
+| Assembly | May reference |
+| -------- | ------------- |
+| `Cybertrap.Core` | nothing |
+| `Cybertrap.Simulation`, `Scenario`, `Economy`, `Content`, `UI` | `Core` |
+| `Cybertrap.Screens.*` | `Core`, `UI` |
+| `Cybertrap.Session` | `Core`, `Simulation`, `Scenario`, `Economy`, `Content` |
+| `Cybertrap.App`, tests | anything |
+
+`AsmdefRulesTests` (EditMode) reads the `.asmdef` files and fails on a wrong reference, on a missing `noEngineReferences`, or on a module missing from its table. A new module is added to the table above and to that test in the same PR. An assembly with no script yet makes Unity print a warning until its first file arrives.
+
 ## 3. C# style
 
 - Types, methods, properties, constants: `PascalCase`. Parameters and locals: `camelCase`. Private fields: `_camelCase`. Interfaces: `IPascalCase`.
