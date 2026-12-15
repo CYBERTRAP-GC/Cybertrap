@@ -34,6 +34,12 @@ namespace Cybertrap.Content.Schema
                 return false;
             }
 
+            if (model == null)
+            {
+                error = "the file does not contain an IT model";
+                return false;
+            }
+
             return true;
         }
     }
