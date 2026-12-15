@@ -4,6 +4,7 @@ Serious game about cyber-crisis management. Alone or in a team of 2 to 5, player
 
 Course project by the Game Tech team, with the Cyber Security group.
 The full design is in [`docs/GDD_CYBERTRAP.html`](docs/GDD_CYBERTRAP.html), which remains the source of truth for game design (it is in French).
+How the code is organised: [architecture page](https://cybertrap-gc.github.io/Cybertrap/architecture/).
 
 ## Status
 
@@ -11,7 +12,7 @@ Pre-production. Planned milestones: vertical slice (S4), solo alpha (S8), beta (
 
 ## Requirements
 
-- Unity **6.3 LTS (6000.3.x)** with the Windows and WebGL modules. The exact patch version is the one in `ProjectSettings/ProjectVersion.txt` _(to be pinned in task T001)_.
+- Unity **6.3 LTS**, patch `6000.3.PATCH` (the one in `ProjectSettings/ProjectVersion.txt`), with the Windows and WebGL modules. Render pipeline: **URP** (Universal Render Pipeline). Why: [ADR 0001](docs/decisions/0001-unity-6-3-lts-and-urp.md).
 - Git and [Git LFS](https://git-lfs.com). Run `git lfs install` **before** the first clone.
 
 ## Getting started
@@ -38,9 +39,18 @@ From the command line:
 
 ```
 Assets/_Project/     game code, data and scenes (see CONVENTIONS.md)
-docs/                GDD, architecture decisions
+docs/                GDD, architecture, mockups, decision records (published with GitHub Pages)
 .github/             CI, contribution rules, templates
 ```
+
+## Documentation
+
+The `docs/` folder is published at <https://cybertrap-gc.github.io/Cybertrap/>:
+
+- [`docs/GDD_CYBERTRAP.html`](docs/GDD_CYBERTRAP.html): game design (French), the source of truth.
+- [`docs/architecture/`](docs/architecture/index.html): how the code is organised.
+- [`docs/mockups/`](docs/mockups/index.html): screens and art direction.
+- [`docs/decisions/`](docs/decisions): one record per technical decision (`0000-template.md` to start a new one).
 
 ## Contributing
 

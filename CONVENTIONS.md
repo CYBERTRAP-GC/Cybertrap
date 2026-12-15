@@ -1,7 +1,5 @@
 # Code conventions
 
-**V1, to be validated by the team.** The "Architecture" and "Performance" sections are proposals from the lead, to be discussed before committing to them.
-
 ## 1. Project structure
 
 ```
@@ -10,7 +8,10 @@ Assets/_Project/
   Simulation/    IT model, propagation, actions, attacker
   Scenario/      acts, triggers, events
   Economy/       stock price, budget, score, end conditions
-  Multiplayer/   team mode (synchronization, lobby)
+  Content/       loading and checking of data files, text table
+  Session/       game session (local), recorder, save and load
+  Multiplayer/   network transport and network session (team mode)
+  App/           boot scene, wiring, settings
   Screens/
     Floors3D/  NetworkMap/  Soc/  CrisisCell/  Debrief/
   UI/            shared components, theme, navigation
@@ -25,10 +26,10 @@ Assets/_Project/
 
 Assets produced by the team go in `Assets/_Art/`, third-party packs in `Assets/ThirdParty/` (both outside `_Project`, so excluded from Sonar).
 
-## 2. Architecture (proposal)
+## 2. Architecture
 
 - **One assembly definition (`.asmdef`) per module**: `Cybertrap.Core`, `Cybertrap.Simulation`, etc. It enforces modularity and speeds up compilation.
-- **Dependency direction**: `Screens`, `UI`, `Multiplayer` depend on `Simulation` and `Economy`, which depend on `Core`. **Never the reverse**: the simulation knows neither the UI nor the 3D.
+- **Dependency direction**: `App` depends on everything. `Screens` depend on `UI`, `Core` and the session interface only. `Session` and `Multiplayer` depend on `Simulation`, `Scenario`, `Economy` and `Content`, which depend on `Core`. **Never the reverse**: the simulation knows neither the UI nor the 3D. The full picture, with diagrams and the open decisions, is on the [architecture page](docs/architecture/index.html).
 - **The simulation is plain C#**, testable without a scene. Screens are views of the game state. This makes team mode realistic.
 - **Player actions are commands** (`ICommand`), serializable, run through a command bus. A single path then applies the action, logs it (decision registry, debrief replay) and synchronizes it over the network.
 - **Time**: the simulation uses the game clock (pausable and accelerable), never `Time.deltaTime` directly.
@@ -65,14 +66,15 @@ Balance values go in data rather than constants: they are tuned without recompil
 - Host states (healthy, suspect, infected, encrypted, isolated) are defined **once** in the theme, with a color **and** a pictogram.
 - **State must never rely on color alone** (color blindness). The crisis shift to red is a palette change in the theme, not screen code.
 - Shared UI components live in `UI/`. A screen does not recreate a button.
+- Interface technology (ADR 0002, D3): UI Toolkit for list and text screens, uGUI or world-space overlays on the 3D view. A single theme asset feeds both, so the rule above holds either way.
 
 ## 6. Texts and localization
 
 - **No hardcoded player text** in code or prefabs. Reference a key (`Loc.Get("crisis.ransom_note.title")`).
 - Tables live in `Data/Localization/`. French by default (board story US46), but the structure allows adding a language.
-- The localization mechanism is to be chosen **in sprint 1-2** (Unity Localization or a home-made JSON format). Set it up early: the board only schedules text externalization in sprint 13 (T168), and doing it that late means rewriting every screen.
+- The mechanism is our own thin wrapper over a CSV table of keys and texts (ADR 0002, D7). Use it from the first screen: the board only schedules text externalization in sprint 13 (T168), and doing it that late means rewriting every screen.
 
-## 7. Performance (proposal)
+## 7. Performance
 
 The GDD aims at several thousand simulated hosts.
 
@@ -95,4 +97,5 @@ The GDD aims at several thousand simulated hosts.
 - Prefer prefabs and prefab variants over scene edits.
 - ScriptableObjects hold **data**, not game state (runtime state lives in the serializable game state).
 - Never change the Unity version or packages in a feature PR: dedicated PR, announced to the team.
-- Unity YAML is merged by `unityyamlmerge` (see `.gitattributes` and `docs/SETUP_REPO.md`).
+- Unity YAML is merged by `unityyamlmerge` (see `.gitattributes`).
+- The project uses URP. Check that an asset pack supports URP before adding it: Built-in-only materials render pink and need the Render Pipeline Converter (see ADR 0001).

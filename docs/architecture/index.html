@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CYBERTRAP architecture</title>
+<meta name="description" content="How the CYBERTRAP game is put together: layers, commands and events, the simulation step, data files, modules and the decisions taken.">
+<style>
+:root{
+  --paper:#F5F7F9; --panel:#FFFFFF; --ink:#13202D; --ink2:#4E5E6F; --line:#D2D9E1;
+  --blue:#2A5D8F; --blue-soft:#E2EBF4; --red:#B8232B; --red-soft:#F8E0E2;
+  --amber:#7D5200; --amber-soft:#FBEFCF; --code-bg:#EBEFF3;
+  --head:"Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+  --body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;
+  --mono:"Cascadia Mono",ui-monospace,"SF Mono",Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#0F161E; --panel:#17212C; --ink:#E6EBF0; --ink2:#9CA9B7; --line:#2D3A47;
+    --blue:#88B3DD; --blue-soft:#1B2F45; --red:#F2656D; --red-soft:#3A1D21;
+    --amber:#EFBE59; --amber-soft:#35290C; --code-bg:#1D2833; color-scheme:dark;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16.5px/1.6 var(--body);-webkit-text-size-adjust:100%}
+a{color:var(--blue);text-underline-offset:3px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:3px}
+code,pre{font-family:var(--mono);font-size:.88em}
+code{background:var(--code-bg);padding:.08em .35em;border-radius:4px}
+pre{background:var(--code-bg);padding:14px 16px;border-radius:8px;overflow-x:auto;line-height:1.5;margin:1em 0}
+pre code{background:none;padding:0;font-size:inherit}
+
+.shell{display:grid;grid-template-columns:230px minmax(0,1fr);gap:0 56px;max-width:1240px;margin:0 auto;padding:0 28px}
+.side{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:36px 0 24px}
+.side b{display:block;font:700 19px/1.1 var(--head);letter-spacing:.01em;margin-bottom:4px}
+.side small{display:block;color:var(--ink2);font-size:13.5px;line-height:1.4;margin-bottom:22px}
+.side ul{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.side a{display:block;padding:5px 0 5px 14px;margin-left:-2px;border-left:2px solid transparent;color:var(--ink2);text-decoration:none;font-size:14.5px}
+.side a:hover{color:var(--ink)}
+.side a[aria-current="true"]{color:var(--ink);border-left-color:var(--red);font-weight:600}
+
+main{padding:44px 0 90px;min-width:0}
+h1{font:800 clamp(34px,5.2vw,58px)/1.02 var(--head);font-stretch:80%;letter-spacing:-.01em;margin:0 0 16px;max-width:15ch}
+h2{font:700 27px/1.15 var(--head);font-stretch:88%;margin:64px 0 12px;padding-top:22px;border-top:1px solid var(--line)}
+h3{font:700 17px/1.3 var(--head);margin:28px 0 6px}
+p{margin:0 0 .9em;max-width:70ch}
+.lede{font-size:19px;line-height:1.5;color:var(--ink2);max-width:62ch}
+ul.plain,ol.plain{padding-left:1.2em;max-width:70ch}
+ul.plain li,ol.plain li{margin:.35em 0}
+
+.status{border-left:4px solid var(--amber);background:var(--amber-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin:22px 0 8px;max-width:72ch;font-size:15.5px}
+.status p{margin:0}
+.tag{display:inline-block;font:600 12.5px/1.5 var(--body);padding:0 8px;border-radius:999px;background:var(--amber-soft);color:var(--amber);white-space:nowrap}
+.tag.dec{background:var(--blue-soft);color:var(--blue)}
+
+figure{margin:26px 0}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.scroll>svg{display:block;min-width:760px;width:100%;height:auto}
+figcaption{font-size:14.5px;color:var(--ink2);margin-top:10px;max-width:72ch}
+
+/* map */
+.m-box{fill:var(--panel);stroke:var(--line);stroke-width:1.5}
+.m-core{fill:var(--blue-soft);stroke:var(--blue);stroke-width:1.5}
+.m-chip{fill:var(--panel);stroke:var(--blue);stroke-width:1}
+.m-data{fill:none;stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:5 4}
+.m-t{font:700 14px var(--body);fill:var(--ink)}
+.m-s{font:400 12px var(--body);fill:var(--ink2)}
+.m-l{font:600 12.5px var(--body);fill:var(--ink2)}
+.m-ar{stroke:var(--ink2);stroke-width:1.6;fill:none}
+.m-ah{fill:var(--ink2)}
+.m-red{stroke:var(--red)} .m-redh{fill:var(--red)}
+.m-lr{font:600 12.5px var(--body);fill:var(--red)}
+svg a:focus-visible .m-box,svg a:hover .m-box,svg a:focus-visible .m-core,svg a:hover .m-core{stroke:var(--red);stroke-width:2.2}
+svg a{outline:none}
+
+/* tables */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--line)}
+th{font-weight:700;background:var(--code-bg);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+td ul{margin:0;padding-left:1.1em}
+td ul li{margin:.2em 0}
+.tw.wide table{min-width:760px}
+
+/* sequence */
+ol.seq{list-style:none;margin:22px 0;padding:0;counter-reset:s;max-width:76ch}
+ol.seq>li{counter-increment:s;position:relative;padding:0 0 22px 52px;margin:0}
+ol.seq>li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--paper);font:700 15px/32px var(--head);text-align:center}
+ol.seq>li::after{content:"";position:absolute;left:15px;top:36px;bottom:4px;width:2px;background:var(--line)}
+ol.seq>li:last-child::after{display:none}
+ol.seq h3{margin:2px 0 2px}
+ol.seq p{margin:0;font-size:15.5px}
+.who{font-size:13.5px;color:var(--ink2)}
+
+/* step order */
+.order{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:14px 0;counter-reset:o}
+.order li{counter-increment:o;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:14.5px}
+.order li::before{content:counter(o) ". ";font-weight:700;color:var(--red)}
+
+footer{margin-top:70px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px;color:var(--ink2);max-width:72ch}
+
+@media (max-width:900px){
+  .shell{display:block;padding:0 18px}
+  .side{position:static;max-height:none;padding:24px 0 0}
+  .side ul{display:flex;flex-wrap:wrap;gap:4px 14px;border-left:0}
+  .side a{border-left:0;padding:2px 0;margin:0}
+  .side a[aria-current="true"]{border-left:0;text-decoration:underline;text-decoration-color:var(--red)}
+  main{padding-top:26px}
+  h2{margin-top:48px}
+}
+@media print{.side{display:none}.shell{display:block}}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<aside class="side" aria-label="Contents">
+  <b>CYBERTRAP</b>
+  <small>Architecture for task T009</small>
+  <nav>
+    <ul id="toc">
+      <li><a href="#glance">At a glance</a></li>
+      <li><a href="#rules">Ground rules</a></li>
+      <li><a href="#action">One player action</a></li>
+      <li><a href="#tick">Time and the step</a></li>
+      <li><a href="#data">Where data lives</a></li>
+      <li><a href="#scale">3,000 hosts at 60 fps</a></li>
+      <li><a href="#modules">Modules</a></li>
+      <li><a href="#session">Solo, one PC, network</a></li>
+      <li><a href="#save">Saving and the debrief</a></li>
+      <li><a href="#decisions">Decisions</a></li>
+      <li><a href="#order">Build order</a></li>
+    </ul>
+  </nav>
+</aside>
+
+<main>
+  <header>
+    <h1>How CYBERTRAP is put together</h1>
+    <p class="lede">The game is a simulation of an IT department under attack, with four screens that show it in different ways. This page describes how the code is organised so that eight people can build those screens at the same time without breaking each other's work.</p>
+    
+  </header>
+
+  <h2 id="glance">At a glance</h2>
+  <p>Read the picture from the top. A layer only depends on the layers below it. Screens never touch the simulation directly: they send commands to the game session and listen to what comes back.</p>
+
+  <figure>
+    <div class="scroll">
+    <svg viewBox="0 0 940 540" role="img" aria-labelledby="mapT mapD">
+      <title id="mapT">Layers of the CYBERTRAP architecture</title>
+      <desc id="mapD">From top to bottom: five screens with a shared interface layer, the game session with local and network versions, three rule modules (simulation, scenario, economy) and the core. Commands go down from the screens, events and read-only state come back up. Data files are loaded into the rules and the core at start-up.</desc>
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="m-ah"/></marker>
+        <marker id="ahr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="m-redh"/></marker>
+      </defs>
+
+      <text class="m-l" x="112" y="76" text-anchor="end">Screens</text>
+      <text class="m-l" x="112" y="248" text-anchor="end">Session</text>
+      <text class="m-l" x="112" y="350" text-anchor="end">Rules</text>
+      <text class="m-l" x="112" y="466" text-anchor="end">Core</text>
+
+      <!-- screens -->
+      <a href="#modules" aria-label="Screens">
+        <rect class="m-box" x="130" y="24" width="118" height="78" rx="8"/><text class="m-t" x="189" y="58" text-anchor="middle">Floors 3D</text><text class="m-s" x="189" y="78" text-anchor="middle">4 sites</text>
+        <rect class="m-box" x="258" y="24" width="118" height="78" rx="8"/><text class="m-t" x="317" y="58" text-anchor="middle">Network</text><text class="m-s" x="317" y="78" text-anchor="middle">topology, flows</text>
+        <rect class="m-box" x="386" y="24" width="118" height="78" rx="8"/><text class="m-t" x="445" y="58" text-anchor="middle">SOC</text><text class="m-s" x="445" y="78" text-anchor="middle">alerts, logs</text>
+        <rect class="m-box" x="514" y="24" width="118" height="78" rx="8"/><text class="m-t" x="573" y="58" text-anchor="middle">Crisis cell</text><text class="m-s" x="573" y="78" text-anchor="middle">comms, decisions</text>
+        <rect class="m-box" x="642" y="24" width="118" height="78" rx="8"/><text class="m-t" x="701" y="58" text-anchor="middle">Debrief</text><text class="m-s" x="701" y="78" text-anchor="middle">replay, score</text>
+      </a>
+      <a href="#modules" aria-label="Shared interface">
+        <rect class="m-box" x="130" y="110" width="630" height="30" rx="8"/><text class="m-s" x="445" y="130" text-anchor="middle">Shared interface: stock ticker, clock, notifications, context panel, theme</text>
+      </a>
+
+      <!-- commands down / events up -->
+      <path class="m-ar m-red" d="M300 148V196" marker-end="url(#ahr)"/>
+      <text class="m-lr" x="312" y="176">commands</text>
+      <path class="m-ar" d="M590 196V148" marker-end="url(#ah)"/>
+      <text class="m-l" x="602" y="176">events and read-only state</text>
+
+      <!-- session -->
+      <a href="#session" aria-label="Game session">
+        <rect class="m-box" x="130" y="200" width="630" height="92" rx="8"/>
+        <text class="m-t" x="148" y="224">Game session</text>
+        <text class="m-s" x="256" y="224">the only door into the game</text>
+        <rect class="m-chip" x="148" y="238" width="290" height="40" rx="6"/><text class="m-s" x="293" y="262" text-anchor="middle">Local: solo, or several players on one PC</text>
+        <rect class="m-chip" x="452" y="238" width="290" height="40" rx="6"/><text class="m-s" x="597" y="262" text-anchor="middle">Network: one host, other players as clients</text>
+      </a>
+
+      <path class="m-ar" d="M445 296V318" marker-end="url(#ah)"/>
+      <text class="m-s" x="457" y="312">steps the rules</text>
+
+      <!-- rules -->
+      <a href="#tick" aria-label="Rules">
+        <rect class="m-box" x="130" y="322" width="204" height="86" rx="8"/><text class="m-t" x="146" y="348">Simulation</text><text class="m-s" x="146" y="368">IT model, propagation,</text><text class="m-s" x="146" y="386">attacker, action queue</text>
+        <rect class="m-box" x="343" y="322" width="204" height="86" rx="8"/><text class="m-t" x="359" y="348">Scenario</text><text class="m-s" x="359" y="368">acts, triggers,</text><text class="m-s" x="359" y="386">dialogues</text>
+        <rect class="m-box" x="556" y="322" width="204" height="86" rx="8"/><text class="m-t" x="572" y="348">Economy</text><text class="m-s" x="572" y="368">stock price, budget,</text><text class="m-s" x="572" y="386">score, end conditions</text>
+      </a>
+
+      <path class="m-ar" d="M445 412V434" marker-end="url(#ah)"/>
+
+      <!-- core -->
+      <a href="#modules" aria-label="Core">
+        <rect class="m-core" x="130" y="438" width="630" height="84" rx="8"/>
+        <text class="m-t" x="148" y="462">Core</text>
+        <text class="m-s" x="190" y="462">plain C#, no Unity types</text>
+        <rect class="m-chip" x="146" y="474" width="112" height="34" rx="6"/><text class="m-s" x="202" y="496" text-anchor="middle">Game clock</text>
+        <rect class="m-chip" x="268" y="474" width="112" height="34" rx="6"/><text class="m-s" x="324" y="496" text-anchor="middle">Event bus</text>
+        <rect class="m-chip" x="390" y="474" width="112" height="34" rx="6"/><text class="m-s" x="446" y="496" text-anchor="middle">Command bus</text>
+        <rect class="m-chip" x="512" y="474" width="112" height="34" rx="6"/><text class="m-s" x="568" y="496" text-anchor="middle">Game state</text>
+        <rect class="m-chip" x="634" y="474" width="112" height="34" rx="6"/><text class="m-s" x="690" y="496" text-anchor="middle">SimRandom</text>
+      </a>
+
+      <!-- data -->
+      <a href="#data" aria-label="Data files">
+        <rect class="m-data" x="790" y="322" width="140" height="200" rx="8"/>
+        <text class="m-t" x="802" y="348">Data files</text>
+        <text class="m-s" x="802" y="372">IT model (JSON)</text>
+        <text class="m-s" x="802" y="392">Alerts, texts (CSV)</text>
+        <text class="m-s" x="802" y="412">Dialogues (text)</text>
+        <text class="m-s" x="802" y="432">Balance (assets)</text>
+        <text class="m-s" x="802" y="452">UI theme</text>
+        <text class="m-s" x="802" y="496">checked at start-up</text>
+      </a>
+      <path class="m-ar" d="M786 440H764" marker-end="url(#ah)"/>
+    </svg>
+    </div>
+    <figcaption>Red arrow: the only way to change the game. Grey arrow: how everyone else learns what happened. Each box links to the section that explains it.</figcaption>
+  </figure>
+
+  <h2 id="rules">Ground rules</h2>
+  <p>Six rules carry the whole design. Most of the other pages follow from them.</p>
+  <div class="tw wide"><table>
+    <thead><tr><th>Rule</th><th>What it means</th><th>What it buys us</th></tr></thead>
+    <tbody>
+      <tr><td>The simulation does not know Unity</td><td>It runs on plain C# data. Screens only draw what it says.</td><td>Fast tests, a possible network mode, and a debrief that replays without a scene.</td></tr>
+      <tr><td>Changes go through commands</td><td>Anything that changes the world, from a player or from the scenario, is a command object submitted to the session.</td><td>One place to check rights, show costs before the player confirms, log decisions and send them over the network.</td></tr>
+      <tr><td>Everything else is told by events</td><td>The simulation announces what happened. Screens, the economy, the SOC log and the recorder listen.</td><td>Four screens built in parallel with no code shared between them.</td></tr>
+      <tr><td>One clock, one random source</td><td>Simulation time comes from the game clock, never from <code>Time.deltaTime</code>. Randomness comes from a seeded <code>SimRandom</code>.</td><td>Pause and speed-up for free, tests that give the same result every run, a seed to show the player (US56).</td></tr>
+      <tr><td>Content is data</td><td>The IT model, alerts, messages, delays, balance values and texts live in files. No gameplay number and no player-facing text in code.</td><td>The rule already written in AGENTS.md, and content that partners can supply without Unity.</td></tr>
+      <tr><td>A host is a row, not a GameObject</td><td>The thousands of workstations are entries in arrays. Only what is on screen gets drawn.</td><td>The 3,000+ hosts at 60 fps target of T044.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="action">What happens when a player acts</h2>
+  <p>Take the system administrator isolating a workstation. The same path serves the network administrator cutting a VPN link, the communications lead sending a press release, and the scenario raising an alert (with the system as the actor).</p>
+  <ol class="seq">
+    <li><h3>The screen builds a command</h3><p>A right-click on a host in Floors 3D produces <code>IsolateHost(hostId)</code>. The same command could come from a key press in the Network screen. <span class="who">Screen layer</span></p></li>
+    <li><h3>The session receives it</h3><p><code>session.Submit(command)</code> stamps it with who sent it and when. In network play this is where a client forwards it to the host. <span class="who">Session</span></p></li>
+    <li><h3>It is validated and priced</h3><p>Does this role have the right (from data)? Is a team free at that site? Is the host already isolated? The command also reports its duration and its cost in site activity, so the screen can show them before the player confirms (US23). <span class="who">Command bus</span></p></li>
+    <li><h3>It waits in the action queue</h3><p>Accepted commands take the time that data gives them and can be cancelled until they finish (US09). The queue only arrives in sprint 5 (T060). Until then, in the vertical slice, a command has a duration of zero and runs at once, which is why duration is part of the command from the start. <span class="who">Simulation</span></p></li>
+    <li><h3>The simulation applies it</h3><p>On the next step the host goes from infected to isolated, and the simulation publishes <code>HostStateChanged</code>. Nothing else is modified by hand. <span class="who">Simulation</span></p></li>
+    <li><h3>Everyone who cares reacts</h3><p>Floors 3D recolours the workstation. The Network screen dims its links. The SOC adds a log line. The economy lowers the site's activity and nudges the stock price. The recorder stores the decision for the debrief. None of them know about the others. <span class="who">Listeners</span></p></li>
+  </ol>
+
+  <h2 id="tick">Time and the simulation step</h2>
+  <p>The simulation advances in small fixed steps of game time, not once per frame. Each frame, the real time that passed is multiplied by the speed, added to a counter, and the simulation runs as many whole steps as the counter holds. A cap on steps per frame stops a slow frame from snowballing.</p>
+  <ul class="plain">
+    <li>Pause is speed zero. Fast-forward is a larger multiplier. Solo play uses a slower base tempo (US47). All of these are values in data. In team mode only the trainer can pause, for a technical emergency (record 0003).</li>
+    <li>I suggest four steps per game second as a starting point. It is a balance value to tune, not a rule.</li>
+    <li>Screens animate in frame time (a camera glide, a flow dot moving along a link), but they never change state.</li>
+  </ul>
+  <p>Inside one step the systems always run in the same order, written in one list so anyone can read it:</p>
+  <ol class="order">
+    <li>Finish queued actions</li>
+    <li>Attacker decisions</li>
+    <li>Propagation</li>
+    <li>Scenario triggers</li>
+    <li>Economy</li>
+    <li>Send events to listeners</li>
+  </ol>
+  <p>Events are sent last, in one batch. A listener therefore never sees a half-updated world, and a listener that submits a new command cannot disturb the step in progress.</p>
+  <p>For the tests to be repeatable, the simulation avoids anything that varies between runs: no threads, no <code>System.Random</code> or <code>UnityEngine.Random</code>, no dependence on dictionary order, no frame time.</p>
+
+  <h2 id="data">Where data lives</h2>
+  <div class="tw wide"><table>
+    <thead><tr><th>What</th><th>Format</th><th>Who edits it</th></tr></thead>
+    <tbody>
+      <tr><td>IT model: sites, VLANs, hosts, links, accounts (US07)</td><td>JSON files in <code>Data/Scenario</code></td><td>Game designers and developers. Diffs stay readable in a pull request.</td></tr>
+      <tr><td>Alerts, logs, IOC, messages, notification delays</td><td>CSV files in <code>Data/Scenario</code>, from the spreadsheet templates of T007</td><td>The Cyber Sécurité group, in a spreadsheet, without opening Unity.</td></tr>
+      <tr><td>Dialogues</td><td>Ink files (decision D8)</td><td>Whoever writes the boss scenes.</td></tr>
+      <tr><td>Balance: speeds, probabilities, the −40 % threshold, stock impacts</td><td>ScriptableObjects in <code>Data/Balance</code></td><td>Designers, in the Inspector, with typed fields.</td></tr>
+      <tr><td>Colours, sizes, animation durations</td><td>One central theme</td><td>The interface developer.</td></tr>
+      <tr><td>Player-facing text</td><td>One table of key and text, French first</td><td>Everyone, through the key. Never typed into a screen.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Unity imports <code>.json</code> and <code>.csv</code> files as text assets, so they ship inside the build and work in WebGL.</p>
+  <p>At start-up, one loader reads, parses and checks all of it: missing ids, broken references, values out of range. The same check runs as a test in the pull request, so a bad spreadsheet from a partner fails a check instead of a playtest.</p>
+
+  <h2 id="scale">3,000 hosts at 60 fps</h2>
+  <p>The board asks for more than 3,000 hosts simulated and shown at 60 images per second on a classroom PC (T044). Four habits make that comfortable.</p>
+  <p>Note that 3,000 is the size of the simulation. A floor in the mock-ups shows about twenty desks, and the Network screen shows groups of hosts when zoomed out, so no screen draws 3,000 objects at once. How a simulated host maps to what is on screen is decision D9.</p>
+  <pre><code>// Core, plain data, no Unity types
+public sealed class HostTable {
+    public HostState[] State;        // Healthy, Suspect, Infected, Encrypted, Isolated
+    public byte[]      Site;         // which site
+    public ushort[]    Vlan;         // which VLAN
+    public int[]       LinkStart;    // neighbours of host i are
+    public int[]       LinkTo;       //   LinkTo[LinkStart[i] .. LinkStart[i+1])
+    public List&lt;int&gt;   Frontier = new();   // hosts that can still spread
+    public List&lt;int&gt;   ChangedThisStep = new();
+}</code></pre>
+  <ul class="plain">
+    <li><b>Walk the frontier, not the table.</b> Propagation only visits hosts that can still spread, so the cost follows the attack, not the size of the company.</li>
+    <li><b>Redraw what changed.</b> Screens read <code>ChangedThisStep</code> and update those hosts only.</li>
+    <li><b>Draw in batches.</b> The 3D screen draws workstations with GPU instancing, one draw call per mesh type per floor, with the state colour supplied per instance (T064). Clicking works from the ray's hit point on the floor to a grid cell to a host id, so no host needs a collider.</li>
+    <li><b>Zoom decides the detail.</b> The Network screen shows sites and VLANs when far away and individual hosts only when close. Log lists are virtualised: ten thousand lines never become ten thousand interface elements.</li>
+  </ul>
+  <p>A target to check in T044, not a measured result: a simulation step under 1 ms with 3,000 hosts.</p>
+
+  <h2 id="modules">Modules and who may depend on whom</h2>
+  <p>Each module is a Unity assembly definition (<code>.asmdef</code>). Unity then refuses to compile a forbidden dependency, so the rules below are enforced by the editor and not by memory.</p>
+  <div class="tw wide"><table>
+    <thead><tr><th>Assembly</th><th>Contains</th><th>May use</th></tr></thead>
+    <tbody>
+      <tr><td><code>Cybertrap.Core</code></td><td>Game clock, event bus, command bus, game state and host table, <code>SimRandom</code>, ids</td><td>Nothing. No Unity engine references.</td></tr>
+      <tr><td><code>Cybertrap.Simulation</code></td><td>Host automaton, propagation, attacker, action queue, accounts</td><td>Core</td></tr>
+      <tr><td><code>Cybertrap.Scenario</code></td><td>Act sequencer, triggers, dialogue glue</td><td>Core</td></tr>
+      <tr><td><code>Cybertrap.Economy</code></td><td>Stock model, budget, score, end conditions</td><td>Core</td></tr>
+      <tr><td><code>Cybertrap.Content</code></td><td>Loading and checking data files, the text table</td><td>Core</td></tr>
+      <tr><td><code>Cybertrap.Session</code></td><td>Local session, network session, recorder, save and load</td><td>Core, Simulation, Scenario, Economy, Content</td></tr>
+      <tr><td><code>Cybertrap.UI</code></td><td>Theme, shared components, HUD</td><td>Core</td></tr>
+      <tr><td><code>Cybertrap.Screens.*</code></td><td>One assembly per screen: Floors3D, NetworkMap, Soc, CrisisCell, Debrief</td><td>Core, UI, and the session interface only</td></tr>
+      <tr><td><code>Cybertrap.App</code></td><td>Boot scene, wiring, settings, audio</td><td>Everything</td></tr>
+      <tr><td>Tests</td><td>EditMode for simulation and data checks, PlayMode for smoke tests</td><td>The module under test</td></tr>
+    </tbody>
+  </table></div>
+  <p>Two consequences are worth stating. The three rule modules do not know each other: the scenario raises an alert by submitting a command with the system as actor, and the economy reacts to events like any screen. Screens do not know each other either: "open this flow in the Network screen" is a navigation request sent through the interface layer.</p>
+  <p>This adds three folders to the list in <code>CONVENTIONS.md</code>: <code>Session</code>, <code>Content</code> and <code>App</code>. <code>Multiplayer</code> would then hold only the network transport and the network session.</p>
+
+  <h2 id="session">Solo, one PC, network</h2>
+  <p>Screens talk to the game through one small interface. They do not know whether the game is running here or on another machine.</p>
+  <pre><code>public interface IGameSession {
+    GameStateView State { get; }     // read-only view of the game
+    IEventStream  Events { get; }    // what just happened
+    ClockControl  Clock  { get; }    // pause, speed
+    void Submit(ICommand command);   // the only way to change the world
+}</code></pre>
+  <div class="tw wide"><table>
+    <thead><tr><th>Mode</th><th>How it works</th><th>Needs</th></tr></thead>
+    <tbody>
+      <tr><td>Solo</td><td>A local session. One player holds all five roles, at a slower tempo.</td><td>Nothing else. Needed for the vertical slice (S4) and the solo alpha (S8).</td></tr>
+      <tr><td>Team on one PC (US54)</td><td>The same local session, with one view per role. This is the GDD's fallback if the network mode fails.</td><td>Filtering what each role sees, which the network mode needs anyway.</td></tr>
+      <tr><td>Team on a network (US52, US53)</td><td>One machine, the host, runs the simulation. Other players send commands and receive events. A player who joins or reconnects (US55) receives a full snapshot, in the same format as a save file.</td><td>A transport and a few message types. Prototype in S3 (T041), full mode from S9 (T118, T119).</td></tr>
+    </tbody>
+  </table></div>
+  <p>Because the simulation is not made of GameObjects, a framework that replicates GameObjects fits badly. The lighter route is to use a transport as a pipe and send our own three kinds of message: commands, events, snapshots. See decision D4. The network mode is for a local network only: no Internet play and no relay server (record 0003).</p>
+  <p>In team mode a player sees only the screen of their role, so the navigation keys 1 to 4 are turned off and the state view is filtered per role. The Crisis cell screen is shared by the crisis lead and the communication role (record 0003).</p>
+
+  <h2 id="save">Saving, replay and the debrief</h2>
+  <ul class="plain">
+    <li><b>A snapshot</b> is the game state, the clock, the state of <code>SimRandom</code> and the current act (T031). It serves autosave (US78) and network joins.</li>
+    <li><b>The recorder</b> keeps three things during play: every command with its time and actor, the key events (alerts, notifications, act changes), and the stock price sampled every few seconds. The debrief reads the recorder only, never the live simulation (US48, T094).</li>
+    <li><b>Re-running a game</b> from its seed and its command list gives the same result. The tests use this: a seed and a scripted list of commands, then a check of the final state (US77).</li>
+  </ul>
+
+  <h2 id="decisions">Decisions</h2>
+  <p>D1 to D8 were taken on 14 December 2026 and recorded in <code>docs/decisions/0002-architecture-decisions.md</code>. D9 was narrowed on 15 December (<code>docs/decisions/0003-hosts-network-scope-and-role-views.md</code>). The options stay listed so the reasoning is not lost. The last column says when each choice is checked against reality.</p>
+  <div class="tw wide"><table>
+    <thead><tr><th>Decision</th><th>Options</th><th>Chosen</th><th>Checked</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag dec">D1</span> Keep the core free of Unity?</td><td><ul>
+        <li>Only mark the assemblies "No Engine References". Costs almost nothing.</li>
+        <li>Also add a <code>dotnet/</code> test project that compiles the same files. About a day once. Gives tests and Sonar coverage in CI without a Unity licence.</li>
+        <li>Unity tests only. Needs the Unity licence working in CI (T032), which is not certain.</li></ul></td><td>The first option from the first line of code. The <code>dotnet/</code> test project follows soon, target sprint 3 (a task to add to the board).</td><td>Before T016 (S2)</td></tr>
+      <tr><td><span class="tag dec">D2</span> Data format</td><td><ul>
+        <li>Everything in ScriptableObjects: friendly in the Inspector, unreadable diffs, partners need Unity.</li>
+        <li>Everything in JSON and CSV: clean diffs and spreadsheets, but our own loader and checker, about two days.</li>
+        <li>The mix in <a href="#data">Where data lives</a>, about two days.</li></ul></td><td>The mix.</td><td>Schema in T019 (S2)</td></tr>
+      <tr><td><span class="tag dec">D3</span> Interface technology</td><td><ul>
+        <li>UI Toolkit: one style sheet for the theme, virtualised lists. Less familiar, so a learning curve.</li>
+        <li>uGUI with TextMeshPro: well known, more to wire by hand, theme in code.</li>
+        <li>UI Toolkit for list and text screens, uGUI or world-space for overlays on the 3D view.</li></ul></td><td>The third option, after a one-day spike during the mock-ups (T010).</td><td>Before T024 (S2)</td></tr>
+      <tr><td><span class="tag dec">D4</span> Network library (US51)</td><td><ul>
+        <li>Unity's multiplayer framework with replicated objects: poor fit, no GameObject per host.</li>
+        <li>The same package or its transport used as a pipe, with our own messages.</li>
+        <li>A third-party library: one more dependency and licence to check.</li></ul></td><td>The second option, confirmed by a short test. Local network only (record 0003).</td><td>T026 (S2), go or fallback at T053 (S4)</td></tr>
+      <tr><td><span class="tag dec">D5</span> Network map drawing</td><td><ul>
+        <li>2D world space with an orthographic camera: zoom and detail levels are camera moves.</li>
+        <li>Vector drawing inside a zoomable UI Toolkit panel.</li></ul></td><td>The first option.</td><td>Prototype T022 (S2)</td></tr>
+      <tr><td><span class="tag dec">D6</span> Scene layout</td><td><ul>
+        <li>One scene per screen, loaded on top of a boot scene. As in CONVENTIONS section 9: people working on different screens rarely edit the same scene file. Less memory, a little more plumbing.</li>
+        <li>One game scene with four screen roots switched on and off. Simple, but several people end up editing the same scene.</li></ul></td><td>The first option.</td><td>T021 (S2)</td></tr>
+      <tr><td><span class="tag dec">D7</span> Text handling</td><td><ul>
+        <li>A thin wrapper of our own over a CSV table.</li>
+        <li>Unity's Localization package: more features, heavier set-up.</li></ul></td><td>Our own wrapper. A real translation may never happen after the project, so the package is not worth its set-up. The wrapper still keeps texts out of the code.</td><td>First player-facing text (S2)</td></tr>
+      <tr><td><span class="tag dec">D8</span> Dialogue tool</td><td>Yarn Spinner or Ink. Neither changes the architecture as long as dialogue choices go through commands.</td><td>Ink. With no artist, the team writes the dialogues itself, so ease for non-programmers matters less. Ink is the more complete tool, and the boss scenes should feel alive.</td><td>Integration in T069 (S5)</td></tr>
+      <tr><td><span class="tag">D9</span> Hosts simulated and desks shown</td><td><ul>
+        <li>One desk is one host. Exact and simple, but the game then holds a few hundred hosts, not the "several thousand" of the GDD. Dropped on 15 December.</li>
+        <li>One desk is a group of hosts: the dominant state plus a proportion bar, and a list to reach one host. Keeps the thousands. About two to three days.</li>
+        <li>Show chosen hosts only: unhealthy ones first, plus a sample of healthy ones. About three to four days, and the picture shifts when the sample does.</li></ul></td><td><span class="tag">Open</span> About 3,000 hosts are simulated and no screen draws them all (record 0003). Still to choose between the second and third option.</td><td>Before T019 (S2)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="order">Build order</h2>
+  <p>Mapped onto the board, so each task has a clear place.</p>
+  <div class="tw wide"><table>
+    <thead><tr><th>Sprint</th><th>Architecture work</th></tr></thead>
+    <tbody>
+      <tr><td>S1</td><td>This page (T009), Unity version and URP (T001), conventions (T005)</td></tr>
+      <tr><td>S2</td><td>Event bus (T016), game clock (T017), data schema of the IT model (T019), host automaton (T020). Checks for D3 to D6 (T010, T026, T022, T021).</td></tr>
+      <tr><td>S3</td><td>Serialisable game state (T031), propagation rules (T034), network prototype (T041), <code>dotnet/</code> test project (D1, to add to the board)</td></tr>
+      <tr><td>S4</td><td>3,000 hosts (T044), effects of player actions (T045), act sequencer (T047), vertical slice (T055)</td></tr>
+      <tr><td>S5</td><td>Action queue with durations (T060), Ink integration (T069)</td></tr>
+      <tr><td>S6 to S7</td><td>Propagation tests (T084), recording for the replay (T094), tests in CI (T097)</td></tr>
+      <tr><td>S9 to S10</td><td>Lobby and roles (T118), synchronisation (T119), rights and views per role (T132)</td></tr>
+    </tbody>
+  </table></div>
+
+  <footer>
+    <p>Sources: the <a href="../GDD_CYBERTRAP.html">GDD</a> of 9 November 2026 and the backlog board (task and story ids such as T016 and US05). Everything that is not in one of those two comes from the dev lead, written on 14 December 2026 and reviewed by the team.</p>
+  </footer>
+</main>
+</div>
+
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('#toc a'));
+  var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+  var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))}).filter(Boolean);
+  function mark(id){links.forEach(function(a){a.removeAttribute('aria-current')});if(map[id])map[id].setAttribute('aria-current','true')}
+  if(!('IntersectionObserver' in window)||!heads.length)return;
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting)mark(e.target.id)});
+  },{rootMargin:'-10% 0px -80% 0px'});
+  heads.forEach(function(h){io.observe(h)});
+  mark(heads[0].id);
+})();
+</script>
+</body>
+</html>

@@ -13,7 +13,7 @@
 *.asmdef  text
 *.asmref  text
 
-# Unity YAML: dedicated merge (see docs/SETUP_REPO.md, section 4)
+# Unity YAML: dedicated merge
 *.meta        merge=unityyamlmerge eol=lf
 *.unity       merge=unityyamlmerge eol=lf
 *.prefab      merge=unityyamlmerge eol=lf
