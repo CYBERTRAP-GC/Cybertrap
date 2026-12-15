@@ -27,6 +27,7 @@ Architecture: `docs/architecture/index.html`. Decisions already taken: `docs/dec
 - No `GameObject` or `MonoBehaviour` per simulated host.
 - Modular code: one assembly definition per module, short methods, one responsibility per class.
 - Any logic code comes with EditMode tests using a fixed seed.
+- **One line per third-party file added** in `docs/ASSET_REGISTRY.md` (source, author, license, link, date). Third-party packs go in `Assets/ThirdParty/` and only under a license that allows redistribution (the repo is public). No file without a source and a license.
 
 ## Do not touch
 
