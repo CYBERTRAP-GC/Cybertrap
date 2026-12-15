@@ -2,10 +2,12 @@
 
 CYBERTRAP: a cyber-crisis management serious game, in Unity (C#).
 Context and vision: `README.md`. Design: `docs/GDD_CYBERTRAP.html` (French). Detailed rules: `CONTRIBUTING.md` and `CONVENTIONS.md` (read them, do not copy them here).
+Architecture: `docs/architecture/index.html`. Decisions already taken: `docs/decisions/`.
 
 ## Environment
 
-- Unity version: Unity 6.3 LTS, exact patch in `ProjectSettings/ProjectVersion.txt`. Never change it in a feature PR.
+- Unity version: Unity 6.3 LTS, patch `6000.3.PATCH` (`ProjectSettings/ProjectVersion.txt`). Never change it in a feature PR.
+- Render pipeline: URP (Universal Render Pipeline). Materials and shaders must be URP-compatible (URP Lit, URP Unlit, Shader Graph). Never add Built-in-only shaders or asset packs.
 - EditMode tests from the command line:
   `"<path to Unity>" -batchmode -nographics -projectPath . -runTests -testPlatform EditMode -testResults TestResults/editmode.xml`
 - PlayMode tests: same command with `-testPlatform PlayMode`.
