@@ -29,7 +29,7 @@ Assets produced by the team go in `Assets/_Art/`, third-party packs in `Assets/T
 ## 2. Architecture
 
 - **One assembly definition (`.asmdef`) per module**: `Cybertrap.Core`, `Cybertrap.Simulation`, etc. It enforces modularity and speeds up compilation.
-- **Dependency direction**: `App` depends on everything. `Screens` depend on `UI`, `Core` and the session interface only. `Session` and `Multiplayer` depend on `Simulation`, `Scenario`, `Economy` and `Content`, which depend on `Core`. **Never the reverse**: the simulation knows neither the UI nor the 3D. The full picture, with diagrams and the open decisions, is on the [architecture page](docs/architecture/index.html).
+- **Dependency direction**: `App` depends on everything. `Screens` depend on `UI`, `Core` and the session interface only. `Session` and `Multiplayer` depend on `Simulation`, `Scenario`, `Economy` and `Content`, which depend on `Core`. **Never the reverse**: the simulation knows neither the UI nor the 3D. The full picture, with diagrams and the open decisions, is on the [architecture page](https://cybertrap-gc.github.io/Cybertrap/architecture/).
 - **The simulation is plain C#**, testable without a scene. Screens are views of the game state. This makes team mode realistic.
 - **Player actions are commands** (`ICommand`), serializable, run through a command bus. A single path then applies the action, logs it (decision registry, debrief replay) and synchronizes it over the network.
 - **Time**: the simulation uses the game clock (pausable and accelerable), never `Time.deltaTime` directly.

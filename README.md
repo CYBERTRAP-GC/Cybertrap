@@ -3,7 +3,7 @@
 Serious game about cyber-crisis management. Alone or in a team of 2 to 5, players run the IT department of a fictional financial group (Orséa Capital) facing a ransomware attack while the stock price falls in real time.
 
 Course project by the Game Tech team, with the Cyber Security group.
-The full design is in [`docs/GDD_CYBERTRAP.html`](docs/GDD_CYBERTRAP.html), which remains the source of truth for game design (it is in French).
+The full design is in [`docs/GDD_CYBERTRAP.html`](https://cybertrap-gc.github.io/Cybertrap/GDD_CYBERTRAP.html), which remains the source of truth for game design (it is in French).
 How the code is organised: [architecture page](https://cybertrap-gc.github.io/Cybertrap/architecture/).
 
 ## Status
@@ -47,9 +47,9 @@ docs/                GDD, architecture, mockups, decision records (published wit
 
 The `docs/` folder is published at <https://cybertrap-gc.github.io/Cybertrap/>:
 
-- [`docs/GDD_CYBERTRAP.html`](docs/GDD_CYBERTRAP.html): game design (French), the source of truth.
-- [`docs/architecture/`](docs/architecture/index.html): how the code is organised.
-- [`docs/mockups/`](docs/mockups/index.html): screens and art direction.
+- [`docs/GDD_CYBERTRAP.html`](https://cybertrap-gc.github.io/Cybertrap/GDD_CYBERTRAP.html): game design (French), the source of truth.
+- [`docs/architecture/`](https://cybertrap-gc.github.io/Cybertrap/architecture/): how the code is organised.
+- [`docs/mockups/`](https://cybertrap-gc.github.io/Cybertrap/mockups/): screens and art direction.
 - [`docs/decisions/`](docs/decisions): one record per technical decision (`0000-template.md` to start a new one).
 
 ## Contributing
