@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CYBERTRAP mockups V1</title>
+<meta name="description" content="Screen mockups and art direction for CYBERTRAP, a cyber-crisis management serious game.">
+<style>
+:root{--paper:#F5F7F9;--panel:#FFFFFF;--ink:#13202D;--ink2:#4E5E6F;--line:#D2D9E1;--blue:#2A5D8F;--red:#B8232B;--amber:#7D5200;--amber-soft:#FBEFCF;--code-bg:#EBEFF3;
+--head:"Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;--body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--paper:#0F161E;--panel:#17212C;--ink:#E6EBF0;--ink2:#9CA9B7;--line:#2D3A47;--blue:#88B3DD;--red:#F2656D;--amber:#EFBE59;--amber-soft:#35290C;--code-bg:#1D2833;color-scheme:dark}}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16.5px/1.6 var(--body)}
+a{color:var(--blue);text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:44px 28px 90px}
+h1{font:800 clamp(32px,5vw,54px)/1.05 var(--head);margin:0 0 14px;max-width:16ch}
+h2{font:700 26px/1.15 var(--head);margin:56px 0 16px;padding-top:20px;border-top:1px solid var(--line)}
+p{margin:0 0 .9em;max-width:72ch}
+.lede{font-size:19px;line-height:1.5;color:var(--ink2)}
+.status{border-left:4px solid var(--line);background:var(--code-bg);padding:12px 16px;border-radius:0 8px 8px 0;margin:22px 0;max-width:76ch;font-size:15.5px}
+.status p{margin:0 0 .5em} .status p:last-child{margin:0}
+nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;padding:0;margin:18px 0 0}
+code{background:var(--code-bg);padding:.08em .35em;border-radius:4px;font-size:.9em}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45}
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+th,td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--line)}
+th{background:var(--code-bg);white-space:nowrap} tr:last-child td{border-bottom:0} td:first-child{font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,560px),1fr));gap:26px 22px}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#0C1218}
+figcaption{font-size:14.5px;color:var(--ink2);margin-top:8px}
+figcaption b{color:var(--ink)}
+footer{margin-top:64px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px;color:var(--ink2);max-width:76ch}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p><a href="../">CYBERTRAP</a></p>
+  <h1>Mockups V1</h1>
+  <p class="lede">The four game screens, the menus and the art direction, drawn at 1920×1080 so that sizes map 1:1 to Unity at 1080p.</p>
+  <div class="status">
+    <p>Inside each board, a tag says where an item comes from: <code>GDD</code> (taken from the <a href="../GDD_CYBERTRAP.html">GDD</a>), <code>proposition</code> (not in the GDD), <code>vérifier</code> (risky, listed in the playtest boards), <code>souhaitable</code> (nice-to-have in the GDD annex).</p>
+    <p>The text inside the boards is in French, like the GDD. Names, numbers, alerts and logs are examples: the cyber content and the notification deadlines must be validated by an expert before they go into the game.</p>
+  </div>
+  <nav aria-label="Sections"><ul><li><a href="#s1">Reading and art direction</a></li><li><a href="#s2">Asset pipeline and title screen</a></li><li><a href="#s3">Menus</a></li><li><a href="#s4">In game</a></li><li><a href="#s5">Debrief and playtest</a></li><li><a href="#open">Open points</a></li></ul></nav>
+</header>
+<main>
+<h2 id="s1">Reading and art direction</h2>
+<div class="grid">
+<figure id="01-main">
+  <a href="img/01-main.webp"><img src="img/01-main.webp" width="1920" height="1080" loading="lazy" alt="Reading guide: Reading order, the legend of the tags and the starting constraints."></a>
+  <figcaption><b>Lecture</b> <span class="en">Reading guide. Reading order, the legend of the tags and the starting constraints.</span></figcaption>
+</figure>
+<figure id="02-da1">
+  <a href="img/02-da1.webp"><img src="img/02-da1.webp" width="1920" height="1080" loading="lazy" alt="Palette: day and crisis: One palette, two states, one variable (Crisis01) that turns the interface, the 3D light and the banner from calm to crisis. Host states carry a colour and a pictogram."></a>
+  <figcaption><b>Palette jour et crise</b> <span class="en">Palette: day and crisis. One palette, two states, one variable (Crisis01) that turns the interface, the 3D light and the banner from calm to crisis. Host states carry a colour and a pictogram.</span></figcaption>
+</figure>
+<figure id="03-da2">
+  <a href="img/03-da2.webp"><img src="img/03-da2.webp" width="1920" height="1080" loading="lazy" alt="Typography and components: IBM Plex Sans and Mono (open licence), type scale at 1080p, banner, tabs, notifications and buttons."></a>
+  <figcaption><b>Typographie et composants</b> <span class="en">Typography and components. IBM Plex Sans and Mono (open licence), type scale at 1080p, banner, tabs, notifications and buttons.</span></figcaption>
+</figure>
+<figure id="04-da3">
+  <a href="img/04-da3.webp"><img src="img/04-da3.webp" width="1920" height="1080" loading="lazy" alt="Four views, four registers: How the GDD mood of each screen turns into rules: background, density, type, motion, sound."></a>
+  <figcaption><b>Quatre vues, quatre registres</b> <span class="en">Four views, four registers. How the GDD mood of each screen turns into rules: background, density, type, motion, sound.</span></figcaption>
+</figure>
+<figure id="05-sites">
+  <a href="img/05-sites.webp"><img src="img/05-sites.webp" width="1920" height="1080" loading="lazy" alt="Four sites, one kit: Fifteen modular pieces. The four sites differ only by a small parameter file: light, floor tint, staff density, props."></a>
+  <figcaption><b>Quatre sites, un kit</b> <span class="en">Four sites, one kit. Fifteen modular pieces. The four sites differ only by a small parameter file: light, floor tint, staff density, props.</span></figcaption>
+</figure>
+<figure id="06-rendu">
+  <a href="img/06-rendu.webp"><img src="img/06-rendu.webp" width="1920" height="1080" loading="lazy" alt="Three render options: A flat, B flat with outline, C flat with contact shadows. Preference: B, with a one-day GPU spike and C as the fallback."></a>
+  <figcaption><b>Trois pistes de rendu</b> <span class="en">Three render options. A flat, B flat with outline, C flat with contact shadows. Preference: B, with a one-day GPU spike and C as the fallback.</span></figcaption>
+</figure>
+</div>
+<h2 id="s2">Asset pipeline and title screen</h2>
+<div class="grid">
+<figure id="07-pipeline">
+  <a href="img/07-pipeline.webp"><img src="img/07-pipeline.webp" width="1920" height="1080" loading="lazy" alt="Asset pipeline: From Blender to the screen without an artist: steps, starting budgets and estimated workload."></a>
+  <figcaption><b>Pipeline d&#x27;assets</b> <span class="en">Asset pipeline. From Blender to the screen without an artist: steps, starting budgets and estimated workload.</span></figcaption>
+</figure>
+<figure id="08-titrea">
+  <a href="img/08-titrea.webp"><img src="img/08-titrea.webp" width="1920" height="1080" loading="lazy" alt="Title screen, version A: Night open space with the stock price on a screensaver."></a>
+  <figcaption><b>Titre, version A</b> <span class="en">Title screen, version A. Night open space with the stock price on a screensaver.</span></figcaption>
+</figure>
+<figure id="09-titreb">
+  <a href="img/09-titreb.webp"><img src="img/09-titreb.webp" width="1920" height="1080" loading="lazy" alt="Title screen, version B: Administration workstation: terminal window, screensaver and log."></a>
+  <figcaption><b>Titre, version B</b> <span class="en">Title screen, version B. Administration workstation: terminal window, screensaver and log.</span></figcaption>
+</figure>
+</div>
+<h2 id="s3">Menus</h2>
+<div class="grid">
+<figure id="10-mode">
+  <a href="img/10-mode.webp"><img src="img/10-mode.webp" width="1920" height="1080" loading="lazy" alt="Mode choice: Solo or team."></a>
+  <figcaption><b>Choix du mode</b> <span class="en">Mode choice. Solo or team.</span></figcaption>
+</figure>
+<figure id="11-salon">
+  <a href="img/11-salon.webp"><img src="img/11-salon.webp" width="1920" height="1080" loading="lazy" alt="Lobby and roles: Each player picks a role; an empty role is flagged as an open question."></a>
+  <figcaption><b>Salon et rôles</b> <span class="en">Lobby and roles. Each player picks a role; an empty role is flagged as an open question.</span></figcaption>
+</figure>
+<figure id="12-briefing">
+  <a href="img/12-briefing.webp"><img src="img/12-briefing.webp" width="1920" height="1080" loading="lazy" alt="Briefing: One-minute welcome file, objectives, controls and a map of the group."></a>
+  <figcaption><b>Briefing</b> <span class="en">Briefing. One-minute welcome file, objectives, controls and a map of the group.</span></figcaption>
+</figure>
+<figure id="13-options">
+  <a href="img/13-options.webp"><img src="img/13-options.webp" width="1920" height="1080" loading="lazy" alt="Options: Sound, accessibility and play settings."></a>
+  <figcaption><b>Options</b> <span class="en">Options. Sound, accessibility and play settings.</span></figcaption>
+</figure>
+<figure id="14-formateur">
+  <a href="img/14-formateur.webp"><img src="img/14-formateur.webp" width="1920" height="1080" loading="lazy" alt="Trainer dashboard: Follow a team, inject an event, export results. A nice-to-have in the GDD."></a>
+  <figcaption><b>Espace formateur</b> <span class="en">Trainer dashboard. Follow a team, inject an event, export results. A nice-to-have in the GDD.</span></figcaption>
+</figure>
+</div>
+<h2 id="s4">In game</h2>
+<div class="grid">
+<figure id="15-plateauxcalme">
+  <a href="img/15-plateauxcalme.webp"><img src="img/15-plateauxcalme.webp" width="1920" height="1080" loading="lazy" alt="3D floors, Paris, calm: Floor view before the attack: light interface over the 3D scene, context panel on the selected host."></a>
+  <figcaption><b>Plateaux 3D, Paris calme</b> <span class="en">3D floors, Paris, calm. Floor view before the attack: light interface over the 3D scene, context panel on the selected host.</span></figcaption>
+</figure>
+<figure id="16-plateauxcrise">
+  <a href="img/16-plateauxcrise.webp"><img src="img/16-plateauxcrise.webp" width="1920" height="1080" loading="lazy" alt="3D floors, Paris, crisis: Same scene once the crisis is declared: the palette and the light turn red."></a>
+  <figcaption><b>Plateaux 3D, Paris crise</b> <span class="en">3D floors, Paris, crisis. Same scene once the crisis is declared: the palette and the light turn red.</span></figcaption>
+</figure>
+<figure id="17-plateauxlondres">
+  <a href="img/17-plateauxlondres.webp"><img src="img/17-plateauxlondres.webp" width="1920" height="1080" loading="lazy" alt="3D floors, London, crisis: The trading floor: darker, amber wall of screens, tighter desks."></a>
+  <figcaption><b>Plateaux 3D, Londres crise</b> <span class="en">3D floors, London, crisis. The trading floor: darker, amber wall of screens, tighter desks.</span></figcaption>
+</figure>
+<figure id="18-reseau">
+  <a href="img/18-reseau.webp"><img src="img/18-reseau.webp" width="1920" height="1080" loading="lazy" alt="Network map: 2D map of the group with zoom levels, infected flows and a cut link."></a>
+  <figcaption><b>Réseau</b> <span class="en">Network map. 2D map of the group with zoom levels, infected flows and a cut link.</span></figcaption>
+</figure>
+<figure id="19-soc">
+  <a href="img/19-soc.webp"><img src="img/19-soc.webp" width="1920" height="1080" loading="lazy" alt="SOC: Alert feed, logs and host sheet. Dense and dark, with one beep per critical alert."></a>
+  <figcaption><b>SOC</b> <span class="en">SOC. Alert feed, logs and host sheet. Dense and dark, with one beep per critical alert.</span></figcaption>
+</figure>
+<figure id="20-cellulelock">
+  <a href="img/20-cellulelock.webp"><img src="img/20-cellulelock.webp" width="1920" height="1080" loading="lazy" alt="Crisis cell, locked: Locked until the ransom demand."></a>
+  <figcaption><b>Cellule verrouillée</b> <span class="en">Crisis cell, locked. Locked until the ransom demand.</span></figcaption>
+</figure>
+<figure id="21-celluleouverte">
+  <a href="img/21-celluleouverte.webp"><img src="img/21-celluleouverte.webp" width="1920" height="1080" loading="lazy" alt="Crisis cell, open: Paper-light variant A: ransom, stakeholders, communications, decision registry, stock price."></a>
+  <figcaption><b>Cellule ouverte</b> <span class="en">Crisis cell, open. Paper-light variant A: ransom, stakeholders, communications, decision registry, stock price.</span></figcaption>
+</figure>
+</div>
+<h2 id="s5">Debrief and playtest</h2>
+<div class="grid">
+<figure id="22-debrief">
+  <a href="img/22-debrief.webp"><img src="img/22-debrief.webp" width="1920" height="1080" loading="lazy" alt="Debrief: Replay of the decisions over the stock price and spread curve, with the cause of each effect."></a>
+  <figcaption><b>Débriefing</b> <span class="en">Debrief. Replay of the decisions over the stock price and spread curve, with the cause of each effect.</span></figcaption>
+</figure>
+<figure id="23-playtest1">
+  <a href="img/23-playtest1.webp"><img src="img/23-playtest1.webp" width="1920" height="1080" loading="lazy" alt="Playtest: hypotheses: Fourteen hypotheses with method, proposed threshold and timing."></a>
+  <figcaption><b>Playtest, hypothèses</b> <span class="en">Playtest: hypotheses. Fourteen hypotheses with method, proposed threshold and timing.</span></figcaption>
+</figure>
+<figure id="24-playtest2">
+  <a href="img/24-playtest2.webp"><img src="img/24-playtest2.webp" width="1920" height="1080" loading="lazy" alt="Playtest: protocol: Three sessions, observation grid, dev checks, content to validate, questions for the product owners."></a>
+  <figcaption><b>Playtest, protocole</b> <span class="en">Playtest: protocol. Three sessions, observation grid, dev checks, content to validate, questions for the product owners.</span></figcaption>
+</figure>
+</div>
+<h2 id="open">Answers and open points</h2>
+<p>Answers received after the review of 14 December, and what is still open. The boards above are not redrawn: where they differ, this table wins. Details in <a href="https://github.com/CYBERTRAP-GC/Cybertrap/blob/main/docs/decisions/0003-hosts-network-scope-and-role-views.md">decision 0003</a>.</p>
+<div class="tw"><table>
+<thead><tr><th>Point</th><th>Where we stand</th></tr></thead>
+<tbody>
+<tr><td>Hosts on screen</td><td>About 3,000 hosts are simulated and no screen draws them all. A desk stands for a group of hosts or chosen hosts are shown: still to choose (decision D9 in the <a href="../architecture/#decisions">architecture</a>).</td></tr>
+<tr><td>Team mode</td><td>Local network only. A player sees only the screen of their role, so the navigation keys 1 to 4 and the screen tabs are off in team mode.</td></tr>
+<tr><td>Pause</td><td>In team mode only the trainer can pause, for a technical emergency. The Pause button drawn in the banner is not for players in team mode.</td></tr>
+<tr><td>Trainer</td><td>One team session at a time.</td></tr>
+<tr><td>Score and export</td><td>Weighting of the criteria and export format can wait.</td></tr>
+<tr><td>3D render</td><td>B (outline) is preferred. A one-day spike measures its GPU cost on the Paris floor; C (contact shadows) is the fallback.</td></tr>
+<tr><td>Title screen</td><td>Versions A and B are both kept for now. The team chooses.</td></tr>
+<tr><td>Crisis cell</td><td>Paper-light (A) or dark (B). To test with players.</td></tr>
+</tbody></table></div>
+</main>
+<footer>Mockups V1, exported on 14 December 2026, answers added on 15 December. Images are exports of a design canvas; click an image to open it at full size.</footer>
+</div>
+</body>
+</html>
