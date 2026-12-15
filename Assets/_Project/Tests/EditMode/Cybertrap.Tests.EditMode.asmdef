@@ -4,7 +4,8 @@
     "references": [
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner",
-        "Cybertrap.Core"
+        "Cybertrap.Core",
+        "Cybertrap.Content"
     ],
     "includePlatforms": [
         "Editor"

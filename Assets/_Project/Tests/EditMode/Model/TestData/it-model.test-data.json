@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "description": "Test data for the loader and validator tests. It is not scenario content.",
+  "sites": [
+    { "id": "paris", "nameKey": "site.paris" },
+    { "id": "london", "nameKey": "site.london" }
+  ],
+  "desks": [
+    { "id": "par-open-1", "site": "paris", "zone": "open-space" },
+    { "id": "par-server-room", "site": "paris", "zone": "server-room" },
+    { "id": "lon-trading-1", "site": "london", "zone": "trading-floor" }
+  ],
+  "vlans": [
+    { "id": "par-users", "site": "paris", "tag": 10, "subnet": "10.1.10.0/24", "kind": "users" },
+    { "id": "par-servers", "site": "paris", "tag": 20, "subnet": "10.1.20.0/24", "kind": "servers" },
+    { "id": "lon-users", "site": "london", "tag": 10, "subnet": "10.2.10.0/24", "kind": "users" }
+  ],
+  "devices": [
+    { "id": "par-fw", "site": "paris", "kind": "firewall", "vlans": [ "par-users", "par-servers" ] },
+    { "id": "par-vpn", "site": "paris", "kind": "vpnGateway", "vlans": [ "par-servers" ] },
+    { "id": "lon-vpn", "site": "london", "kind": "vpnGateway", "vlans": [ "lon-users" ] }
+  ],
+  "links": [
+    { "id": "par-fw-vpn", "kind": "lan", "from": "par-fw", "to": "par-vpn" },
+    { "id": "par-lon-vpn", "kind": "vpn", "from": "par-vpn", "to": "lon-vpn" }
+  ],
+  "routes": [
+    { "fromVlan": "par-users", "toVlan": "par-servers", "via": "par-fw" }
+  ],
+  "hostGroups": [
+    {
+      "id": "par-workstations", "site": "paris", "vlan": "par-users", "desk": "par-open-1",
+      "count": 12, "namePattern": "PAR-WS-{0:000}", "startIndex": 1
+    },
+    {
+      "id": "lon-workstations", "site": "london", "vlan": "lon-users", "desk": "lon-trading-1",
+      "count": 5, "namePattern": "LON-WS-{0:000}", "startIndex": 1
+    }
+  ],
+  "hosts": [
+    {
+      "id": "PAR-DC-01", "site": "paris", "vlan": "par-servers", "desk": "par-server-room",
+      "role": "domainController", "reachFromVlans": [ "par-users" ]
+    },
+    {
+      "id": "PAR-ARIA-01", "site": "paris", "vlan": "par-servers", "desk": "par-server-room",
+      "role": "aiAgent"
+    }
+  ],
+  "accounts": [
+    { "id": "svc-aria", "kind": "service", "privilege": "elevated", "hosts": [ "PAR-ARIA-01" ] }
+  ]
+}
