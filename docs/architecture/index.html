@@ -359,7 +359,7 @@ public sealed class HostTable {
   </ul>
 
   <h2 id="decisions">Decisions</h2>
-  <p>D1 to D8 were taken on 14 December 2026 and recorded in <code>docs/decisions/0002-architecture-decisions.md</code>. D9 was narrowed on 15 December (<code>docs/decisions/0003-hosts-network-scope-and-role-views.md</code>). The options stay listed so the reasoning is not lost. The last column says when each choice is checked against reality.</p>
+  <p>D1 to D8 were taken on 14 December 2026 and recorded in <code>docs/decisions/0002-architecture-decisions.md</code>. D9 was narrowed on 15 December (<code>docs/decisions/0003-hosts-network-scope-and-role-views.md</code>) and settled the same day, with the shape of the IT model file (<code>docs/decisions/0004-it-model-schema.md</code>). The options stay listed so the reasoning is not lost. The last column says when each choice is checked against reality.</p>
   <div class="tw wide"><table>
     <thead><tr><th>Decision</th><th>Options</th><th>Chosen</th><th>Checked</th></tr></thead>
     <tbody>
@@ -392,7 +392,7 @@ public sealed class HostTable {
       <tr><td><span class="tag">D9</span> Hosts simulated and desks shown</td><td><ul>
         <li>One desk is one host. Exact and simple, but the game then holds a few hundred hosts, not the "several thousand" of the GDD. Dropped on 15 December.</li>
         <li>One desk is a group of hosts: the dominant state plus a proportion bar, and a list to reach one host. Keeps the thousands. About two to three days.</li>
-        <li>Show chosen hosts only: unhealthy ones first, plus a sample of healthy ones. About three to four days, and the picture shifts when the sample does.</li></ul></td><td><span class="tag">Open</span> About 3,000 hosts are simulated and no screen draws them all (record 0003). Still to choose between the second and third option.</td><td>Before T019 (S2)</td></tr>
+        <li>Show chosen hosts only: unhealthy ones first, plus a sample of healthy ones. About three to four days, and the picture shifts when the sample does.</li></ul></td><td>The second option: a desk stands for a group of hosts, and every host in the IT model names its desk. About 3,000 hosts are simulated and no screen draws them all (records 0003 and 0004).</td><td>Schema in T019 (S2), display in T021 and T022</td></tr>
     </tbody>
   </table></div>
 
