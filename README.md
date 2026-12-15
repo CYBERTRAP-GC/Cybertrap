@@ -12,7 +12,7 @@ Pre-production. Planned milestones: vertical slice (S4), solo alpha (S8), beta (
 
 ## Requirements
 
-- Unity **6.3 LTS**, patch `6000.3.PATCH` (the one in `ProjectSettings/ProjectVersion.txt`), with the Windows and WebGL modules. Render pipeline: **URP** (Universal Render Pipeline). Why: [ADR 0001](docs/decisions/0001-unity-6-3-lts-and-urp.md).
+- Unity **6.3 LTS**, patch `6000.3.30f1` (the one in `ProjectSettings/ProjectVersion.txt`), with the Windows and WebGL modules. Render pipeline: **URP** (Universal Render Pipeline). Why: [ADR 0001](docs/decisions/0001-unity-6-3-lts-and-urp.md).
 - Git and [Git LFS](https://git-lfs.com). Run `git lfs install` **before** the first clone.
 
 ## Getting started
