@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 
@@ -12,7 +13,7 @@ namespace Cybertrap.Content.Schema
         /// <exception cref="System.FormatException">The name pattern is not a valid format string.</exception>
         public static List<string> ExpandNames(ItModelJson.HostGroupJson group)
         {
-            var names = new List<string>(group.Count);
+            var names = new List<string>(Math.Max(group.Count, 0));
             for (int i = 0; i < group.Count; i++)
             {
                 int number = group.StartIndex + i;
