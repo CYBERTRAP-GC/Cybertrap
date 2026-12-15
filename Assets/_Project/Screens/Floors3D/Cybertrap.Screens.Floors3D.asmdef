@@ -1,0 +1,17 @@
+{
+    "name": "Cybertrap.Screens.Floors3D",
+    "rootNamespace": "Cybertrap.Screens.Floors3D",
+    "references": [
+        "Cybertrap.Core",
+        "Cybertrap.UI"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

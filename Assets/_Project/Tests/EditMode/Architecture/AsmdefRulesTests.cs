@@ -1,0 +1,118 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using NUnit.Framework;
+
+namespace Cybertrap.Tests.EditMode.Architecture
+{
+    /// <summary>
+    /// Keeps the module rules of CONVENTIONS section 2 true: who may reference whom, and which
+    /// modules never see the engine. A new module is added to the table below and to CONVENTIONS.
+    /// </summary>
+    public sealed class AsmdefRulesTests
+    {
+        private const string ProjectPrefix = "Cybertrap.";
+        private const string TestsPrefix = "Cybertrap.Tests.";
+        private const string ScreensPrefix = "Cybertrap.Screens.";
+        private const string AppModule = "Cybertrap.App";
+        private const string CoreModule = "Cybertrap.Core";
+
+        private static readonly string[] OnlyCore = { CoreModule };
+        private static readonly string[] CoreAndUi = { CoreModule, "Cybertrap.UI" };
+
+        private static readonly Dictionary<string, string[]> AllowedReferences = new()
+        {
+            [CoreModule] = Array.Empty<string>(),
+            ["Cybertrap.Simulation"] = OnlyCore,
+            ["Cybertrap.Scenario"] = OnlyCore,
+            ["Cybertrap.Economy"] = OnlyCore,
+            ["Cybertrap.Content"] = OnlyCore,
+            ["Cybertrap.UI"] = OnlyCore,
+            ["Cybertrap.Session"] = new[]
+            {
+                CoreModule, "Cybertrap.Simulation", "Cybertrap.Scenario", "Cybertrap.Economy", "Cybertrap.Content"
+            },
+        };
+
+        private static readonly string[] EngineFreeModules =
+        {
+            CoreModule, "Cybertrap.Simulation", "Cybertrap.Scenario", "Cybertrap.Economy", "Cybertrap.Content"
+        };
+
+        private static IReadOnlyList<AsmdefInfo> Modules()
+        {
+            return AsmdefCatalog.LoadProjectAsmdefs()
+                .Where(asmdef => asmdef.Name.StartsWith(ProjectPrefix, StringComparison.Ordinal))
+                .ToList();
+        }
+
+        // Screens are looked up by prefix, tests and the App module may reference anything.
+        private static bool TryGetAllowed(string module, out string[] allowed)
+        {
+            allowed = null;
+            if (module.StartsWith(ScreensPrefix, StringComparison.Ordinal))
+            {
+                allowed = CoreAndUi;
+                return true;
+            }
+
+            return AllowedReferences.TryGetValue(module, out allowed);
+        }
+
+        private static bool IsUnrestricted(string module)
+        {
+            return module == AppModule || module.StartsWith(TestsPrefix, StringComparison.Ordinal);
+        }
+
+        [Test]
+        public void Catalog_ProjectAssets_ContainsTheCoreModule()
+        {
+            bool found = Modules().Any(asmdef => asmdef.Name == CoreModule);
+
+            Assert.That(found, Is.True, "Cybertrap.Core.asmdef was not found under Assets/_Project.");
+        }
+
+        [Test]
+        public void Asmdef_EveryModule_IsDeclaredInTheRules()
+        {
+            List<string> unknown = Modules()
+                .Select(asmdef => asmdef.Name)
+                .Where(name => !IsUnrestricted(name) && !TryGetAllowed(name, out _))
+                .ToList();
+
+            Assert.That(unknown, Is.Empty,
+                "Add these modules to the rules table and to CONVENTIONS section 2: " + string.Join(", ", unknown));
+        }
+
+        [Test]
+        public void Asmdef_Module_ReferencesOnlyAllowedModules()
+        {
+            var violations = new List<string>();
+            foreach (AsmdefInfo asmdef in Modules())
+            {
+                if (IsUnrestricted(asmdef.Name) || !TryGetAllowed(asmdef.Name, out string[] allowed))
+                {
+                    continue;
+                }
+
+                violations.AddRange(asmdef.References
+                    .Where(reference => reference.StartsWith(ProjectPrefix, StringComparison.Ordinal))
+                    .Where(reference => !allowed.Contains(reference))
+                    .Select(reference => asmdef.Name + " must not reference " + reference));
+            }
+
+            Assert.That(violations, Is.Empty, string.Join("; ", violations));
+        }
+
+        [Test]
+        public void Asmdef_EngineFreeModule_HasNoEngineReferences()
+        {
+            List<string> violations = Modules()
+                .Where(asmdef => EngineFreeModules.Contains(asmdef.Name) && !asmdef.NoEngineReferences)
+                .Select(asmdef => asmdef.Name + " must set noEngineReferences to true")
+                .ToList();
+
+            Assert.That(violations, Is.Empty, string.Join("; ", violations));
+        }
+    }
+}

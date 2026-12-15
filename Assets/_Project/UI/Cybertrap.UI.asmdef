@@ -1,0 +1,16 @@
+{
+    "name": "Cybertrap.UI",
+    "rootNamespace": "Cybertrap.UI",
+    "references": [
+        "Cybertrap.Core"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
