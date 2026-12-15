@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CYBERTRAP documentation</title>
+<meta name="description" content="Design, architecture and mockups of CYBERTRAP, a cyber-crisis management serious game.">
+<style>
+:root{--paper:#F5F7F9;--panel:#FFFFFF;--ink:#13202D;--ink2:#4E5E6F;--line:#D2D9E1;--blue:#2A5D8F;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--paper:#0F161E;--panel:#17212C;--ink:#E6EBF0;--ink2:#9CA9B7;--line:#2D3A47;--blue:#88B3DD;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif}
+a{color:var(--blue);text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:3px}
+main{max-width:760px;margin:0 auto;padding:56px 24px 80px}
+h1{font:800 clamp(34px,6vw,54px)/1.05 "Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;margin:0 0 14px}
+p{color:var(--ink2);margin:0 0 1.2em}
+ul{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px}
+li a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;text-decoration:none;color:var(--ink)}
+li a:hover,li a:focus-visible{border-color:var(--blue)}
+li b{display:block}
+li span{color:var(--ink2);font-size:15px}
+</style>
+</head>
+<body>
+<main>
+<h1>CYBERTRAP</h1>
+<p>A serious game about cyber-crisis management: alone or in a team of 2 to 5, players run the IT department of a fictional financial group facing a ransomware attack while the stock price falls. Course project, with the Cyber Security group as partner.</p>
+<ul>
+  <li><a href="GDD_CYBERTRAP.html"><b>Game design document</b><span>The source of truth for game design. In French.</span></a></li>
+  <li><a href="architecture/"><b>Architecture</b><span>How the code is organised, and the technical decisions.</span></a></li>
+  <li><a href="mockups/"><b>Mockups V1</b><span>Screens and art direction.</span></a></li>
+</ul>
+<p style="margin-top:36px;font-size:15px">Source code and contribution rules: <a href="https://github.com/CYBERTRAP-GC/Cybertrap">github.com/CYBERTRAP-GC/Cybertrap</a>.</p>
+</main>
+</body>
+</html>
