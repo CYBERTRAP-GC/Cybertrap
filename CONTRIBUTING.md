@@ -62,7 +62,7 @@ The CI checks the **PR title** and the **branch name**. Since we squash merge, t
 
 ## Pull requests
 
-- **One PR = one topic.** Target: 400 changed lines at most, excluding `.meta`, scenes, prefabs and binary assets. The CI warns above 400 and fails above 1000, unless the `size-approved` label is set (lead's decision, justified in the PR).
+- **One PR = one topic.** Target: 1,000 changed lines at most, excluding `.meta`, scenes, prefabs and binary assets. The CI warns above 1,000 and fails above 2,500, unless the `size-approved` label is set (lead's decision, justified in the PR).
 - Open the PR as a **draft** until it is ready, and fill in the template. Unity tests are skipped on drafts and start when you mark the PR as ready for review.
 - Link the board task (`T020`) and the story (`US08`).
 - Add a screenshot or GIF for any visible change.
