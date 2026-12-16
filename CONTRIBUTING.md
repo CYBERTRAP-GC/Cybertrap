@@ -76,7 +76,7 @@ The CI checks the **PR title** and the **branch name**. Since we squash merge, t
 - **AI agents** (Copilot, Claude, etc.): they comment, do not block and do not count as an approval. The author answers or fixes their useful remarks. The human reviewer reads the diff and stays responsible for what they approve.
 - Turnaround: first answer within 1 working day. Waiting PRs are mentioned at the daily (Monday to Thursday, 11:30).
 - The reviewer checks: it answers the task, it is readable and modular, no magic number or hardcoded player text, tests for logic, no useless file (`.meta` present, nothing from `Library`).
-- **AI-generated code** is the author's code. They read it, understand it and test it before pushing. Tick the dedicated box in the template if AI produced a significant part of the PR.
+- **AI-generated code** is the author's code. They read it, understand it and test it before pushing.
 
 ## Merge
 
