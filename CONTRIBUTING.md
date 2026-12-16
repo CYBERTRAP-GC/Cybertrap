@@ -71,7 +71,7 @@ The CI checks the **PR title** and the **branch name**. Since we squash merge, t
 
 ## Reviews
 
-- **1 human approval required.** For sensitive paths (`Core`, `Simulation`, `Multiplayer`, `.github`, `ProjectSettings`, `Packages`), request the lead as a reviewer. This is a convention, not enforced by GitHub (no code owner rule in V1).
+- **1 human approval required.** The lead is requested as a reviewer on every PR automatically (`.github/CODEOWNERS`). For sensitive paths (`Core`, `Simulation`, `Multiplayer`, `.github`, `ProjectSettings`, `Packages`), their review is expected. This is a convention, not enforced by GitHub: the ruleset does not require code owner approval, so the lead's own PRs are not blocked.
 - No self-approval. A new push dismisses the approval. Conversations must be resolved before the merge.
 - **AI agents** (Copilot, Claude, etc.): they comment, do not block and do not count as an approval. The author answers or fixes their useful remarks. The human reviewer reads the diff and stays responsible for what they approve.
 - Turnaround: first answer within 1 working day. Waiting PRs are mentioned at the daily (Monday to Thursday, 11:30).
