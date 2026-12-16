@@ -19,5 +19,3 @@ Board: `T___` (story `US__`)
 ## Test plan
 
 -
-
-* [ ] A significant part of this PR was produced by an AI, and I have read and understood it

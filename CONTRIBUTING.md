@@ -62,7 +62,7 @@ The CI checks the **PR title** and the **branch name**. Since we squash merge, t
 
 ## Pull requests
 
-- **One PR = one topic.** Target: 400 changed lines at most, excluding `.meta`, scenes, prefabs and binary assets. The CI warns above 400 and fails above 1000, unless the `size-approved` label is set (lead's decision, justified in the PR).
+- **One PR = one topic.** Target: 1,000 changed lines at most, excluding `.meta`, scenes, prefabs and binary assets. The CI warns above 1,000 and fails above 2,500, unless the `size-approved` label is set (lead's decision, justified in the PR).
 - Open the PR as a **draft** until it is ready, and fill in the template. Unity tests are skipped on drafts and start when you mark the PR as ready for review.
 - Link the board task (`T020`) and the story (`US08`).
 - Add a screenshot or GIF for any visible change.
@@ -71,12 +71,12 @@ The CI checks the **PR title** and the **branch name**. Since we squash merge, t
 
 ## Reviews
 
-- **1 human approval required.** For sensitive paths (`Core`, `Simulation`, `Multiplayer`, `.github`, `ProjectSettings`, `Packages`), request the lead as a reviewer. This is a convention, not enforced by GitHub (no code owner rule in V1).
+- **1 human approval required.** The lead is requested as a reviewer on every PR automatically (`.github/CODEOWNERS`). For sensitive paths (`Core`, `Simulation`, `Multiplayer`, `.github`, `ProjectSettings`, `Packages`), their review is expected. This is a convention, not enforced by GitHub: the ruleset does not require code owner approval, so the lead's own PRs are not blocked.
 - No self-approval. A new push dismisses the approval. Conversations must be resolved before the merge.
 - **AI agents** (Copilot, Claude, etc.): they comment, do not block and do not count as an approval. The author answers or fixes their useful remarks. The human reviewer reads the diff and stays responsible for what they approve.
 - Turnaround: first answer within 1 working day. Waiting PRs are mentioned at the daily (Monday to Thursday, 11:30).
 - The reviewer checks: it answers the task, it is readable and modular, no magic number or hardcoded player text, tests for logic, no useless file (`.meta` present, nothing from `Library`).
-- **AI-generated code** is the author's code. They read it, understand it and test it before pushing. Tick the dedicated box in the template if AI produced a significant part of the PR.
+- **AI-generated code** is the author's code. They read it, understand it and test it before pushing.
 
 ## Merge
 
