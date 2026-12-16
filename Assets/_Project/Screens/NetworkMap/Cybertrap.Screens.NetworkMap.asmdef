@@ -1,0 +1,17 @@
+{
+    "name": "Cybertrap.Screens.NetworkMap",
+    "rootNamespace": "Cybertrap.Screens.NetworkMap",
+    "references": [
+        "Cybertrap.Core",
+        "Cybertrap.UI"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

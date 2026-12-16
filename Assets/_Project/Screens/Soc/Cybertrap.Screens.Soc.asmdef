@@ -1,0 +1,17 @@
+{
+    "name": "Cybertrap.Screens.Soc",
+    "rootNamespace": "Cybertrap.Screens.Soc",
+    "references": [
+        "Cybertrap.Core",
+        "Cybertrap.UI"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
