@@ -1,25 +1,26 @@
-# Prototype assets
+# Asset needs
 
-What the prototype needs (task T011), and the candidate packs for each need (T012, T013). It replaces the workbook `Assets_du_prototype_CYBERTRAP_V4.xlsx`, now a Markdown file so that changes can be reviewed line by line in a PR.
+What the game needs in assets, and the candidate packs for each need (tasks T011, T012, T013). The list starts with the prototype and grows with each milestone: the *Priority* column tells when an asset is needed.
 
 - **17** assets have the priority *Prototype*. **0** is validated.
-- This file is a working list: needs, candidates, state. What is actually imported, and the packs already rejected, are in [ASSET_REGISTRY.md](ASSET_REGISTRY.md). A pack is imported only after its license is read and its registry line written.
+- This file is where the team **chooses**: needs, candidates, decision, and the packs already rejected. It is a working list. What is actually in the repository, with its license, is in [ASSET_REGISTRY.md](ASSET_REGISTRY.md).
+- A pack leaves this file for the registry when it is *validated*, then imported: the team has read its license text and its registry line is written.
 - Formats, budgets and import settings: [ASSET_PIPELINE.md](ASSET_PIPELINE.md).
 
 **Priority**: *Prototype* = needed for the first playable version. *Later* = after.
-**Status**: *To validate* = candidates found, nothing chosen. *To model* = no pack found, to make in Blender. *Placeholder* = a stand-in is enough for now.
-**License notes**: "verified" = read in the pack or repository. "stated on the page" = announced by the author, not yet read in detail.
+**Status**: *To validate* = candidates found, nothing chosen. *Validated* = a pack is chosen and its license text has been read by the team (task T012): it can be imported. *To model* = no pack found, to make in Blender. *Placeholder* = a stand-in is enough for now.
+**License notes**: "verified" = read in the pack or repository. "stated on the page" = announced by the author, not yet read in detail. Neither is a validation: the team still has to read the license and check that use in a game distributed by a third party is allowed before importing.
 
 ## Building structure
 
 | Asset | Detail | Priority | Status | Candidates and license | Notes |
 |---|---|---|---|---|---|
-| Walls | Solid, with opening, corner | Prototype | To validate | 1. [Kenney Building Kit](https://kenney-assets.itch.io/building-kit): CC0 (verified)<br>2. Modular Office by Forsunka, low poly office walls ([page](https://forsunka.itch.io/modular-office-3d-set)): CC0 (stated on the itch.io page) | Base of the modular kit. House style, to recolor with the slate palette. |
+| Walls | Solid, with opening, corner | Prototype | To validate | 1. [Kenney Building Kit](https://kenney-assets.itch.io/building-kit): CC0 (verified)<br>2. Modular Office by Forsunka, low poly office walls ([page](https://forsunka.itch.io/modular-office-3d-set)): CC0 (stated on the itch.io page) | Base of the modular kit. House style, to recolor with the slate palette. Kenney Building Kit: attribution not required. Modular Office: 30+ low poly office pieces (one floor and wall type, 2 door types, furniture), credit desirable but not required, windows not listed. |
 | Floors | Carpet or light tile, dark variant for the server room | Prototype | To validate | 1. Kenney Building Kit: CC0 (verified)<br>2. Modular Office by Forsunka, one floor type: CC0 (stated on the itch.io page) | Server room technical floor: a simple recoloring. |
 | Glazing | Glass partition (executive floor, Paris) | Prototype | To validate | Kenney Building Kit (windows), partition to model: CC0 (verified) | The partition of the mockup is a frame and a plane, 5 minutes in Blender. No second office pack found. |
 | Doors | Plain, glazed | Prototype | To validate | 1. Kenney Building Kit (doors): CC0 (verified)<br>2. Modular Office by Forsunka, 2 door types: CC0 (stated on the itch.io page) | |
-| Ceiling and lighting | Neon tubes or light panels (top-down view: optional) | Later | To validate | 1. [Simple Ceiling Lamp](https://opengameart.org/node/75900) by Djsedj: CC0 (stated on the OpenGameArt page)<br>2. [Ceiling Lamp](https://opengameart.org/content/ceiling-lamp) by NotionHD: CC0 (stated on the OpenGameArt page) | Top-down view: the ceiling is not visible. |
-| Stairs and elevator | | Later | To validate | 1. Kenney Building Kit (stairs): CC0 (same pack as above)<br>2. [Low-poly Stairs](https://opengameart.org/content/low-poly-stairs) by Clint Bellanger, up and down, `.blend` without texture: CC0 (stated on the OpenGameArt page) | Not needed for the slice. Elevator: no source found, to model if needed. |
+| Ceiling and lighting | Neon tubes or light panels (top-down view: optional) | Later | To validate | 1. [Simple Ceiling Lamp](https://opengameart.org/node/75900) by Djsedj: CC0 (stated on the OpenGameArt page)<br>2. [Ceiling Lamp](https://opengameart.org/content/ceiling-lamp) by NotionHD: CC0 (stated on the OpenGameArt page) | Top-down view: the ceiling is not visible. Simple Ceiling Lamp: OBJ file. Ceiling Lamp: one modern lamp with a bulb. |
+| Stairs and elevator | | Later | To validate | 1. Kenney Building Kit (stairs): CC0 (same pack as above)<br>2. [Low-poly Stairs](https://opengameart.org/content/low-poly-stairs) by Clint Bellanger, up and down, `.blend` without texture: CC0 (stated on the OpenGameArt page) | Not needed for the slice. Elevator: no source found, to model if needed. Stairs not checked in the Kenney Building Kit archive. |
 
 ## Furniture and workstations
 
@@ -29,7 +30,7 @@ What the prototype needs (task T011), and the candidate packs for each need (T01
 | Office chair | | Prototype | To validate | 1. Kenney Furniture Kit: CC0 (verified)<br>2. Quaternius Furniture Low Poly: CC0 (verified) | Check that an office chair is in the archive. |
 | Workstation | Tower or laptop with screen, very low poly (thousands of instances) | Prototype | To validate | 1. Kenney Furniture Kit (screen, keyboard): CC0 (verified)<br>2. [Office Low Poly Pack](https://mreliptik.itch.io/office-low-poly-pack) by mreliptik (laptop, keyboard, mouse): CC0 (stated on the itch.io page) | Sized for the player's click. Merge desk, chair, case and screens into one model of 500 triangles or less (mockup budget). |
 | Standalone screen | For the trading room (London) | Later | To validate | 1. Kenney Furniture Kit: CC0 (verified)<br>2. Office Low Poly Pack by mreliptik (corner desk, laptop; screen to check): CC0 (stated on the itch.io page) | For the trading room (a wall of six screens, to assemble). |
-| Ambient props | Low partition, plants, printer, water cooler | Later | To validate | 1. [KayKit Furniture Bits](https://kaylousberg.itch.io/furniture-bits): CC0 (stated on the itch.io page)<br>2. Office Low Poly Pack by mreliptik (printer, tablet, laptop): CC0 (stated on the itch.io page) | Check what the archives contain before validating. |
+| Ambient props | Low partition, plants, printer, water cooler | Later | To validate | 1. [KayKit Furniture Bits](https://kaylousberg.itch.io/furniture-bits): CC0 (stated on the itch.io page)<br>2. Office Low Poly Pack by mreliptik (printer, tablet, laptop): CC0 (stated on the itch.io page) | Check what the archives contain before validating (printer, plants, tables not checked). KayKit: the author asks not to resell unmodified copies nor claim the assets as one's own. |
 | Meeting table | Crisis cell, executive room | Later | To validate | 1. Kenney Furniture Kit (tables): CC0 (verified)<br>2. KayKit Furniture Bits: CC0 (stated on the itch.io page) | |
 
 ## Infrastructure
@@ -44,9 +45,9 @@ What the prototype needs (task T011), and the candidate packs for each need (T01
 
 | Asset | Detail | Priority | Status | Candidates and license | Notes |
 |---|---|---|---|---|---|
-| Generic employee | Low poly silhouette, 3 to 4 color variants (static) | Prototype | To validate | 1. [Kenney Blocky Characters](https://opengameart.org/content/blocky-characters): CC0 (Kenney's CC0 collection on OpenGameArt)<br>2. [Quaternius Animated Characters Pack](https://opengameart.org/content/all-cc0-uploader-quaternius), flat-color low poly (civilian or suit characters to check): CC0 (stated on the OpenGameArt page) | Style 1: blocks (Kenney). Style 2: flat low poly (Quaternius). Triangle budget ignored, 4 color variants to check. Kenney Animated Characters 3 dropped: same style as 1. |
-| Employee animations | Sitting, standing, worried, on the phone | Later | To validate | 1. [Quaternius Universal Animation Library](https://quaternius.itch.io/universal-animation-library) (sitting, movement; humanoid rig): CC0 (stated on the itch.io page)<br>2. [KayKit Character Animations](https://opengameart.org/content/kaykit-character-animations) (idle, walk, wave; for KayKit characters): CC0 (stated on the OpenGameArt page) | Standing, worried and phone: not confirmed in the lists seen, to check. The rig must be retargeted on the chosen character. KayKit: the author asks not to resell unmodified copies. |
-| NPC portraits | CEO, CIO, lawyer, contractor, journalist: avatars or silhouettes (see US87) | Later | To validate | 1. [Kenney Modular Characters](https://kenney.nl/assets/modular-characters) (2D vector, modular characters): CC0 (stated on the kenney.nl page)<br>2. [Interfaces](https://www.github.com/cjdowner/interfaces) by cjdowner (illustrated avatars): CC0 (stated in the GitHub repository) | 2D avatars or silhouettes (US87). |
+| Generic employee | Low poly silhouette, 3 to 4 color variants (static) | Prototype | To validate | 1. [Kenney Blocky Characters](https://opengameart.org/content/blocky-characters): CC0 (Kenney's CC0 collection on OpenGameArt)<br>2. [Quaternius Animated Characters Pack](https://opengameart.org/content/all-cc0-uploader-quaternius), flat-color low poly (civilian or suit characters to check): CC0 (stated on the OpenGameArt page) | Style 1: blocks (Kenney). Style 2: flat low poly (Quaternius). Triangle budget ignored (the pipeline budget for an employee is 700), 4 color variants to check. Kenney Blocky Characters: the OpenGameArt page belongs to a collection of Kenney's CC0 assets, its own license field was not seen. Quaternius Animated Characters Pack: known only from the author's CC0 collection list on OpenGameArt, page and content to check (civilian or suit characters, triangle count). Kenney Animated Characters 3 dropped: same style as 1. |
+| Employee animations | Sitting, standing, worried, on the phone | Later | To validate | 1. [Quaternius Universal Animation Library](https://quaternius.itch.io/universal-animation-library) (sitting, movement; humanoid rig): CC0 (stated on the itch.io page)<br>2. [KayKit Character Animations](https://opengameart.org/content/kaykit-character-animations) (idle, walk, wave; for KayKit characters): CC0 (stated on the OpenGameArt page) | Standing, worried and phone: not confirmed in the lists seen, to check. Universal Animation Library: free Standard version, sitting and locomotion listed. The rig must be retargeted on the chosen character. KayKit: the author asks not to resell unmodified copies. |
+| NPC portraits | CEO, CIO, lawyer, contractor, journalist: avatars or silhouettes (see US87) | Later | To validate | 1. [Kenney Modular Characters](https://kenney.nl/assets/modular-characters) (2D vector, modular characters): CC0 (stated on the kenney.nl page)<br>2. [Interfaces](https://www.github.com/cjdowner/interfaces) by cjdowner (illustrated avatars): CC0 (stated in the GitHub repository) | 2D avatars or silhouettes (US87). Kenney Modular Characters: 2D vector, 425 files. Interfaces: illustrated avatars, style and content to check. |
 
 ## Host states
 
@@ -85,3 +86,26 @@ The mockups are drawn with **IBM Plex Sans** (reading) and **IBM Plex Mono** (da
 | Server room | Ventilation, continuous hum | Later | To validate | [Room Tone, Sci Fi, Large Hall](https://freesound.org/s/353159) by Kinoton: CC0 (stated on the Freesound page) | Soft ventilation, the author cites a server room as a use. Loop to check. Rejected: Data_Center_Singing_Servers (Sampling+ license). |
 | Calm music | Menu, normal day | Later | To validate | 1. [Calm Ambient 1 (Synthwave 4k)](https://opengameart.org/node/97098) by cynicmusic: CC0 (stated on the OpenGameArt page)<br>2. [Mandatory Overtime](https://opengameart.org/content/mandatory-overtime) by Joth (a more uneasy loop): CC0 (stated on the OpenGameArt page) | 2 can serve as a transition before the attack. |
 | Crisis music | Attack in progress, crisis cell | Later | To validate | 1. [Dark Sci-Fi Audio Pack](https://opengameart.org/content/dark-sci-fi-audio-pack) by SRG774 (tracks Pulse and Urgent): CC0 (stated on the OpenGameArt page)<br>2. [Perpetual Tension](https://opengameart.org/node/15536) by Zander Noriega: CC BY 3.0, credit required | 1 is presented as sci-fi: check by ear that it stays in the office theme. Credit for 2: "Perpetual Tension" by Zander Noriega, CC BY 3.0, with the link. |
+
+## Rejected packs
+
+Kept so that nobody proposes them again.
+
+| Pack                                                | Author     | Link                                                           | Reason                                                                         |
+| --------------------------------------------------- | ---------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| VNB Low Poly Office Set                             | VNB        | https://vnbp.itch.io/low-poly-3d-office-set-vnb                | No license information on the page.                                            |
+| Low Poly Office Pack: Characters & Props            | (Asset Store publisher) | https://assetstore-fallback.unity.com/packages/3d/characters/low-poly-office-pack-characters-props-119386 | Standard Asset Store license, not suited to a public repository.               |
+| Ultimate Modular Women Pack                         | Quaternius | https://bazaar.blendernation.com/listing/ultimate-modular-women-pack/ | Free for commercial use according to the page, but CC0 not confirmed.          |
+| Lo-fi Computer Desk Asset Pack                      | hauntedgato | https://hauntedgato.itch.io/lo-fi-computer-desk-asset-pack     | Not free (minimum 2.99 USD).                                                   |
+| Kenney Mini Characters 1, Prototype Kit, Nature Kit, Furniture Kit (props row) | Kenney | https://kenney.nl/assets/mini-characters-1 | Invalidated by the team for their rows (style).                               |
+| Kenney Animated Characters 3 | Kenney | https://kenney-assets.itch.io/animated-characters-3 | Same author and style family as Kenney Blocky Characters: T012 asks for two different styles. |
+| Universal Base Characters | Quaternius | https://quaternius.itch.io/universal-base-characters | About 13,000 triangles per character: not low poly. |
+| Low Poly + Realistic Electronics - Tech Props | Romandy Development | https://www.fab.com/listings/0a04f831-55ba-4af4-a46f-e927745060fb | Paid (about 15 USD). |
+| Cyberpunk Game Kit | Quaternius | https://quaternius.com/packs/cyberpunkgamekit.html | CC0 not stated in the pages seen. |
+| KayKit Space Base Bits | Kay Lousberg (KayKit) | https://kaylousberg.itch.io/space-base-bits | Sci-fi theme, off the office theme of the game. |
+| Quaternius Modular Sci-Fi MegaKit, Sci-Fi Essentials Kit | Quaternius | https://quaternius.itch.io/modular-sci-fi-megakit | Sci-fi theme, off the office theme. |
+| Free Hi-Tech Sci-Fi IT thing, Frosty Cyberpunk Interior Asset Pack | Yughues, rubberduck | https://opengameart.org/content/free-hi-tech-sci-fi-it-thing | Sci-fi or cyberpunk theme, off the office theme. |
+| 200 Free Lorestrome Portraits | Hyptosis | https://opengameart.org/comment/91846 | Painted RPG style, off the office theme. |
+| Office Details Pack (WFKF) | hankgreenburg | https://hankgreenburg.itch.io/simple-office-details-pack | No license: the author says only to feel free to use it. |
+| Lowpoly Modern Office Props Pack | Muzaffer Usta | https://wuwuku.itch.io/lowpoly-modern-office-props-pack | Free to use according to the page, but no CC0 license seen. |
+| Low Poly 3D Office Set #2 | VNBP - Leo | https://vnbp.itch.io/low-poly-3d-office-set-2-vnb | CC BY 4.0 (credit required), contents not checked. Possible fallback if more office props are needed. |
