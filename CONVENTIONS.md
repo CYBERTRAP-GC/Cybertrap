@@ -24,7 +24,7 @@ Assets/_Project/
     EditMode/    PlayMode/
 ```
 
-Assets produced by the team go in `Assets/_Art/`, third-party packs in `Assets/ThirdParty/` (both outside `_Project`, so excluded from Sonar).
+Assets produced by the team go in `Assets/_Art/<type>/`, third-party packs in `Assets/ThirdParty/<pack name>/` (both outside `_Project`, so excluded from Sonar). `<type>` is `3D`, `2D`, `Icons` or `Sound`; third-party packs are filed by pack, not by type. Source files (`.blend`, SVG, audio projects) go in `Art/Source/<type>/` at the repository root, outside `Assets/`. Formats, budgets and import settings: [`docs/ASSET_PIPELINE.md`](docs/ASSET_PIPELINE.md). Sources and licenses: [`docs/ASSET_REGISTRY.md`](docs/ASSET_REGISTRY.md).
 
 ## 2. Architecture
 
