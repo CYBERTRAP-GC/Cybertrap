@@ -20,7 +20,7 @@ Architecture: `docs/architecture/index.html`. Decisions already taken: `docs/dec
 
 ## Non-negotiable rules
 
-- **No magic numbers.** Balance values in ScriptableObjects (`Data/Balance/`), visual values in the theme (`UI/Theme/`), technical constants in a `Constants` class.
+- **No magic numbers.** Balance values in JSON files (`Data/Balance/`, ADR 0005), visual values in the theme (`UI/Theme/`), technical constants in a `Constants` class.
 - **The simulation (`Core`, `Simulation`, `Economy`) never depends on the UI, the 3D or the network.** It stays plain, testable C#.
 - In the simulation: game clock (not `Time.deltaTime`) and `SimRandom` (not `UnityEngine.Random`).
 - Player actions go through serializable commands.

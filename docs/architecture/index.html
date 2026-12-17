@@ -222,7 +222,7 @@ footer{margin-top:70px;padding-top:18px;border-top:1px solid var(--line);font-si
         <text class="m-s" x="802" y="372">IT model (JSON)</text>
         <text class="m-s" x="802" y="392">Alerts, texts (CSV)</text>
         <text class="m-s" x="802" y="412">Dialogues (text)</text>
-        <text class="m-s" x="802" y="432">Balance (assets)</text>
+        <text class="m-s" x="802" y="432">Balance (JSON)</text>
         <text class="m-s" x="802" y="452">UI theme</text>
         <text class="m-s" x="802" y="496">checked at start-up</text>
       </a>
@@ -283,7 +283,7 @@ footer{margin-top:70px;padding-top:18px;border-top:1px solid var(--line);font-si
       <tr><td>IT model: sites, VLANs, hosts, links, accounts (US07)</td><td>JSON files in <code>Data/Scenario</code></td><td>Game designers and developers. Diffs stay readable in a pull request.</td></tr>
       <tr><td>Alerts, logs, IOC, messages, notification delays</td><td>CSV files in <code>Data/Scenario</code>, from the spreadsheet templates of T007</td><td>The Cyber Sécurité group, in a spreadsheet, without opening Unity.</td></tr>
       <tr><td>Dialogues</td><td>Ink files (decision D8)</td><td>Whoever writes the boss scenes.</td></tr>
-      <tr><td>Balance: speeds, probabilities, the −40 % threshold, stock impacts</td><td>ScriptableObjects in <code>Data/Balance</code></td><td>Designers, in the Inspector, with typed fields.</td></tr>
+      <tr><td>Balance: speeds, probabilities, the −40 % threshold, stock impacts</td><td>JSON files in <code>Data/Balance</code>, one per domain, with optional overlays for difficulty (record 0005)</td><td>Designers and developers, in a text editor. The loader names the file, the key and the allowed range when a value is wrong.</td></tr>
       <tr><td>Colours, sizes, animation durations</td><td>One central theme</td><td>The interface developer.</td></tr>
       <tr><td>Player-facing text</td><td>One table of key and text, French first</td><td>Everyone, through the key. Never typed into a screen.</td></tr>
     </tbody>
@@ -359,7 +359,7 @@ public sealed class HostTable {
   </ul>
 
   <h2 id="decisions">Decisions</h2>
-  <p>D1 to D8 were taken on 14 December 2026 and recorded in <code>docs/decisions/0002-architecture-decisions.md</code>. D9 was narrowed on 15 December (<code>docs/decisions/0003-hosts-network-scope-and-role-views.md</code>) and settled the same day, with the shape of the IT model file (<code>docs/decisions/0004-it-model-schema.md</code>). The options stay listed so the reasoning is not lost. The last column says when each choice is checked against reality.</p>
+  <p>D1 to D8 were taken on 14 December 2026 and recorded in <code>docs/decisions/0002-architecture-decisions.md</code>. D9 was narrowed on 15 December (<code>docs/decisions/0003-hosts-network-scope-and-role-views.md</code>) and settled the same day, with the shape of the IT model file (<code>docs/decisions/0004-it-model-schema.md</code>). The balance part of D2 was changed on 16 December (<code>docs/decisions/0005-balance-data-format.md</code>). The options stay listed so the reasoning is not lost. The last column says when each choice is checked against reality.</p>
   <div class="tw wide"><table>
     <thead><tr><th>Decision</th><th>Options</th><th>Chosen</th><th>Checked</th></tr></thead>
     <tbody>
@@ -370,7 +370,7 @@ public sealed class HostTable {
       <tr><td><span class="tag dec">D2</span> Data format</td><td><ul>
         <li>Everything in ScriptableObjects: friendly in the Inspector, unreadable diffs, partners need Unity.</li>
         <li>Everything in JSON and CSV: clean diffs and spreadsheets, but our own loader and checker, about two days.</li>
-        <li>The mix in <a href="#data">Where data lives</a>, about two days.</li></ul></td><td>The mix.</td><td>Schema in T019 (S2)</td></tr>
+        <li>The mix in <a href="#data">Where data lives</a>, about two days.</li></ul></td><td>The mix, except that balance is JSON and not ScriptableObjects: the engine-free modules cannot read a ScriptableObject (record 0005).</td><td>Schema in T019 (S2), balance format in T304</td></tr>
       <tr><td><span class="tag dec">D3</span> Interface technology</td><td><ul>
         <li>UI Toolkit: one style sheet for the theme, virtualised lists. Less familiar, so a learning curve.</li>
         <li>uGUI with TextMeshPro: well known, more to wire by hand, theme in code.</li>
