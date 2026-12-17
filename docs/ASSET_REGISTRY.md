@@ -2,6 +2,7 @@
 
 Every third-party file added to the repository has a line here (task T014). **One line per file added**: source, author, license, link and date. No file without a source and a license at the freeze.
 The repository is public: a license must allow redistribution (see [`CONTRIBUTING.md`](../CONTRIBUTING.md)). Third-party packs go in `Assets/ThirdParty/`, assets made by the team in `Assets/_Art/` (see [`CONVENTIONS.md`](../CONVENTIONS.md)).
+What the prototype needs, and the candidate packs for each need: [`PROTOTYPE_ASSETS.md`](PROTOTYPE_ASSETS.md). Formats, budgets and import settings: [`ASSET_PIPELINE.md`](ASSET_PIPELINE.md).
 
 ## How to read the license column
 

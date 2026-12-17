@@ -52,6 +52,8 @@ The `docs/` folder is published at <https://cybertrap-gc.github.io/Cybertrap/>:
 - [`docs/mockups/`](https://cybertrap-gc.github.io/Cybertrap/mockups/): screens and art direction.
 - [`docs/decisions/`](docs/decisions): one record per technical decision (`0000-template.md` to start a new one).
 - [`docs/ASSET_REGISTRY.md`](docs/ASSET_REGISTRY.md): source and license of every third-party asset.
+- [`docs/PROTOTYPE_ASSETS.md`](docs/PROTOTYPE_ASSETS.md): what the prototype needs and the candidate packs for each need.
+- [`docs/ASSET_PIPELINE.md`](docs/ASSET_PIPELINE.md): formats, budgets, naming and Unity import of the assets.
 
 ## Contributing
 
