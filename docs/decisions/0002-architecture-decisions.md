@@ -1,7 +1,7 @@
 # 0002. Architecture decisions D1 to D8
 
 - **Date**: 2026-12-14
-- **Status**: accepted
+- **Status**: accepted. The balance part of D2 is superseded by 0005.
 - **Deciders**: dev lead, confirmed by the team in the pull request
 - **Board task**: T009 (story US05)
 

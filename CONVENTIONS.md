@@ -16,8 +16,8 @@ Assets/_Project/
     Floors3D/  NetworkMap/  Soc/  CrisisCell/  Debrief/
   UI/            shared components, theme, navigation
   Audio/
-  Data/          ScriptableObjects and content files
-    Balance/     balance values
+  Data/          content files (JSON, CSV) and Unity-side assets
+    Balance/     balance values (JSON, one file per domain)
     Scenario/    acts, messages, alerts, logs
     Localization/ game texts
   Tests/
@@ -71,12 +71,22 @@ Each literal value has a place depending on its nature:
 | Nature                          | Where                                                      | Example                                                                  |
 | ------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------ |
 | Technical constant, never tuned | `const` or `static readonly` in a module `Constants` class | buffer size, channel name                                                |
-| Balance or gameplay value       | ScriptableObject in `Data/Balance/`                        | action duration, propagation probability, defeat threshold, stock impact |
+| Balance or gameplay value       | JSON file in `Data/Balance/` (see below)                   | action duration, propagation probability, defeat threshold, stock impact |
 | Visual value                    | central theme (`UITheme`, see §5)                          | state color, font size, animation duration                               |
 | Text shown to the player        | localization table (see §6)                                | button label, crisis message                                             |
 
 The only tolerated exceptions: `0`, `1`, `-1` and `2` in obvious contexts (index, comparison, half).
 Balance values go in data rather than constants: they are tuned without recompiling.
+
+### Balance files (ADR 0005)
+
+- One JSON file per domain in `Data/Balance/` (`clock.json`, `propagation.json`...), with a `schemaVersion`.
+- A key carries its unit: `stepsPerGameSecond`, `durationGameSeconds`, `thresholdPercent`.
+- The immutable settings type (`ClockSettings`) is in `Cybertrap.Core` and checks its values in its constructor. The JSON reading and the file-level checks are in `Cybertrap.Content`.
+- A module receives its settings from the session or the boot code. It never reads a file and never holds a default value of its own.
+- The loader rejects an unknown key, a missing key, a wrong type and an out-of-range value. A test loads the real files.
+- An optional overlay file keeps only the keys it changes, for difficulty levels and scenario variables. It can only change a key the base file has.
+- ScriptableObjects stay for Unity-side data that no engine-free module reads (theme, audio, prefab references), never for balance.
 
 ## 5. Interface and art direction
 
@@ -113,7 +123,7 @@ The GDD aims at several thousand simulated hosts.
 - `.meta` files are **always** committed with their asset.
 - Avoid several people editing the same scene. One scene per screen, loaded additively.
 - Prefer prefabs and prefab variants over scene edits.
-- ScriptableObjects hold **data**, not game state (runtime state lives in the serializable game state).
+- ScriptableObjects hold Unity-side **data** (theme, audio, prefab references), never game state (runtime state lives in the serializable game state) and never balance (JSON, see §4).
 - Never change the Unity version or packages in a feature PR: dedicated PR, announced to the team.
 - Unity YAML is merged by `unityyamlmerge` (see `.gitattributes`).
 - The project uses URP. Check that an asset pack supports URP before adding it: Built-in-only materials render pink and need the Render Pipeline Converter (see ADR 0001).
