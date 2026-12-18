@@ -16,6 +16,9 @@ namespace Cybertrap.Tests.EditMode.Architecture
         private const string ScreensPrefix = "Cybertrap.Screens.";
         private const string AppModule = "Cybertrap.App";
         private const string CoreModule = "Cybertrap.Core";
+        private const string ContentModule = "Cybertrap.Content";
+        private const string DevToolsModule = "Cybertrap.DevTools";
+        private const string DevToolsOnlyIn = "UNITY_EDITOR || DEVELOPMENT_BUILD";
 
         private static readonly string[] OnlyCore = { CoreModule };
         private static readonly string[] CoreAndUi = { CoreModule, "Cybertrap.UI" };
@@ -26,7 +29,8 @@ namespace Cybertrap.Tests.EditMode.Architecture
             ["Cybertrap.Simulation"] = OnlyCore,
             ["Cybertrap.Scenario"] = OnlyCore,
             ["Cybertrap.Economy"] = OnlyCore,
-            ["Cybertrap.Content"] = OnlyCore,
+            [ContentModule] = OnlyCore,
+            [DevToolsModule] = new[] { CoreModule, ContentModule },
             ["Cybertrap.UI"] = OnlyCore,
             ["Cybertrap.Session"] = new[]
             {
@@ -36,7 +40,7 @@ namespace Cybertrap.Tests.EditMode.Architecture
 
         private static readonly string[] EngineFreeModules =
         {
-            CoreModule, "Cybertrap.Simulation", "Cybertrap.Scenario", "Cybertrap.Economy", "Cybertrap.Content"
+            CoreModule, "Cybertrap.Simulation", "Cybertrap.Scenario", "Cybertrap.Economy", ContentModule
         };
 
         private static IReadOnlyList<AsmdefInfo> Modules()
@@ -113,6 +117,25 @@ namespace Cybertrap.Tests.EditMode.Architecture
                 .ToList();
 
             Assert.That(violations, Is.Empty, string.Join("; ", violations));
+        }
+
+        [Test]
+        public void Asmdef_DevTools_IsNeverReferenced()
+        {
+            List<string> violations = Modules()
+                .Where(asmdef => asmdef.Name != DevToolsModule && asmdef.References.Contains(DevToolsModule))
+                .Select(asmdef => asmdef.Name + " must not reference " + DevToolsModule)
+                .ToList();
+
+            Assert.That(violations, Is.Empty, "A release build leaves DevTools out, so nothing may depend on it. " + string.Join("; ", violations));
+        }
+
+        [Test]
+        public void Asmdef_DevTools_IsCompiledOnlyInTheEditorAndDevelopmentBuilds()
+        {
+            AsmdefInfo devTools = Modules().Single(asmdef => asmdef.Name == DevToolsModule);
+
+            Assert.That(devTools.DefineConstraints, Is.EqualTo(new[] { DevToolsOnlyIn }));
         }
     }
 }
