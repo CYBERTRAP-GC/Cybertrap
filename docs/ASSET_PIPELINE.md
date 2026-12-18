@@ -74,6 +74,7 @@ Sources vary a lot from one pack to another (SVG, PNG, OGG, MP3, FLAC, WAV). The
 |---|---|
 | Source | SVG, one file per icon |
 | Exported | White (or single color) on transparent PNG, 64 px and 128 px. **The color comes from the theme**, never from the file, so one icon serves every state and the crisis palette. |
+| Set | [Lucide](https://github.com/lucide-icons/lucide) (validated). A symbol it lacks is drawn in its style. |
 | Style | One style per layer of the interface. Do not mix a filled set and an outline set in the same screen. A symbol missing from the chosen set is drawn in its style or taken from a set that matches. |
 | Shape | A state is told by its **shape** as well as its color, for color-blind players (healthy, suspect, infected, encrypted, isolated each have their own icon). |
 | Atlas | All icons go in one atlas (section 6). |
@@ -87,7 +88,7 @@ About 40 icons are expected: host states, severities, roles, screens, actions, n
 | Format | TTF or OTF, static weights only for the weights the theme uses. |
 | Characters | Full French accents, `₿` for the ransom, and tabular (fixed-width) digits where counters are shown. Check in the engine before choosing a font. |
 | License | Most open fonts are under the SIL Open Font License: ship the `OFL.txt` with the font, and never sell the font alone. |
-| Who picks | Fonts are chosen once, in the theme and the art charter (T042), not screen by screen. |
+| Chosen | IBM Plex Sans (reading) and IBM Plex Mono (data, logo, clock, logs), validated. Fonts are set once in the theme, not screen by screen. |
 
 ### Sound
 
@@ -186,4 +187,3 @@ Neither is part of T015. They need a board task.
 | Real budgets | Starting values, to confirm with a test asset (H14) | first test asset, then T042 |
 | Palette that changes during the crisis | Per-instance values or one material per state, to check with URP | T064 |
 | WebGL | A lighter 3D view may need lower budgets | T083 |
-| Fonts | The mockups use IBM Plex Sans and Mono, the prototype inventory proposes Inter, Rubik and JetBrains Mono | T042 |
