@@ -9,16 +9,19 @@ namespace Cybertrap.Tests.EditMode.Architecture
     /// <summary>One assembly definition of the project, with its references resolved to names.</summary>
     internal sealed class AsmdefInfo
     {
-        public AsmdefInfo(string name, IReadOnlyList<string> references, bool noEngineReferences)
+        public AsmdefInfo(
+            string name, IReadOnlyList<string> references, bool noEngineReferences, IReadOnlyList<string> defineConstraints)
         {
             Name = name;
             References = references;
             NoEngineReferences = noEngineReferences;
+            DefineConstraints = defineConstraints;
         }
 
         public string Name { get; }
         public IReadOnlyList<string> References { get; }
         public bool NoEngineReferences { get; }
+        public IReadOnlyList<string> DefineConstraints { get; }
     }
 
     /// <summary>
@@ -40,6 +43,7 @@ namespace Cybertrap.Tests.EditMode.Architecture
             public string name;
             public string[] references;
             public bool noEngineReferences;
+            public string[] defineConstraints;
         }
 
         public static IReadOnlyList<AsmdefInfo> LoadProjectAsmdefs()
@@ -86,7 +90,7 @@ namespace Cybertrap.Tests.EditMode.Architecture
         {
             IEnumerable<string> references = json.references ?? Array.Empty<string>();
             List<string> names = references.Select(reference => ResolveName(reference, guidToName)).ToList();
-            return new AsmdefInfo(json.name, names, json.noEngineReferences);
+            return new AsmdefInfo(json.name, names, json.noEngineReferences, json.defineConstraints ?? Array.Empty<string>());
         }
 
         // A GUID that is not ours (a Unity or package assembly) stays as written: the rules ignore it.
