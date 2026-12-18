@@ -3,7 +3,9 @@
     "rootNamespace": "Cybertrap.Tests.EditMode",
     "references": [
         "UnityEngine.TestRunner",
-        "UnityEditor.TestRunner"
+        "UnityEditor.TestRunner",
+        "Cybertrap.Core",
+        "Cybertrap.Content"
     ],
     "includePlatforms": [
         "Editor"
