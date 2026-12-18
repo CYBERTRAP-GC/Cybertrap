@@ -10,16 +10,24 @@ namespace Cybertrap.DevTools
     /// button submits a command to the bus as the chosen actor, so a refusal (team mode, a player
     /// pausing) shows here exactly as it will in the game.
     /// </summary>
+    internal enum SandboxRequest
+    {
+        None,
+        Reset,
+        NextSeed,
+    }
+
     internal static class ClockPanel
     {
         private const string TimeFormat = @"d\.hh\:mm\:ss";
 
-        /// <returns>True when the user asked for a reset (the caller rebuilds the sandbox).</returns>
-        public static bool Draw(CommandSandbox sandbox)
+        /// <returns>What the user asked of the sandbox besides commands: nothing, a reset, or a reset with the next seed.</returns>
+        public static SandboxRequest Draw(CommandSandbox sandbox)
         {
             GameClock clock = sandbox.Clock;
             GUILayout.Label("Game clock (sandbox)");
             GUILayout.Label($"Game time {TimeSpan.FromSeconds(clock.GameSeconds).ToString(TimeFormat)}  ({clock.StepCount} steps)");
+            GUILayout.Label($"Seed {sandbox.Seed}  (an infection every few steps, drawn from it)");
             GUILayout.Label($"Speed x{clock.SpeedLevel}  =  {clock.EffectiveSpeed} game s per real s" + (clock.IsPaused ? "  (paused)" : string.Empty));
             DrawActor(sandbox);
             DrawSpeedButtons(sandbox);
@@ -29,7 +37,17 @@ namespace Cybertrap.DevTools
                 sandbox.Submit(clock.IsPaused ? (ICommand)new ResumeClockCommand() : new PauseClockCommand());
             }
 
-            bool reset = GUILayout.Button("Reset");
+            SandboxRequest request = SandboxRequest.None;
+            if (GUILayout.Button("Reset"))
+            {
+                request = SandboxRequest.Reset;
+            }
+
+            if (GUILayout.Button("Next seed"))
+            {
+                request = SandboxRequest.NextSeed;
+            }
+
             GUILayout.EndHorizontal();
             GUILayout.Label("Last command: " + sandbox.LastResult);
             foreach (string line in sandbox.JournalTail())
@@ -37,7 +55,7 @@ namespace Cybertrap.DevTools
                 GUILayout.Label(line);
             }
 
-            return reset;
+            return request;
         }
 
         private static void DrawActor(CommandSandbox sandbox)
