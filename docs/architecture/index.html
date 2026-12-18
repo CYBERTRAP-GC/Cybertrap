@@ -274,6 +274,7 @@ footer{margin-top:70px;padding-top:18px;border-top:1px solid var(--line);font-si
     <li>Send events to listeners</li>
   </ol>
   <p>Events are sent last, in one batch. A listener therefore never sees a half-updated world, and a listener that submits a new command cannot disturb the step in progress.</p>
+  <p>The bus (<code>EventBus</code>, in Core) works like this. Events are read-only structs, one type per kind of fact, so publishing allocates nothing. <code>Publish</code> only queues; the step loop calls <code>Flush(step)</code> once, at the end of the step. Delivery follows the order of publication, then the order of subscription. An event published by a listener while it handles one waits for the next flush, and a listener that subscribes during a flush starts with the next one. If a listener throws, the others still run and the failures are thrown together at the end of the flush. Screens only see <code>IEventStream</code> (subscribe, and <code>CurrentStep</code> to date an event); only the simulation holds the publishing side.</p>
   <p>For the tests to be repeatable, the simulation avoids anything that varies between runs: no threads, no <code>System.Random</code> or <code>UnityEngine.Random</code>, no dependence on dictionary order, no frame time.</p>
 
   <h2 id="data">Where data lives</h2>
