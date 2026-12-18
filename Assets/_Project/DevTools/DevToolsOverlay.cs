@@ -8,8 +8,8 @@ namespace Cybertrap.DevTools
     /// <summary>
     /// The developer overlay: a button in a corner that opens the tool panels. For now it holds a
     /// sandbox game clock, built from clock.json and driven by real time, to try pause and speed
-    /// levels by hand, and a sandbox event bus flushed at the end of each of its steps. It will
-    /// show the live clock and bus once a session owns them.
+    /// levels by hand through the command bus, and a sandbox event bus flushed at the end of each
+    /// of its steps. It will show the live clock and buses once a session owns them.
     /// </summary>
     internal sealed class DevToolsOverlay : MonoBehaviour
     {
@@ -17,7 +17,7 @@ namespace Cybertrap.DevTools
         private const string ToggleLabel = "DevTools";
 
         private readonly EventBus _bus = new EventBus();
-        private GameClock _clock;
+        private CommandSandbox _sandbox;
         private EventLog _log;
         private string _clockError;
         private bool _isOpen;
@@ -35,17 +35,7 @@ namespace Cybertrap.DevTools
 
         private void Update()
         {
-            if (_clock == null)
-            {
-                return;
-            }
-
-            // No simulation runs: each step only ends by delivering the events, as the real loop will.
-            int steps = _clock.Advance(Time.unscaledDeltaTime);
-            for (int i = 1; i <= steps; i++)
-            {
-                _bus.Flush(_clock.StepCount - steps + i);
-            }
+            _sandbox?.Tick(Time.unscaledDeltaTime, _bus);
         }
 
         private void OnGUI()
@@ -66,13 +56,13 @@ namespace Cybertrap.DevTools
         {
             float top = DevToolsLayout.Margin * 2 + DevToolsLayout.ToggleHeight;
             GUILayout.BeginArea(new Rect(DevToolsLayout.Margin, top, DevToolsLayout.PanelWidth, DevToolsLayout.PanelHeight), GUI.skin.box);
-            if (_clock == null)
+            if (_sandbox == null)
             {
                 GUILayout.Label("Clock unavailable: " + _clockError);
             }
             else
             {
-                if (ClockPanel.Draw(_clock))
+                if (ClockPanel.Draw(_sandbox))
                 {
                     LoadClock();
                 }
@@ -87,12 +77,12 @@ namespace Cybertrap.DevTools
         {
             if (!ClockFileSource.TryRead(out string json, out _clockError))
             {
-                _clock = null;
+                _sandbox = null;
                 return;
             }
 
             BalanceLoadResult<ClockSettings> result = ClockBalanceLoader.Load(new BalanceSource(ClockFileName, json));
-            _clock = result.IsSuccess ? new GameClock(result.Settings) : null;
+            _sandbox = result.IsSuccess ? new CommandSandbox(result.Settings) : null;
             _clockError = result.IsSuccess ? null : string.Join("\n", result.Errors);
         }
     }

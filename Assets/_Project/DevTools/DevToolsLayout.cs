@@ -5,7 +5,7 @@ namespace Cybertrap.DevTools
     {
         public const float Margin = 10f;
         public const float PanelWidth = 340f;
-        public const float PanelHeight = 330f;
+        public const float PanelHeight = 520f;
         public const float ToggleWidth = 90f;
         public const float ToggleHeight = 24f;
     }
