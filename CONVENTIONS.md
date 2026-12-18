@@ -4,7 +4,7 @@
 
 ```
 Assets/_Project/
-  Core/          clock, event bus, game state, commands
+  Core/          clock, event bus, game state, commands, step loop
   Simulation/    IT model, propagation, actions, attacker
   Scenario/      acts, triggers, events
   Economy/       stock price, budget, score, end conditions

@@ -11,7 +11,7 @@ namespace Cybertrap.Core.Commands
     /// journal. Running them there, never inside a step, keeps a step in progress undisturbed, and
     /// lets a paused clock still be resumed (no step is needed for a command to run).
     /// </summary>
-    public sealed class CommandBus
+    public sealed class CommandBus : ICommandSubmitter
     {
         private readonly Func<long> _completedSteps;
 
