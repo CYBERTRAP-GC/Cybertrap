@@ -8,19 +8,21 @@ namespace Cybertrap.DevTools
     /// <summary>
     /// The developer overlay: a button in a corner that opens the tool panels. For now it holds a
     /// sandbox game clock, built from clock.json and driven by real time, to try pause and speed
-    /// levels by hand through the command bus, and a sandbox event bus flushed at the end of each
-    /// of its steps. It will show the live clock and buses once a session owns them.
+    /// levels by hand through the command bus, driven by the simulation loop, with a sandbox event
+    /// bus flushed at the end of each step. It will show the live session once one exists.
     /// </summary>
     internal sealed class DevToolsOverlay : MonoBehaviour
     {
         private const string ClockFileName = "clock.json";
         private const string ToggleLabel = "DevTools";
+        private const ulong FirstSeed = 1;
 
         private readonly EventBus _bus = new EventBus();
         private CommandSandbox _sandbox;
         private EventLog _log;
         private string _clockError;
         private bool _isOpen;
+        private ulong _seed = FirstSeed;
 
         private void Awake()
         {
@@ -35,7 +37,7 @@ namespace Cybertrap.DevTools
 
         private void Update()
         {
-            _sandbox?.Tick(Time.unscaledDeltaTime, _bus);
+            _sandbox?.Tick(Time.unscaledDeltaTime);
         }
 
         private void OnGUI()
@@ -62,8 +64,10 @@ namespace Cybertrap.DevTools
             }
             else
             {
-                if (ClockPanel.Draw(_sandbox))
+                SandboxRequest request = ClockPanel.Draw(_sandbox);
+                if (request != SandboxRequest.None)
                 {
+                    _seed += request == SandboxRequest.NextSeed ? 1UL : 0UL;
                     LoadClock();
                 }
 
@@ -82,7 +86,7 @@ namespace Cybertrap.DevTools
             }
 
             BalanceLoadResult<ClockSettings> result = ClockBalanceLoader.Load(new BalanceSource(ClockFileName, json));
-            _sandbox = result.IsSuccess ? new CommandSandbox(result.Settings) : null;
+            _sandbox = result.IsSuccess ? new CommandSandbox(result.Settings, _bus, _seed) : null;
             _clockError = result.IsSuccess ? null : string.Join("\n", result.Errors);
         }
     }

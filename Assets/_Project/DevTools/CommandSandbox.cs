@@ -2,13 +2,15 @@ using System.Collections.Generic;
 using Cybertrap.Core.Clock;
 using Cybertrap.Core.Commands;
 using Cybertrap.Core.Events;
+using Cybertrap.Core.Loop;
+using Cybertrap.Core.Randomness;
 
 namespace Cybertrap.DevTools
 {
     /// <summary>
-    /// A small stand-in for the game session: a clock, a command bus and the frame loop that links
-    /// them, to try the commands by hand. The real session will do the same three things in the
-    /// same order each frame: run the queued commands, advance the clock, flush the events.
+    /// A small stand-in for the game session: a clock, a command bus, a seeded generator and the
+    /// simulation loop that links them, to try the commands by hand. The real session will build the
+    /// same parts and call the same loop each frame.
     /// </summary>
     internal sealed class CommandSandbox
     {
@@ -16,19 +18,27 @@ namespace Cybertrap.DevTools
         private const string TrainerId = "devtools-trainer";
         private const int JournalLines = 5;
 
-        private readonly ClockSettings _settings;
+        private readonly EventBus _events;
         private readonly List<string> _journalLines = new List<string>();
 
-        public CommandSandbox(ClockSettings settings)
+        public CommandSandbox(ClockSettings settings, EventBus events, ulong seed)
         {
-            _settings = settings;
+            _events = events;
+            Seed = seed;
             Clock = new GameClock(settings);
-            BuildBus();
+            Random = new SimRandom(seed);
+            BuildBusAndLoop();
         }
+
+        public ulong Seed { get; }
+
+        public SimRandom Random { get; }
 
         public GameClock Clock { get; }
 
         public CommandBus Commands { get; private set; }
+
+        public SimulationLoop Loop { get; private set; }
 
         public bool IsTeamMode { get; private set; }
 
@@ -46,7 +56,7 @@ namespace Cybertrap.DevTools
             if (teamMode != IsTeamMode)
             {
                 IsTeamMode = teamMode;
-                BuildBus();
+                BuildBusAndLoop();
             }
         }
 
@@ -58,15 +68,10 @@ namespace Cybertrap.DevTools
                 : $"{command.TypeId}: rejected, {result.Rejection}";
         }
 
-        /// <summary>One frame: the queued commands run first, then the clock advances and each step ends with an event flush.</summary>
-        public void Tick(float realSeconds, EventBus events)
+        /// <summary>One frame of the simulation loop: queued commands, the steps that are due, the events of each step.</summary>
+        public void Tick(float realSeconds)
         {
-            Commands.ExecutePending();
-            int steps = Clock.Advance(realSeconds);
-            for (int i = 1; i <= steps; i++)
-            {
-                events.Flush(Clock.StepCount - steps + i);
-            }
+            Loop.RunFrame(realSeconds);
         }
 
         public IReadOnlyList<string> JournalTail()
@@ -93,10 +98,13 @@ namespace Cybertrap.DevTools
             return text.ToString();
         }
 
-        private void BuildBus()
+        // The rights are set when the clock commands are registered, so a new mode means a new bus and a loop on it.
+        private void BuildBusAndLoop()
         {
             Commands = new CommandBus(() => Clock.StepCount);
             ClockCommands.Register(Commands, Clock, IsTeamMode);
+            Loop = new SimulationLoop(Clock, Commands, _events, Random);
+            Loop.AddSystem(SimulationPhase.Propagation, new SandboxOutbreakSystem());
             LastResult = string.Empty;
         }
     }
