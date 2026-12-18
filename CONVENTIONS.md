@@ -12,6 +12,7 @@ Assets/_Project/
   Session/       game session (local), recorder, save and load
   Multiplayer/   network transport and network session (team mode)
   App/           boot scene, wiring, settings
+  DevTools/      developer overlay (Editor and development builds only)
   Screens/
     Floors3D/  NetworkMap/  Soc/  CrisisCell/  Debrief/
   UI/            shared components, theme, navigation (Editor/: editor-only tools, such as the palette texture builder)
@@ -51,9 +52,12 @@ Each module folder holds one `.asmdef` named after its assembly (`Assets/_Projec
 | `Cybertrap.Simulation`, `Scenario`, `Economy`, `Content`, `UI` | `Core` |
 | `Cybertrap.Screens.*`, `Cybertrap.UI.Editor`, `Cybertrap.Sandbox.*` | `Core`, `UI` |
 | `Cybertrap.Session` | `Core`, `Simulation`, `Scenario`, `Economy`, `Content` |
+| `Cybertrap.DevTools` | `Core`, `Content` |
 | `Cybertrap.App`, tests | anything |
 
-`AsmdefRulesTests` (EditMode) reads the `.asmdef` files and fails on a wrong reference, on a missing `noEngineReferences`, or on a module missing from its table. A new module is added to the table above and to that test in the same PR. An assembly with no script yet makes Unity print a warning until its first file arrives.
+`Cybertrap.DevTools` holds the developer overlay (clock controls for now). Its `defineConstraints` is `UNITY_EDITOR || DEVELOPMENT_BUILD`, so a release build does not compile it, and **no other module may reference it**: the overlay finds what it shows by itself. It is not player UI, so it does not use the theme or the text table.
+
+`AsmdefRulesTests` (EditMode) reads the `.asmdef` files and fails on a wrong reference, on a missing `noEngineReferences`, on a module missing from its table, or on anything referencing `DevTools`. A new module is added to the table above and to that test in the same PR. An assembly with no script yet makes Unity print a warning until its first file arrives.
 
 ## 3. C# style
 
