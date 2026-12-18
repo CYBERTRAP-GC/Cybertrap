@@ -4,8 +4,8 @@ namespace Cybertrap.DevTools
     internal static class DevToolsLayout
     {
         public const float Margin = 10f;
-        public const float PanelWidth = 300f;
-        public const float PanelHeight = 170f;
+        public const float PanelWidth = 340f;
+        public const float PanelHeight = 330f;
         public const float ToggleWidth = 90f;
         public const float ToggleHeight = 24f;
     }
