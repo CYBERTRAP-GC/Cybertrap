@@ -1,0 +1,19 @@
+{
+    "name": "Cybertrap.DevTools",
+    "rootNamespace": "Cybertrap.DevTools",
+    "references": [
+        "Cybertrap.Core",
+        "Cybertrap.Content"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_EDITOR || DEVELOPMENT_BUILD"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

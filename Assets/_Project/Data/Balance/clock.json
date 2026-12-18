@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "stepsPerGameSecond": 1,
+  "baseTempo": 10,
+  "speedLevels": [1, 2, 4],
+  "defaultSpeedLevelIndex": 0,
+  "maxStepsPerAdvance": 20
+}
