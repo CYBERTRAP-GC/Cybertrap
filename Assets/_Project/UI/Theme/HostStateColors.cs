@@ -10,20 +10,20 @@ namespace Cybertrap.UI.Theme
     [Serializable]
     public sealed class HostStateColors
     {
-        [SerializeField] private Color healthy;
-        [SerializeField] private Color suspect;
-        [SerializeField] private Color infected;
-        [SerializeField] private Color encrypted;
-        [SerializeField] private Color isolated;
+        [SerializeField] private Color _healthy;
+        [SerializeField] private Color _suspect;
+        [SerializeField] private Color _infected;
+        [SerializeField] private Color _encrypted;
+        [SerializeField] private Color _isolated;
 
-        public Color Healthy => healthy;
+        public Color Healthy => _healthy;
 
-        public Color Suspect => suspect;
+        public Color Suspect => _suspect;
 
-        public Color Infected => infected;
+        public Color Infected => _infected;
 
-        public Color Encrypted => encrypted;
+        public Color Encrypted => _encrypted;
 
-        public Color Isolated => isolated;
+        public Color Isolated => _isolated;
     }
 }

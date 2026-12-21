@@ -10,16 +10,16 @@ namespace Cybertrap.UI.Theme
     [CreateAssetMenu(fileName = "UITheme", menuName = "Cybertrap/UI Theme")]
     public sealed class UITheme : ScriptableObject
     {
-        [SerializeField] private PaletteSet day;
-        [SerializeField] private PaletteSet crisis;
-        [SerializeField] private HostStateColors hostStates;
+        [SerializeField] private PaletteSet _day;
+        [SerializeField] private PaletteSet _crisis;
+        [SerializeField] private HostStateColors _hostStates;
 
         /// <summary>Normal working day (Crisis01 = 0).</summary>
-        public PaletteSet Day => day;
+        public PaletteSet Day => _day;
 
         /// <summary>Declared crisis (Crisis01 = 1).</summary>
-        public PaletteSet Crisis => crisis;
+        public PaletteSet Crisis => _crisis;
 
-        public HostStateColors HostStates => hostStates;
+        public HostStateColors HostStates => _hostStates;
     }
 }
