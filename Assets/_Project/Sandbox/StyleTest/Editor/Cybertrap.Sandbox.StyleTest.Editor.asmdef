@@ -1,0 +1,18 @@
+{
+    "name": "Cybertrap.Sandbox.StyleTest.Editor",
+    "rootNamespace": "Cybertrap.Sandbox.StyleTest.Editor",
+    "references": [
+        "Cybertrap.UI"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

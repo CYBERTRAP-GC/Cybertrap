@@ -15,6 +15,7 @@ Assets/_Project/
   Screens/
     Floors3D/  NetworkMap/  Soc/  CrisisCell/  Debrief/
   UI/            shared components, theme, navigation (Editor/: editor-only tools, such as the palette texture builder)
+  Sandbox/       throwaway dev scenes and tools (style tests...), never referenced by another module; removed once their task is closed
   Audio/
   Data/          content files (JSON, CSV) and Unity-side assets
     Balance/     balance values (JSON, one file per domain)
@@ -48,7 +49,7 @@ Each module folder holds one `.asmdef` named after its assembly (`Assets/_Projec
 | -------- | ------------- |
 | `Cybertrap.Core` | nothing |
 | `Cybertrap.Simulation`, `Scenario`, `Economy`, `Content`, `UI` | `Core` |
-| `Cybertrap.Screens.*`, `Cybertrap.UI.Editor` | `Core`, `UI` |
+| `Cybertrap.Screens.*`, `Cybertrap.UI.Editor`, `Cybertrap.Sandbox.*` | `Core`, `UI` |
 | `Cybertrap.Session` | `Core`, `Simulation`, `Scenario`, `Economy`, `Content` |
 | `Cybertrap.App`, tests | anything |
 
