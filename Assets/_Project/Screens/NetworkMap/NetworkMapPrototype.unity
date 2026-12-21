@@ -316,8 +316,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _itModelFile: {fileID: 4900000, guid: 1d6b8966ea2c22a4009a815f50443cb2, type: 3}
   _textFile: {fileID: 4900000, guid: da0db46958c4167acc53c212d6bbeb64, type: 3}
-  _theme: {fileID: 11400000, guid: 149d6c79a4cd9ff9bf36bd74fe05b56a, type: 2}
+  _theme: {fileID: 11400000, guid: b5de2079f4fca0d47be3a24899e8ff29, type: 2}
   _screen: {fileID: 1200000003}
+  _crisisPalette: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

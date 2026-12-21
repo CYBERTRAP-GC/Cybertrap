@@ -47,3 +47,42 @@ MonoBehaviour:
     _counter: {r: 0.5803922, g: 0.6392157, b: 0.7019608, a: 1}
     _skin: {r: 0.9058824, g: 0.7647059, b: 0.627451, a: 1}
     _clothing: {r: 0.3568627, g: 0.4980392, b: 0.6509804, a: 1}
+  _networkMapSizes:
+    _deviceWidth: 4
+    _deviceHeight: 2.6
+    _deviceShapeSize: 1.1
+    _hostBlockWidth: 6
+    _hostBlockHeight: 2.2
+    _serverTileWidth: 3.6
+    _serverTileHeight: 2.2
+    _headerHeight: 1.2
+    _padding: 0.6
+    _gap: 0.6
+    _deviceBandGap: 2.4
+    _corridorWidth: 2.4
+    _siteGap: 6
+    _vlanColumns: 2
+    _hostBlockColumns: 2
+    _serverTileColumns: 3
+    _borderWidth: 0.08
+    _linkWidth: 0.14
+    _attachmentWidth: 0.08
+    _vpnDashLength: 0.6
+    _vpnDashGap: 0.4
+    _fontRasterSize: 64
+    _siteTitleSize: 1
+    _titleSize: 0.5
+    _labelSize: 0.4
+    _textInset: 0.3
+    _hudFontSize: 18
+    _hudPadding: 10
+    _hudReferenceResolution: {x: 1920, y: 1080}
+    _hudMatchWidthOrHeight: 0.5
+  _networkMapCamera:
+    _fitMargin: 0.12
+    _minZoomRatio: 0.08
+    _maxZoomRatio: 1.5
+    _zoomStep: 1.2
+    _keyboardPanSpeed: 0.8
+    _equipmentLevelZoomRatio: 1.05
+    _vlanLevelZoomRatio: 0.4

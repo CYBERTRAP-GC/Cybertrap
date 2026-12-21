@@ -16,12 +16,12 @@ namespace Cybertrap.Screens.NetworkMap.View
         private readonly Text _level;
         private readonly TextTable _texts;
 
-        public NetworkMapHud(Transform parent, TextTable texts, NetworkMapTheme theme, Font font)
+        public NetworkMapHud(Transform parent, TextTable texts, NetworkMapSizes sizes, MapColors colors, Font font)
         {
             _texts = texts;
-            Transform canvas = NewCanvas(parent, theme.NetworkMapSizes);
-            _level = NewLabel(canvas, font, theme, TextAnchor.UpperLeft, Vector2.up);
-            Text help = NewLabel(canvas, font, theme, TextAnchor.LowerLeft, Vector2.zero);
+            Transform canvas = NewCanvas(parent, sizes);
+            _level = NewLabel(canvas, font, sizes, colors, TextAnchor.UpperLeft, Vector2.up);
+            Text help = NewLabel(canvas, font, sizes, colors, TextAnchor.LowerLeft, Vector2.zero);
             help.text = texts.Get(NetworkMapTextKeys.Help);
         }
 
@@ -55,9 +55,9 @@ namespace Cybertrap.Screens.NetworkMap.View
         }
 
         // The corner is both the anchor and the pivot, so the label grows away from the screen edge.
-        private static Text NewLabel(Transform canvas, Font font, NetworkMapTheme theme, TextAnchor alignment, Vector2 corner)
+        private static Text NewLabel(
+            Transform canvas, Font font, NetworkMapSizes sizes, MapColors colors, TextAnchor alignment, Vector2 corner)
         {
-            NetworkMapSizes sizes = theme.NetworkMapSizes;
             var item = new GameObject(alignment.ToString());
             item.transform.SetParent(canvas, false);
             var rect = item.AddComponent<RectTransform>();
@@ -66,13 +66,13 @@ namespace Cybertrap.Screens.NetworkMap.View
             rect.pivot = corner;
             float inward = sizes.HudPadding;
             rect.anchoredPosition = new Vector2(inward, corner.y > 0f ? -inward : inward);
-            item.AddComponent<Image>().color = theme.NetworkMapColors.HudBackground;
+            item.AddComponent<Image>().color = colors.HudBackground;
 
             var label = new GameObject(nameof(Text)).AddComponent<Text>();
             label.transform.SetParent(item.transform, false);
             label.font = font;
             label.fontSize = sizes.HudFontSize;
-            label.color = theme.NetworkMapColors.Text;
+            label.color = colors.Text;
             label.alignment = alignment;
             label.horizontalOverflow = HorizontalWrapMode.Overflow;
             FitToText(item, inward);
