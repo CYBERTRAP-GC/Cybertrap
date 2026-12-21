@@ -55,3 +55,9 @@ Thumbs.db
 *.ulf
 *.alf
 Unity_lic.ulf
+
+# Local AI tooling: each developer installs their own (Unity CLI skills, MCP config, agent settings)
+.mcp.json
+.claude/skills/
+.agents/skills/
+.claude/settings.local.json
