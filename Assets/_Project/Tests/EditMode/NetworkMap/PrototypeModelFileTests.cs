@@ -36,12 +36,17 @@ namespace Cybertrap.Tests.EditMode.NetworkMap
             Assert.That(vpnSites, Is.EquivalentTo(Enumerable.Range(1, SiteCount - 1)));
         }
 
+        private static NetworkMapLayout Build(ItModel model)
+        {
+            var settings = new NetworkMapLayoutSettings(4f, 3f, 6f, 2f, 2.5f, 2f, 1f, 0.5f, 0.25f, 2f, 1.5f, 5f, 2, 2, 3);
+            return NetworkMapLayoutBuilder.Build(model, settings);
+        }
+
         [Test]
         public void PrototypeFile_LaysOutWithoutOverlap()
         {
             ItModel model = Load();
-            var settings = new NetworkMapLayoutSettings(4f, 3f, 6f, 2f, 1f, 0.5f, 0.25f, 2f, 5f, 2, 2);
-            NetworkMapLayout layout = NetworkMapLayoutBuilder.Build(model, settings);
+            NetworkMapLayout layout = Build(model);
             var boxes = layout.Sites.Select(s => s.Bounds).ToList();
 
             for (int i = 0; i < boxes.Count; i++)
@@ -53,6 +58,33 @@ namespace Cybertrap.Tests.EditMode.NetworkMap
             }
 
             Assert.That(layout.HostBlocks.Sum(block => block.HostCount), Is.EqualTo(model.Hosts.Count));
+        }
+
+        [Test]
+        public void PrototypeFile_PutsLondonLeftAndTheOtherSubsidiariesRightOfParis()
+        {
+            ItModel model = Load();
+            NetworkMapLayout layout = Build(model);
+            MapRect paris = layout.Sites[model.SiteIds.IndexOf("paris")].Bounds;
+
+            Assert.That(layout.Sites[model.SiteIds.IndexOf("paris")].IsHub, Is.True);
+            Assert.That(layout.Sites[model.SiteIds.IndexOf("london")].Bounds.Right, Is.LessThan(paris.X));
+            Assert.That(layout.Sites[model.SiteIds.IndexOf("stockholm")].Bounds.X, Is.GreaterThan(paris.Right));
+            Assert.That(layout.Sites[model.SiteIds.IndexOf("istanbul")].Bounds.X, Is.GreaterThan(paris.Right));
+        }
+
+        [Test]
+        public void PrototypeFile_PutsTheStockholmServersBesideItsRouter()
+        {
+            ItModel model = Load();
+            NetworkMapLayout layout = Build(model);
+            MapRect router = layout.Devices[model.Network.Devices.Single(d => d.Id == "RT-STO").Index].Bounds;
+            MapRect servers = layout.Vlans[model.VlanIds.IndexOf("sto-servers")].Bounds;
+            MapRect users = layout.Vlans[model.VlanIds.IndexOf("sto-users")].Bounds;
+
+            Assert.That(servers.X, Is.GreaterThan(router.Right));
+            Assert.That(servers.Y, Is.LessThan(router.Bottom));
+            Assert.That(users.Y, Is.GreaterThan(router.Bottom));
         }
     }
 }
