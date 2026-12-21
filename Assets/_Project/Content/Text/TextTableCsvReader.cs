@@ -33,19 +33,32 @@ namespace Cybertrap.Content.Text
 
         private static int FindLanguageColumn(List<CsvParser.Row> rows, string language, List<string> errors)
         {
-            if (rows.Count == 0 || rows[0].Fields[0] != TextFileConstants.KeyColumn)
+            List<string> header = rows.Count == 0 ? new List<string>() : TrimmedHeader(rows[0]);
+            if (header.Count == 0 || header[0] != TextFileConstants.KeyColumn)
             {
                 errors.Add($"line 1: the header must start with '{TextFileConstants.KeyColumn}'");
                 return -1;
             }
 
-            int column = rows[0].Fields.IndexOf(language);
+            int column = header.IndexOf(language);
             if (column < 1)
             {
                 errors.Add($"line {rows[0].Line}: no column for the language '{language}'");
             }
 
             return column;
+        }
+
+        // A space typed after a comma in the header (key, fr) must not hide the column.
+        private static List<string> TrimmedHeader(CsvParser.Row header)
+        {
+            var fields = new List<string>(header.Fields.Count);
+            foreach (string field in header.Fields)
+            {
+                fields.Add(field.Trim());
+            }
+
+            return fields;
         }
 
         private static Dictionary<string, string> ReadRows(List<CsvParser.Row> rows, int column, List<string> errors)

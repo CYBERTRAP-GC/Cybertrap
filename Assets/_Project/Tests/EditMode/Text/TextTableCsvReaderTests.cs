@@ -30,6 +30,15 @@ namespace Cybertrap.Tests.EditMode.Text
         }
 
         [Test]
+        public void Read_SpacesInTheHeader_StillFindsTheColumns()
+        {
+            TextTableLoadResult result = Read(" key , fr \nmenu.play,Jouer\n");
+
+            Assert.That(result.IsSuccess, Is.True, string.Join("; ", result.Errors));
+            Assert.That(result.Table.Get("menu.play"), Is.EqualTo("Jouer"));
+        }
+
+        [Test]
         public void Read_SecondLanguageColumn_ReadsTheAskedOne()
         {
             TextTableLoadResult result = TextTableCsvReader.Read("key,en,fr\nmenu.play,Play,Jouer\n", Language);
