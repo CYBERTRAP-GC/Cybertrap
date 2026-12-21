@@ -1,0 +1,19 @@
+{
+    "name": "Cybertrap.App",
+    "rootNamespace": "Cybertrap.App",
+    "references": [
+        "Cybertrap.Core",
+        "Cybertrap.Content",
+        "Cybertrap.UI",
+        "Cybertrap.Screens.NetworkMap"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,27 @@
+key,fr
+site.paris,Paris · siège
+site.london,Londres
+site.stockholm,Stockholm
+site.istanbul,Istanbul
+netmap.level.group,Niveau : groupe
+netmap.level.equipment,Niveau : équipements
+netmap.level.vlan,Niveau : VLAN
+netmap.help,Molette : zoom · Glisser ou flèches : déplacer · F : tout voir
+netmap.site.summary,{0} VLAN · {1} · {2}
+netmap.vlan.title,VLAN {0} · {1}
+netmap.vlan_kind.users,Postes
+netmap.vlan_kind.servers,Serveurs
+netmap.vlan_kind.dmz,DMZ
+netmap.vlan_kind.management,Administration
+netmap.device_kind.router,Routeur
+netmap.device_kind.firewall,Pare-feu
+netmap.device_kind.vpn_gateway,Passerelle VPN
+netmap.host_group.count_one,{0} poste
+netmap.host_group.count_many,{0} postes
+netmap.server.count_one,{0} serveur
+netmap.server.count_many,{0} serveurs
+netmap.host_role.workstation,Poste
+netmap.host_role.server,Serveur
+netmap.host_role.domain_controller,Contrôleur de domaine
+netmap.host_role.backup,Sauvegarde
+netmap.host_role.ai_agent,Agent IA

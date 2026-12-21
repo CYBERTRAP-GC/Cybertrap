@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "description": "Prototype of the Network screen (T022), shaped after mock-up 18. Not scenario content: the Orséa file of T033 replaces it once the Cyber Security group has reviewed its topology.",
+  "sites": [
+    { "id": "paris", "nameKey": "site.paris" },
+    { "id": "london", "nameKey": "site.london" },
+    { "id": "stockholm", "nameKey": "site.stockholm" },
+    { "id": "istanbul", "nameKey": "site.istanbul" }
+  ],
+  "desks": [
+    { "id": "par-finance", "site": "paris", "zone": "open-space" },
+    { "id": "par-direction", "site": "paris", "zone": "executive-floor" },
+    { "id": "par-server-room", "site": "paris", "zone": "server-room" },
+    { "id": "lon-trading", "site": "london", "zone": "trading-floor" },
+    { "id": "sto-offices", "site": "stockholm", "zone": "open-space" },
+    { "id": "sto-server-room", "site": "stockholm", "zone": "server-room" },
+    { "id": "ist-offices", "site": "istanbul", "zone": "open-space" }
+  ],
+  "vlans": [
+    { "id": "par-users", "site": "paris", "tag": 10, "subnet": "10.1.10.0/24", "kind": "users" },
+    { "id": "par-servers", "site": "paris", "tag": 20, "subnet": "10.1.20.0/24", "kind": "servers" },
+    { "id": "par-dmz", "site": "paris", "tag": 30, "subnet": "10.1.30.0/24", "kind": "dmz" },
+    { "id": "par-direction", "site": "paris", "tag": 40, "subnet": "10.1.40.0/24", "kind": "users" },
+    { "id": "lon-users", "site": "london", "tag": 10, "subnet": "10.2.10.0/24", "kind": "users" },
+    { "id": "sto-users", "site": "stockholm", "tag": 10, "subnet": "10.3.10.0/24", "kind": "users" },
+    { "id": "sto-servers", "site": "stockholm", "tag": 20, "subnet": "10.3.20.0/24", "kind": "servers" },
+    { "id": "ist-users", "site": "istanbul", "tag": 10, "subnet": "10.4.10.0/24", "kind": "users" }
+  ],
+  "devices": [
+    { "id": "VPN-PAR", "site": "paris", "kind": "vpnGateway", "vlans": [ "par-dmz" ] },
+    { "id": "FW-PAR", "site": "paris", "kind": "firewall", "vlans": [ "par-dmz", "par-servers", "par-users", "par-direction" ] },
+    { "id": "SW-CORE", "site": "paris", "kind": "router", "vlans": [ "par-users", "par-servers", "par-direction" ] },
+    { "id": "VPN-LON", "site": "london", "kind": "vpnGateway", "vlans": [ "lon-users" ] },
+    { "id": "RT-LON", "site": "london", "kind": "router", "vlans": [ "lon-users" ] },
+    { "id": "VPN-STO", "site": "stockholm", "kind": "vpnGateway", "vlans": [ "sto-users" ] },
+    { "id": "RT-STO", "site": "stockholm", "kind": "router", "vlans": [ "sto-users", "sto-servers" ] },
+    { "id": "VPN-IST", "site": "istanbul", "kind": "vpnGateway", "vlans": [ "ist-users" ] },
+    { "id": "RT-IST", "site": "istanbul", "kind": "router", "vlans": [ "ist-users" ] }
+  ],
+  "links": [
+    { "id": "par-vpn-fw", "kind": "lan", "from": "VPN-PAR", "to": "FW-PAR" },
+    { "id": "par-fw-core", "kind": "lan", "from": "FW-PAR", "to": "SW-CORE" },
+    { "id": "lon-vpn-rt", "kind": "lan", "from": "VPN-LON", "to": "RT-LON" },
+    { "id": "sto-vpn-rt", "kind": "lan", "from": "VPN-STO", "to": "RT-STO" },
+    { "id": "ist-vpn-rt", "kind": "lan", "from": "VPN-IST", "to": "RT-IST" },
+    { "id": "vpn-par-lon", "kind": "vpn", "from": "VPN-PAR", "to": "VPN-LON" },
+    { "id": "vpn-par-sto", "kind": "vpn", "from": "VPN-PAR", "to": "VPN-STO" },
+    { "id": "vpn-par-ist", "kind": "vpn", "from": "VPN-PAR", "to": "VPN-IST" }
+  ],
+  "routes": [
+    { "fromVlan": "par-users", "toVlan": "par-servers", "via": "FW-PAR" },
+    { "fromVlan": "par-direction", "toVlan": "par-servers", "via": "FW-PAR" },
+    { "fromVlan": "par-servers", "toVlan": "par-dmz", "via": "FW-PAR" },
+    { "fromVlan": "sto-users", "toVlan": "sto-servers", "via": "RT-STO" }
+  ],
+  "hostGroups": [
+    {
+      "id": "par-finance-ws", "site": "paris", "vlan": "par-users", "desk": "par-finance",
+      "count": 184, "namePattern": "PAR-WS-{0:000}", "startIndex": 1
+    },
+    {
+      "id": "par-direction-ws", "site": "paris", "vlan": "par-direction", "desk": "par-direction",
+      "count": 12, "namePattern": "PAR-DIR-{0:00}", "startIndex": 1
+    },
+    {
+      "id": "lon-trading-ws", "site": "london", "vlan": "lon-users", "desk": "lon-trading",
+      "count": 96, "namePattern": "LON-WS-{0:000}", "startIndex": 1
+    },
+    {
+      "id": "sto-offices-ws", "site": "stockholm", "vlan": "sto-users", "desk": "sto-offices",
+      "count": 28, "namePattern": "STO-WS-{0:000}", "startIndex": 1
+    },
+    {
+      "id": "ist-offices-ws", "site": "istanbul", "vlan": "ist-users", "desk": "ist-offices",
+      "count": 41, "namePattern": "IST-WS-{0:000}", "startIndex": 1
+    }
+  ],
+  "hosts": [
+    { "id": "aria-01", "site": "paris", "vlan": "par-servers", "desk": "par-server-room", "role": "aiAgent" },
+    { "id": "db-01", "site": "paris", "vlan": "par-servers", "desk": "par-server-room", "role": "server" },
+    { "id": "bak-01", "site": "paris", "vlan": "par-servers", "desk": "par-server-room", "role": "backup" },
+    {
+      "id": "dc-01", "site": "paris", "vlan": "par-servers", "desk": "par-server-room",
+      "role": "domainController", "reachFromVlans": [ "par-users", "par-direction" ]
+    },
+    { "id": "web-01", "site": "paris", "vlan": "par-dmz", "desk": "par-server-room", "role": "server" },
+    { "id": "nas-sto", "site": "stockholm", "vlan": "sto-servers", "desk": "sto-server-room", "role": "backup" }
+  ],
+  "accounts": [
+    { "id": "svc-aria", "kind": "service", "privilege": "elevated", "hosts": [ "aria-01" ] }
+  ]
+}
