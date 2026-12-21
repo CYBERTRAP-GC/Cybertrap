@@ -4,6 +4,7 @@ using Cybertrap.Core.Commands;
 using Cybertrap.Core.Events;
 using Cybertrap.Core.Loop;
 using Cybertrap.Core.Randomness;
+using Cybertrap.Simulation.Hosts;
 
 namespace Cybertrap.DevTools
 {
@@ -19,6 +20,7 @@ namespace Cybertrap.DevTools
         private const int JournalLines = 5;
 
         private readonly EventBus _events;
+        private readonly HostAutomaton _automaton;
         private readonly List<string> _journalLines = new List<string>();
 
         public CommandSandbox(ClockSettings settings, EventBus events, ulong seed)
@@ -27,6 +29,8 @@ namespace Cybertrap.DevTools
             Seed = seed;
             Clock = new GameClock(settings);
             Random = new SimRandom(seed);
+            Hosts = new HostTable(SandboxOutbreakSystem.HostCount);
+            _automaton = new HostAutomaton(Hosts, events);
             BuildBusAndLoop();
         }
 
@@ -35,6 +39,8 @@ namespace Cybertrap.DevTools
         public SimRandom Random { get; }
 
         public GameClock Clock { get; }
+
+        public HostTable Hosts { get; }
 
         public CommandBus Commands { get; private set; }
 
@@ -104,7 +110,7 @@ namespace Cybertrap.DevTools
             Commands = new CommandBus(() => Clock.StepCount);
             ClockCommands.Register(Commands, Clock, IsTeamMode);
             Loop = new SimulationLoop(Clock, Commands, _events, Random);
-            Loop.AddSystem(SimulationPhase.Propagation, new SandboxOutbreakSystem());
+            Loop.AddSystem(SimulationPhase.Propagation, new SandboxOutbreakSystem(_automaton));
             LastResult = string.Empty;
         }
     }

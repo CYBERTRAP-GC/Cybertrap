@@ -3,6 +3,7 @@
     "rootNamespace": "Cybertrap.DevTools",
     "references": [
         "Cybertrap.Core",
+        "Cybertrap.Simulation",
         "Cybertrap.Content"
     ],
     "includePlatforms": [],
