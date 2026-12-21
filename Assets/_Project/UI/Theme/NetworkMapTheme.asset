@@ -37,13 +37,17 @@ MonoBehaviour:
     _deviceShapeSize: 1.1
     _hostBlockWidth: 6
     _hostBlockHeight: 2.2
+    _serverTileWidth: 3.6
+    _serverTileHeight: 2.2
     _headerHeight: 1.2
     _padding: 0.6
     _gap: 0.6
     _deviceBandGap: 2.4
+    _corridorWidth: 2.4
     _siteGap: 6
     _vlanColumns: 2
     _hostBlockColumns: 2
+    _serverTileColumns: 3
     _borderWidth: 0.08
     _linkWidth: 0.14
     _attachmentWidth: 0.08
@@ -64,5 +68,5 @@ MonoBehaviour:
     _maxZoomRatio: 1.5
     _zoomStep: 1.2
     _keyboardPanSpeed: 0.8
-    _equipmentLevelZoomRatio: 0.75
+    _equipmentLevelZoomRatio: 1.05
     _vlanLevelZoomRatio: 0.4

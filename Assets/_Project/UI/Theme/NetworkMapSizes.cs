@@ -13,13 +13,18 @@ namespace Cybertrap.UI.Theme
         [SerializeField] private float _deviceShapeSize;
         [SerializeField] private float _hostBlockWidth;
         [SerializeField] private float _hostBlockHeight;
+        [SerializeField] private float _serverTileWidth;
+        [SerializeField] private float _serverTileHeight;
         [SerializeField] private float _headerHeight;
         [SerializeField] private float _padding;
         [SerializeField] private float _gap;
         [SerializeField] private float _deviceBandGap;
+        [Tooltip("Width of the corridor between the VLAN columns of the head office, where the trunk line runs.")]
+        [SerializeField] private float _corridorWidth;
         [SerializeField] private float _siteGap;
         [SerializeField] private int _vlanColumns;
         [SerializeField] private int _hostBlockColumns;
+        [SerializeField] private int _serverTileColumns;
 
         [Header("Lines")]
         [SerializeField] private float _borderWidth;
@@ -48,13 +53,17 @@ namespace Cybertrap.UI.Theme
         public float DeviceShapeSize => _deviceShapeSize;
         public float HostBlockWidth => _hostBlockWidth;
         public float HostBlockHeight => _hostBlockHeight;
+        public float ServerTileWidth => _serverTileWidth;
+        public float ServerTileHeight => _serverTileHeight;
         public float HeaderHeight => _headerHeight;
         public float Padding => _padding;
         public float Gap => _gap;
         public float DeviceBandGap => _deviceBandGap;
+        public float CorridorWidth => _corridorWidth;
         public float SiteGap => _siteGap;
         public int VlanColumns => _vlanColumns;
         public int HostBlockColumns => _hostBlockColumns;
+        public int ServerTileColumns => _serverTileColumns;
         public float BorderWidth => _borderWidth;
         public float LinkWidth => _linkWidth;
         public float AttachmentWidth => _attachmentWidth;
