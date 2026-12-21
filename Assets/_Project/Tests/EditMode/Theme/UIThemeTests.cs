@@ -87,6 +87,20 @@ namespace Cybertrap.Tests.EditMode.Theme
             yield return states.Infected;
             yield return states.Encrypted;
             yield return states.Isolated;
+
+            var kit = theme.Kit;
+            yield return kit.Floor;
+            yield return kit.FloorAlt;
+            yield return kit.Wall;
+            yield return kit.Glass;
+            yield return kit.DeskTop;
+            yield return kit.Equipment;
+            yield return kit.EquipmentPlatform;
+            yield return kit.Plant;
+            yield return kit.PlantPot;
+            yield return kit.Counter;
+            yield return kit.Skin;
+            yield return kit.Clothing;
         }
     }
 }

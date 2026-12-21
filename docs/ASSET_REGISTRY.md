@@ -21,4 +21,8 @@ _None yet._
 
 ## Assets made by the team
 
-_None yet._ Same columns, with the author and a license chosen by the team.
+Same columns, with the author and a license chosen by the team. The project license is still to be decided (see the README): until then these files carry the license of the repository.
+
+| Path | Pack | Author | License | Link | Date added | Modified (yes/no) | Credit to display |
+| ---- | ---- | ------ | ------- | ---- | ---------- | ----------------- | ----------------- |
+| `Assets/_Art/3D/T_Palette.png` | none (generated from `UITheme.asset` by `Cybertrap > Art > Build palette texture`) | CYBERTRAP team | project license (to be decided) | none | 2026-12-21 | no | none |

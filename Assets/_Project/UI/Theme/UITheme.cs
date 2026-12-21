@@ -13,6 +13,7 @@ namespace Cybertrap.UI.Theme
         [SerializeField] private PaletteSet _day;
         [SerializeField] private PaletteSet _crisis;
         [SerializeField] private HostStateColors _hostStates;
+        [SerializeField] private KitTones _kit;
 
         /// <summary>Normal working day (Crisis01 = 0).</summary>
         public PaletteSet Day => _day;
@@ -21,5 +22,8 @@ namespace Cybertrap.UI.Theme
         public PaletteSet Crisis => _crisis;
 
         public HostStateColors HostStates => _hostStates;
+
+        /// <summary>Base tones of the 3D kit.</summary>
+        public KitTones Kit => _kit;
     }
 }
