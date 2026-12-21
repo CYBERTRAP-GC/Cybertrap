@@ -10,8 +10,9 @@ namespace Cybertrap.Screens.NetworkMap.View
         public static NetworkMapLayoutSettings Layout(NetworkMapSizes sizes)
         {
             return new NetworkMapLayoutSettings(
-                sizes.DeviceWidth, sizes.DeviceHeight, sizes.HostBlockWidth, sizes.HostBlockHeight, sizes.HeaderHeight,
-                sizes.Padding, sizes.Gap, sizes.DeviceBandGap, sizes.SiteGap, sizes.VlanColumns, sizes.HostBlockColumns);
+                sizes.DeviceWidth, sizes.DeviceHeight, sizes.HostBlockWidth, sizes.HostBlockHeight, sizes.ServerTileWidth,
+                sizes.ServerTileHeight, sizes.HeaderHeight, sizes.Padding, sizes.Gap, sizes.DeviceBandGap,
+                sizes.CorridorWidth, sizes.SiteGap, sizes.VlanColumns, sizes.HostBlockColumns, sizes.ServerTileColumns);
         }
 
         public static DetailLevelSelector DetailLevels(NetworkMapCameraStyle camera)

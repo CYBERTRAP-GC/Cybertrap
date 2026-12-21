@@ -23,10 +23,10 @@ namespace Cybertrap.Screens.NetworkMap.View
         /// <summary>The summary of each site, only when the whole group is shown.</summary>
         public Transform GroupOnly { get; }
 
-        /// <summary>Devices, VLANs and LAN links, from the equipment level down.</summary>
+        /// <summary>Devices, head office VLANs, host blocks and LAN links, from the equipment level down.</summary>
         public Transform Equipment { get; }
 
-        /// <summary>Host blocks and subnets, at the VLAN level.</summary>
+        /// <summary>Subnets, server roles and the VLAN boxes of branch sites, at the VLAN level.</summary>
         public Transform VlanDetail { get; }
 
         public void Show(DetailLevel level)
