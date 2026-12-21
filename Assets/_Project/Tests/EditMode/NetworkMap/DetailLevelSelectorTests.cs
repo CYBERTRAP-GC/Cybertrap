@@ -21,6 +21,16 @@ namespace Cybertrap.Tests.EditMode.NetworkMap
             Assert.That(Selector.Select(zoomRatio), Is.EqualTo(expected));
         }
 
+        // The view compares levels (level >= Equipment), so their order is part of the contract.
+        [Test]
+        public void DetailLevel_Values_GoFromLeastToMostDetail()
+        {
+            Assert.That(Enum.GetValues(typeof(DetailLevel)),
+                Is.EqualTo(new[] { DetailLevel.Group, DetailLevel.Equipment, DetailLevel.Vlan }));
+            Assert.That(DetailLevel.Group, Is.LessThan(DetailLevel.Equipment));
+            Assert.That(DetailLevel.Equipment, Is.LessThan(DetailLevel.Vlan));
+        }
+
         [Test]
         public void Constructor_VlanRatioAboveEquipmentRatio_Throws()
         {
