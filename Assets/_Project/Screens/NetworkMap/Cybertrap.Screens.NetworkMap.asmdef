@@ -3,7 +3,9 @@
     "rootNamespace": "Cybertrap.Screens.NetworkMap",
     "references": [
         "Cybertrap.Core",
-        "Cybertrap.UI"
+        "Cybertrap.UI",
+        "Unity.InputSystem",
+        "UnityEngine.UI"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
