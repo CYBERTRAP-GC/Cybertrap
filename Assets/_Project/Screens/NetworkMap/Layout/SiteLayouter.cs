@@ -5,8 +5,10 @@ using Cybertrap.Core.Model;
 namespace Cybertrap.Screens.NetworkMap.Layout
 {
     /// <summary>
-    /// Lays out one site, Packet Tracer style: a title band, a band of network devices under it, then
-    /// the VLANs of the site in a grid. The VLAN boxes of a site share one size, so they line up.
+    /// Lays out one site, Packet Tracer style. The head office stacks its devices in a column, then
+    /// shows its VLANs in two columns on each side of a corridor, where the trunk line runs down. A
+    /// branch site is compact: its devices and its server-only VLANs on one row, its workstation
+    /// VLANs stacked under them.
     /// </summary>
     internal sealed class SiteLayouter
     {
@@ -21,20 +23,99 @@ namespace Cybertrap.Screens.NetworkMap.Layout
             _blocksByVlan = blocksByVlan;
         }
 
-        public SiteLayout Layout(int siteIndex)
+        public SiteLayout Layout(int siteIndex, bool isHub)
+        {
+            return isHub ? LayoutHub(siteIndex) : LayoutBranch(siteIndex);
+        }
+
+        private SiteLayout LayoutHub(int siteIndex)
         {
             List<int> vlans = VlansOf(siteIndex);
             List<int> devices = DevicesOf(siteIndex);
-            GridMetrics vlanGrid = VlanGrid(vlans);
-            float deviceRowWidth = DeviceRowWidth(devices.Count);
-            float contentWidth = Math.Max(deviceRowWidth, vlanGrid.Width);
-            float deviceTop = _settings.HeaderHeight + _settings.Padding;
-            float vlanTop = devices.Count > 0 ? deviceTop + _settings.DeviceHeight + _settings.DeviceBandGap : deviceTop;
+            GridMetrics vlanGrid = HubVlanGrid(vlans);
+            float columnHeight = Span(devices.Count, _settings.DeviceHeight, _settings.DeviceBandGap);
+            float contentWidth = Math.Max(devices.Count > 0 ? _settings.DeviceWidth : 0f, vlanGrid.Width);
+            float top = _settings.HeaderHeight + _settings.Padding;
+            float vlanTop = devices.Count > 0 ? top + columnHeight + _settings.DeviceBandGap : top;
 
             var site = new SiteLayout(
-                siteIndex, contentWidth + 2 * _settings.Padding, vlanTop + vlanGrid.Height + _settings.Padding);
-            PlaceDevices(site, devices, _settings.Padding + (contentWidth - deviceRowWidth) / 2f, deviceTop);
-            PlaceVlans(site, vlans, vlanGrid, _settings.Padding + (contentWidth - vlanGrid.Width) / 2f, vlanTop);
+                siteIndex, true, contentWidth + 2 * _settings.Padding, vlanTop + vlanGrid.Height + _settings.Padding);
+            float deviceLeft = _settings.Padding + (contentWidth - _settings.DeviceWidth) / 2f;
+            for (int i = 0; i < devices.Count; i++)
+            {
+                float y = top + i * (_settings.DeviceHeight + _settings.DeviceBandGap);
+                AddDevice(site, devices[i], deviceLeft, y);
+            }
+
+            float vlanLeft = _settings.Padding + (contentWidth - vlanGrid.Width) / 2f;
+            for (int i = 0; i < vlans.Count; i++)
+            {
+                AddVlan(site, vlans[i], vlanGrid.Cell(i).Offset(vlanLeft, vlanTop));
+            }
+
+            return site;
+        }
+
+        private SiteLayout LayoutBranch(int siteIndex)
+        {
+            List<int> devices = DevicesOf(siteIndex);
+            var rowVlans = new List<int>();
+            var stackedVlans = new List<int>();
+            foreach (int vlan in VlansOf(siteIndex))
+            {
+                (HasOnlyServers(vlan) ? rowVlans : stackedVlans).Add(vlan);
+            }
+
+            float top = _settings.HeaderHeight + _settings.Padding;
+            float rowWidth = 0f;
+            float rowHeight = devices.Count > 0 ? _settings.DeviceHeight : 0f;
+            var rowCells = new List<MapRect>();
+            for (int i = 0; i < devices.Count; i++)
+            {
+                rowWidth += (i > 0 ? _settings.Gap : 0f) + _settings.DeviceWidth;
+            }
+
+            foreach (int vlan in rowVlans)
+            {
+                MapRect cell = VlanCell(vlan);
+                float x = rowWidth + (rowWidth > 0f ? _settings.Gap : 0f);
+                rowCells.Add(new MapRect(x, 0f, cell.Width, cell.Height));
+                rowWidth = x + cell.Width;
+                rowHeight = Math.Max(rowHeight, cell.Height);
+            }
+
+            float stackTop = top + (rowHeight > 0f ? rowHeight + _settings.Gap : 0f);
+            float stackWidth = 0f;
+            float stackHeight = 0f;
+            var stackCells = new List<MapRect>();
+            foreach (int vlan in stackedVlans)
+            {
+                MapRect cell = VlanCell(vlan);
+                float y = stackHeight + (stackCells.Count > 0 ? _settings.Gap : 0f);
+                stackCells.Add(new MapRect(0f, y, cell.Width, cell.Height));
+                stackHeight = y + cell.Height;
+                stackWidth = Math.Max(stackWidth, cell.Width);
+            }
+
+            float bottom = stackCells.Count > 0 ? stackTop + stackHeight : top + rowHeight;
+            var site = new SiteLayout(
+                siteIndex, false, Math.Max(rowWidth, stackWidth) + 2 * _settings.Padding, bottom + _settings.Padding);
+            for (int i = 0; i < devices.Count; i++)
+            {
+                float x = _settings.Padding + i * (_settings.DeviceWidth + _settings.Gap);
+                AddDevice(site, devices[i], x, top + (rowHeight - _settings.DeviceHeight) / 2f);
+            }
+
+            for (int i = 0; i < rowVlans.Count; i++)
+            {
+                AddVlan(site, rowVlans[i], rowCells[i].Offset(_settings.Padding, top));
+            }
+
+            for (int i = 0; i < stackedVlans.Count; i++)
+            {
+                AddVlan(site, stackedVlans[i], stackCells[i].Offset(_settings.Padding, stackTop));
+            }
+
             return site;
         }
 
@@ -85,61 +166,53 @@ namespace Cybertrap.Screens.NetworkMap.Layout
             }
         }
 
-        private float DeviceRowWidth(int count)
+        private bool HasOnlyServers(int vlan)
         {
-            return count == 0 ? 0f : count * _settings.DeviceWidth + (count - 1) * _settings.Gap;
+            List<HostBlock> blocks = _blocksByVlan[vlan];
+            return blocks.Count > 0 && blocks.TrueForAll(block => block.Kind == HostBlockKind.SingleHost);
         }
 
-        private GridMetrics BlockGrid(int blockCount)
+        /// <summary>The size of a VLAN box: its title band, then its blocks inside the padding.</summary>
+        private MapRect VlanCell(int vlan)
         {
-            return GridMetrics.For(
-                blockCount, _settings.HostBlockColumns, _settings.HostBlockWidth, _settings.HostBlockHeight,
-                _settings.Gap);
+            var blocks = new BlockArrangement(_blocksByVlan[vlan], _settings);
+            return new MapRect(
+                0f, 0f, blocks.Width + 2 * _settings.Padding, _settings.HeaderHeight + blocks.Height + 2 * _settings.Padding);
         }
 
-        private GridMetrics VlanGrid(List<int> vlans)
+        // The VLAN boxes of the head office share one size, so they line up on both sides of the corridor.
+        private GridMetrics HubVlanGrid(List<int> vlans)
         {
             float cellWidth = 0f;
             float cellHeight = 0f;
             foreach (int vlan in vlans)
             {
-                GridMetrics blocks = BlockGrid(_blocksByVlan[vlan].Count);
-                cellWidth = Math.Max(cellWidth, blocks.Width + 2 * _settings.Padding);
-                cellHeight = Math.Max(cellHeight, _settings.HeaderHeight + blocks.Height + 2 * _settings.Padding);
+                MapRect cell = VlanCell(vlan);
+                cellWidth = Math.Max(cellWidth, cell.Width);
+                cellHeight = Math.Max(cellHeight, cell.Height);
             }
 
-            return GridMetrics.For(vlans.Count, _settings.VlanColumns, cellWidth, cellHeight, _settings.Gap);
+            return GridMetrics.For(
+                vlans.Count, _settings.VlanColumns, cellWidth, cellHeight, _settings.CorridorWidth, _settings.Gap);
         }
 
-        private void PlaceDevices(SiteLayout site, List<int> devices, float left, float top)
+        private void AddDevice(SiteLayout site, int device, float x, float y)
         {
-            for (int i = 0; i < devices.Count; i++)
-            {
-                float x = left + i * (_settings.DeviceWidth + _settings.Gap);
-                site.Devices.Add(new DeviceNode(
-                    devices[i], new MapRect(x, top, _settings.DeviceWidth, _settings.DeviceHeight)));
-            }
+            site.Devices.Add(new DeviceNode(device, new MapRect(x, y, _settings.DeviceWidth, _settings.DeviceHeight)));
         }
 
-        private void PlaceVlans(SiteLayout site, List<int> vlans, GridMetrics grid, float left, float top)
+        private void AddVlan(SiteLayout site, int vlan, MapRect bounds)
         {
-            for (int i = 0; i < vlans.Count; i++)
-            {
-                MapRect bounds = grid.Cell(i).Offset(left, top);
-                site.Vlans.Add(new VlanNode(vlans[i], bounds));
-                PlaceBlocks(site, _blocksByVlan[vlans[i]], bounds);
-            }
+            site.Vlans.Add(new VlanNode(vlan, bounds));
+            var blocks = new BlockArrangement(_blocksByVlan[vlan], _settings);
+            float left = bounds.X + _settings.Padding;
+            float top = bounds.Y + _settings.HeaderHeight + _settings.Padding;
+            site.HostBlocks.AddRange(blocks.Place(left, top));
         }
 
-        private void PlaceBlocks(SiteLayout site, List<HostBlock> blocks, MapRect vlan)
+        private static float Span(int count, float size, float gap)
         {
-            GridMetrics grid = BlockGrid(blocks.Count);
-            float left = vlan.X + _settings.Padding;
-            float top = vlan.Y + _settings.HeaderHeight + _settings.Padding;
-            for (int i = 0; i < blocks.Count; i++)
-            {
-                site.HostBlocks.Add(blocks[i].WithBounds(grid.Cell(i).Offset(left, top)));
-            }
+            return count == 0 ? 0f : count * size + (count - 1) * gap;
         }
     }
 }

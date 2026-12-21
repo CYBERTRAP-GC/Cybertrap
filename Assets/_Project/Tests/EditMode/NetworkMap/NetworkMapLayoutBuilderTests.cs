@@ -15,19 +15,23 @@ namespace Cybertrap.Tests.EditMode.NetworkMap
         private const float DeviceHeight = 3f;
         private const float BlockWidth = 6f;
         private const float BlockHeight = 2f;
+        private const float TileWidth = 2.5f;
+        private const float TileHeight = 2f;
         private const float Header = 1f;
         private const float Padding = 0.5f;
         private const float Gap = 0.25f;
         private const float DeviceBandGap = 2f;
+        private const float Corridor = 1.5f;
         private const float SiteGap = 5f;
         private const int VlanColumns = 2;
         private const int BlockColumns = 2;
+        private const int TileColumns = 3;
 
-        private static NetworkMapLayoutSettings Settings(int blockColumns = BlockColumns)
+        private static NetworkMapLayoutSettings Settings(int tileColumns = TileColumns)
         {
             return new NetworkMapLayoutSettings(
-                DeviceWidth, DeviceHeight, BlockWidth, BlockHeight, Header, Padding, Gap, DeviceBandGap, SiteGap,
-                VlanColumns, blockColumns);
+                DeviceWidth, DeviceHeight, BlockWidth, BlockHeight, TileWidth, TileHeight, Header, Padding, Gap,
+                DeviceBandGap, Corridor, SiteGap, VlanColumns, BlockColumns, tileColumns);
         }
 
         private static ItModel LoadSample()
@@ -37,10 +41,10 @@ namespace Cybertrap.Tests.EditMode.NetworkMap
             return result.Model;
         }
 
-        private static NetworkMapLayout BuildSample(out ItModel model, int blockColumns = BlockColumns)
+        private static NetworkMapLayout BuildSample(out ItModel model, int tileColumns = TileColumns)
         {
             model = LoadSample();
-            return NetworkMapLayoutBuilder.Build(model, Settings(blockColumns));
+            return NetworkMapLayoutBuilder.Build(model, Settings(tileColumns));
         }
 
         private static IEnumerable<(T A, T B)> Pairs<T>(IReadOnlyList<T> items)
@@ -184,53 +188,134 @@ namespace Cybertrap.Tests.EditMode.NetworkMap
         }
 
         [Test]
-        public void Build_SampleModel_RunsAttachmentsFromDeviceBottomToVlanTop()
+        public void Build_SampleModel_RunsAttachmentsAtRightAnglesFromTheDeviceToTheVlanBorder()
         {
             NetworkMapLayout layout = BuildSample(out _);
 
             foreach (MapEdge edge in layout.Edges.Where(e => e.Kind == MapEdgeKind.VlanAttachment))
             {
+                MapRect vlan = layout.Vlans[edge.OtherIndex].Bounds;
                 Assert.That(edge.LinkIndex, Is.EqualTo(NetworkMapLayout.None));
                 Assert.That(edge.From, Is.EqualTo(layout.Devices[edge.DeviceIndex].Bounds.BottomCenter));
-                Assert.That(edge.To, Is.EqualTo(layout.Vlans[edge.OtherIndex].Bounds.TopCenter));
+                Assert.That(edge.To.Y == vlan.Y || edge.To.X == vlan.X || edge.To.X == vlan.Right, Is.True,
+                    $"Attachment to VLAN {edge.OtherIndex} does not end on its border.");
+                for (int i = 1; i < edge.Points.Count; i++)
+                {
+                    MapPoint a = edge.Points[i - 1];
+                    MapPoint b = edge.Points[i];
+                    Assert.That(a.X == b.X || a.Y == b.Y, Is.True, $"Segment {a} to {b} is not straight.");
+                }
             }
         }
 
         [Test]
-        public void Build_SampleModel_PlacesTheGatewayBeforeTheFirewall()
+        public void Build_SampleModel_AttachmentsDoNotCrossOtherVlans()
         {
-            NetworkMapLayout layout = BuildSample(out ItModel model);
-            int firewall = model.Network.Devices.Single(d => d.Id == "par-fw").Index;
-            int gateway = model.Network.Devices.Single(d => d.Id == "par-vpn").Index;
+            NetworkMapLayout layout = BuildSample(out _);
 
-            Assert.That(layout.Devices[gateway].Bounds.X, Is.LessThan(layout.Devices[firewall].Bounds.X));
+            foreach (MapEdge edge in layout.Edges.Where(e => e.Kind == MapEdgeKind.VlanAttachment))
+            {
+                foreach (VlanNode vlan in layout.Vlans.Where(v => v.VlanIndex != edge.OtherIndex))
+                {
+                    for (int i = 1; i < edge.Points.Count; i++)
+                    {
+                        Assert.That(Crosses(edge.Points[i - 1], edge.Points[i], vlan.Bounds), Is.False,
+                            $"Attachment to VLAN {edge.OtherIndex} crosses VLAN {vlan.VlanIndex}.");
+                    }
+                }
+            }
+        }
+
+        private static bool Crosses(MapPoint a, MapPoint b, MapRect box)
+        {
+            float left = Math.Min(a.X, b.X);
+            float right = Math.Max(a.X, b.X);
+            float top = Math.Min(a.Y, b.Y);
+            float bottom = Math.Max(a.Y, b.Y);
+            return left < box.Right && right > box.X && top < box.Bottom && bottom > box.Y;
         }
 
         [Test]
-        public void Build_SampleModel_PlacesDevicesAboveTheVlans()
+        public void Build_SampleModel_PutsTheSiteWithTheMostVpnLinksInTheMiddle()
         {
             NetworkMapLayout layout = BuildSample(out ItModel model);
+            SiteNode paris = layout.Sites[model.SiteIds.IndexOf("paris")];
+            SiteNode london = layout.Sites[model.SiteIds.IndexOf("london")];
 
-            foreach (DeviceNode device in layout.Devices)
+            Assert.That(paris.IsHub, Is.True);
+            Assert.That(london.IsHub, Is.False);
+            Assert.That(london.Bounds.X, Is.EqualTo(paris.Bounds.Right + SiteGap));
+        }
+
+        [Test]
+        public void Build_SampleModel_StacksTheHeadOfficeDevicesGatewayFirst()
+        {
+            NetworkMapLayout layout = BuildSample(out ItModel model);
+            MapRect gateway = layout.Devices[model.Network.Devices.Single(d => d.Id == "par-vpn").Index].Bounds;
+            MapRect firewall = layout.Devices[model.Network.Devices.Single(d => d.Id == "par-fw").Index].Bounds;
+
+            Assert.That(firewall.X, Is.EqualTo(gateway.X));
+            Assert.That(firewall.Y, Is.EqualTo(gateway.Bottom + DeviceBandGap));
+        }
+
+        [Test]
+        public void Build_SampleModel_PlacesTheHeadOfficeDevicesAboveItsVlans()
+        {
+            NetworkMapLayout layout = BuildSample(out ItModel model);
+            int paris = layout.Sites.Single(site => site.IsHub).SiteIndex;
+            float vlansTop = layout.Vlans.Where(v => model.Vlans[v.VlanIndex].SiteIndex == paris).Min(v => v.Bounds.Y);
+
+            foreach (DeviceNode device in layout.Devices.Where(d => model.Network.Devices[d.DeviceIndex].SiteIndex == paris))
             {
-                int site = model.Network.Devices[device.DeviceIndex].SiteIndex;
-                float vlansTop = layout.Vlans.Where(v => model.Vlans[v.VlanIndex].SiteIndex == site).Min(v => v.Bounds.Y);
                 Assert.That(device.Bounds.Bottom + DeviceBandGap, Is.LessThanOrEqualTo(vlansTop));
             }
         }
 
         [Test]
-        public void Build_OneBlockPerRow_StacksTheBlocksOfAVlan()
+        public void Build_SampleModel_LeavesACorridorBetweenTheHeadOfficeVlanColumns()
         {
-            NetworkMapLayout layout = BuildSample(out ItModel model, blockColumns: 1);
-            int servers = model.VlanIds.IndexOf("par-servers");
-            List<MapRect> blocks = layout.HostBlocks.Where(b => b.VlanIndex == servers).Select(b => b.Bounds).ToList();
+            NetworkMapLayout layout = BuildSample(out ItModel model);
+            MapRect users = layout.Vlans[model.VlanIds.IndexOf("par-users")].Bounds;
+            MapRect servers = layout.Vlans[model.VlanIds.IndexOf("par-servers")].Bounds;
 
-            Assert.That(blocks, Has.Count.EqualTo(2));
-            Assert.That(blocks[1].X, Is.EqualTo(blocks[0].X));
-            Assert.That(blocks[1].Y, Is.EqualTo(blocks[0].Bottom + Gap));
+            Assert.That(servers.X, Is.EqualTo(users.Right + Corridor));
         }
 
+        [Test]
+        public void Build_SampleModel_DrawsServersAsTilesUnderTheWorkstationCards()
+        {
+            NetworkMapLayout layout = BuildSample(out _);
+
+            foreach (HostBlock block in layout.HostBlocks)
+            {
+                bool card = block.Kind == HostBlockKind.WorkstationGroup;
+                Assert.That(block.Bounds.Width, Is.EqualTo(card ? BlockWidth : TileWidth));
+                Assert.That(block.Bounds.Height, Is.EqualTo(card ? BlockHeight : TileHeight));
+            }
+        }
+
+        [Test]
+        public void Build_OneTilePerRow_StacksTheServersOfAVlan()
+        {
+            NetworkMapLayout layout = BuildSample(out ItModel model, tileColumns: 1);
+            int servers = model.VlanIds.IndexOf("par-servers");
+            List<MapRect> tiles = layout.HostBlocks.Where(b => b.VlanIndex == servers).Select(b => b.Bounds).ToList();
+
+            Assert.That(tiles, Has.Count.EqualTo(2));
+            Assert.That(tiles[1].X, Is.EqualTo(tiles[0].X));
+            Assert.That(tiles[1].Y, Is.EqualTo(tiles[0].Bottom + Gap));
+        }
+
+        [Test]
+        public void Build_TwoTilesPerRow_LinesTheServersUp()
+        {
+            NetworkMapLayout layout = BuildSample(out ItModel model);
+            int servers = model.VlanIds.IndexOf("par-servers");
+            List<MapRect> tiles = layout.HostBlocks.Where(b => b.VlanIndex == servers).Select(b => b.Bounds).ToList();
+
+            Assert.That(tiles[1].Y, Is.EqualTo(tiles[0].Y));
+            Assert.That(tiles[1].X, Is.EqualTo(tiles[0].Right + Gap));
+        }
         [Test]
         public void Build_SampleModel_BoundsHoldEverySite()
         {
@@ -254,14 +339,14 @@ namespace Cybertrap.Tests.EditMode.NetworkMap
         public void Settings_ZeroDeviceWidth_Throws()
         {
             Assert.Throws<ArgumentOutOfRangeException>(() => new NetworkMapLayoutSettings(
-                0f, DeviceHeight, BlockWidth, BlockHeight, Header, Padding, Gap, DeviceBandGap, SiteGap,
-                VlanColumns, BlockColumns));
+                0f, DeviceHeight, BlockWidth, BlockHeight, TileWidth, TileHeight, Header, Padding, Gap, DeviceBandGap,
+                Corridor, SiteGap, VlanColumns, BlockColumns, TileColumns));
         }
 
         [Test]
         public void Settings_NoColumn_Throws()
         {
-            Assert.Throws<ArgumentOutOfRangeException>(() => Settings(blockColumns: 0));
+            Assert.Throws<ArgumentOutOfRangeException>(() => Settings(tileColumns: 0));
         }
     }
 }
