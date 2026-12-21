@@ -5,7 +5,8 @@
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner",
         "Cybertrap.Core",
-        "Cybertrap.Content"
+        "Cybertrap.Content",
+        "Cybertrap.UI"
     ],
     "includePlatforms": [
         "Editor"

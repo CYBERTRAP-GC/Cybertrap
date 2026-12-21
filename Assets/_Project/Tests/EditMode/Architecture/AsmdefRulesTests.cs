@@ -14,6 +14,7 @@ namespace Cybertrap.Tests.EditMode.Architecture
         private const string ProjectPrefix = "Cybertrap.";
         private const string TestsPrefix = "Cybertrap.Tests.";
         private const string ScreensPrefix = "Cybertrap.Screens.";
+        private const string SandboxPrefix = "Cybertrap.Sandbox.";
         private const string AppModule = "Cybertrap.App";
         private const string CoreModule = "Cybertrap.Core";
 
@@ -28,6 +29,7 @@ namespace Cybertrap.Tests.EditMode.Architecture
             ["Cybertrap.Economy"] = OnlyCore,
             ["Cybertrap.Content"] = OnlyCore,
             ["Cybertrap.UI"] = OnlyCore,
+            ["Cybertrap.UI.Editor"] = CoreAndUi,
             ["Cybertrap.Session"] = new[]
             {
                 CoreModule, "Cybertrap.Simulation", "Cybertrap.Scenario", "Cybertrap.Economy", "Cybertrap.Content"
@@ -46,11 +48,12 @@ namespace Cybertrap.Tests.EditMode.Architecture
                 .ToList();
         }
 
-        // Screens are looked up by prefix, tests and the App module may reference anything.
+        // Screens and sandboxes are looked up by prefix, tests and the App module may reference anything.
         private static bool TryGetAllowed(string module, out string[] allowed)
         {
             allowed = null;
-            if (module.StartsWith(ScreensPrefix, StringComparison.Ordinal))
+            if (module.StartsWith(ScreensPrefix, StringComparison.Ordinal)
+                || module.StartsWith(SandboxPrefix, StringComparison.Ordinal))
             {
                 allowed = CoreAndUi;
                 return true;

@@ -14,7 +14,8 @@ Assets/_Project/
   App/           boot scene, wiring, settings
   Screens/
     Floors3D/  NetworkMap/  Soc/  CrisisCell/  Debrief/
-  UI/            shared components, theme, navigation
+  UI/            shared components, theme, navigation (Editor/: editor-only tools, such as the palette texture builder)
+  Sandbox/       throwaway dev scenes and tools (style tests...), never referenced by another module; removed once their task is closed
   Audio/
   Data/          content files (JSON, CSV) and Unity-side assets
     Balance/     balance values (JSON, one file per domain)
@@ -48,7 +49,7 @@ Each module folder holds one `.asmdef` named after its assembly (`Assets/_Projec
 | -------- | ------------- |
 | `Cybertrap.Core` | nothing |
 | `Cybertrap.Simulation`, `Scenario`, `Economy`, `Content`, `UI` | `Core` |
-| `Cybertrap.Screens.*` | `Core`, `UI` |
+| `Cybertrap.Screens.*`, `Cybertrap.UI.Editor`, `Cybertrap.Sandbox.*` | `Core`, `UI` |
 | `Cybertrap.Session` | `Core`, `Simulation`, `Scenario`, `Economy`, `Content` |
 | `Cybertrap.App`, tests | anything |
 
@@ -95,6 +96,18 @@ Balance values go in data rather than constants: they are tuned without recompil
 - **State must never rely on color alone** (color blindness). The crisis shift to red is a palette change in the theme, not screen code.
 - Shared UI components live in `UI/`. A screen does not recreate a button.
 - Interface technology (ADR 0002, D3): UI Toolkit for list and text screens, uGUI or world-space overlays on the 3D view. A single theme asset feeds both, so the rule above holds either way.
+
+### Using the theme
+
+- A screen or a prefab holds a reference to the theme asset (`[SerializeField] private UITheme _theme;`) and reads its colors: `_theme.Day.Slate`, `_theme.HostStates.Infected`. It never copies a value.
+- The day and crisis palettes have the same slots. The shift between them is the one rule above (palette change, not screen code).
+
+### The 3D palette
+
+- `Assets/_Art/3D/T_Palette.png` is **generated from the theme**, never edited by hand (menu `Cybertrap > Art > Build palette texture`). One cell (4 x 4 px) per color: the day row, the crisis row and the 3D kit row (`KitTones`). A model maps each face onto the center of a cell.
+- A new tone (a desk variant, a floor type, a plant...) is **a new cell in the same texture**, not a second texture or material (`docs/ASSET_PIPELINE.md`, one palette material for the whole kit). To add one: a field in `KitTones` (or a new color group in the theme), its cell in `PaletteLayout`, rebuild the texture, commit the new PNG with the theme.
+- Free cells today: the whole fourth row and columns 12 to 15 of the three used rows, counted from 0 as in `PaletteLayout` (28 cells). If the kit needs more, ask the lead: the size of the texture is a pipeline value (T042, T043).
+- The kit tones are first values read on the mockups. The art charter (T042) confirms them.
 
 ## 6. Texts and localization
 
