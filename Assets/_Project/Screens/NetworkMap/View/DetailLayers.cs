@@ -32,6 +32,7 @@ namespace Cybertrap.Screens.NetworkMap.View
         public void Show(DetailLevel level)
         {
             GroupOnly.gameObject.SetActive(level == DetailLevel.Group);
+            // Relies on the order of DetailLevel, pinned by DetailLevelSelectorTests.
             Equipment.gameObject.SetActive(level >= DetailLevel.Equipment);
             VlanDetail.gameObject.SetActive(level == DetailLevel.Vlan);
         }

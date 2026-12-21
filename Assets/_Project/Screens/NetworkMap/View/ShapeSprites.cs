@@ -5,6 +5,8 @@ namespace Cybertrap.Screens.NetworkMap.View
     /// <summary>
     /// The plain white shapes the map is drawn with, made in code so the prototype needs no image file.
     /// Each sprite is one world unit wide and takes its colour from the theme. Diamonds are rotated squares.
+    /// The two textures live as long as the screen and are never destroyed: fine for one screen, but a
+    /// screen that is opened and closed again must destroy them, or share one set.
     /// </summary>
     internal sealed class ShapeSprites
     {

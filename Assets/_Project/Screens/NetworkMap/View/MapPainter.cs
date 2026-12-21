@@ -48,6 +48,8 @@ namespace Cybertrap.Screens.NetworkMap.View
             Sprite(parent, _sprites.Square, (from + to) / 2f, new Vector2(along.magnitude, width), angle, color, order);
         }
 
+        // One GameObject per dash: fine for the few VPN links of the prototype. To be replaced by one
+        // mesh or a dashed line shader when the lines are routed properly.
         public void DashedLine(Transform parent, Vector3 from, Vector3 to, float width, Color color, int order)
         {
             float length = Vector3.Distance(from, to);
