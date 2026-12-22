@@ -73,6 +73,4 @@ jobs:
           name: test-results
           path: ${{ steps.tests.outputs.artifactsPath }}
 
-  # --- Sonar analysis ----------------------------------------------------
-  # No job here: we rely on SonarQube Cloud's automatic analysis
-  # (C# in a Unity project is hard to scan in CI).
+  # The Sonar analysis is in dotnet-tests.yml: it needs no Unity licence.
