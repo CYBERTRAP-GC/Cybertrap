@@ -5,6 +5,8 @@
     <IsPackable>false</IsPackable>
     <!-- Sonar: everything compiled here is test code. -->
     <SonarQubeTestProject>true</SonarQubeTestProject>
+    <!-- The .NET analyzers suggest APIs that Unity does not have. -->
+    <EnableNETAnalyzers>false</EnableNETAnalyzers>
   </PropertyGroup>
   <ItemGroup>
     <!-- NetworkMap and Theme need the engine: they run in Unity only. -->
