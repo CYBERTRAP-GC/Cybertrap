@@ -8,7 +8,7 @@ namespace Cybertrap.Tests.EditMode
     {
         public const string TextTablePath = "_Project/Data/Localization/texts.csv";
         public const string PrototypeItModelPath = "_Project/Data/Scenario/it-model.prototype.json";
-        public const string ThemeAssetPath = "Assets/_Project/UI/Theme/NetworkMapTheme.asset";
+        public const string ThemeAssetPath = "Assets/_Project/UI/Theme/UITheme.asset";
 
         public static string Read(string pathUnderAssets)
         {

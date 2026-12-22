@@ -15,6 +15,10 @@ namespace Cybertrap.UI.Theme
         [SerializeField] private HostStateColors _hostStates;
         [SerializeField] private KitTones _kit;
 
+        [Header("Network screen")]
+        [SerializeField] private NetworkMapSizes _networkMapSizes = new NetworkMapSizes();
+        [SerializeField] private NetworkMapCameraStyle _networkMapCamera = new NetworkMapCameraStyle();
+
         /// <summary>Normal working day (Crisis01 = 0).</summary>
         public PaletteSet Day => _day;
 
@@ -25,5 +29,11 @@ namespace Cybertrap.UI.Theme
 
         /// <summary>Base tones of the 3D kit.</summary>
         public KitTones Kit => _kit;
+
+        /// <summary>Sizes of the Network screen (US21). Its colours come from the palette above.</summary>
+        public NetworkMapSizes NetworkMapSizes => _networkMapSizes;
+
+        /// <summary>Zoom and pan settings of the Network screen.</summary>
+        public NetworkMapCameraStyle NetworkMapCamera => _networkMapCamera;
     }
 }

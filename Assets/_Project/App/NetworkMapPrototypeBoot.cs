@@ -16,8 +16,11 @@ namespace Cybertrap.App
     {
         [SerializeField] private TextAsset _itModelFile;
         [SerializeField] private TextAsset _textFile;
-        [SerializeField] private NetworkMapTheme _theme;
+        [SerializeField] private UITheme _theme;
         [SerializeField] private NetworkMapScreen _screen;
+
+        [Tooltip("Paint the map with the crisis palette instead of the day palette.")]
+        [SerializeField] private bool _crisisPalette;
 
         private void Start()
         {
@@ -35,7 +38,7 @@ namespace Cybertrap.App
                 return;
             }
 
-            _screen.Show(model.Model, texts.Table, _theme);
+            _screen.Show(model.Model, texts.Table, _theme, _crisisPalette ? _theme.Crisis : _theme.Day);
         }
 
         private void LogErrors(TextAsset file, IReadOnlyList<string> errors)

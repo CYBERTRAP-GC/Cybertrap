@@ -11,18 +11,19 @@ namespace Cybertrap.Screens.NetworkMap.View
     {
         private readonly ItModel _model;
         private readonly NetworkMapLabels _labels;
-        private readonly NetworkMapColors _colors;
+        private readonly MapColors _colors;
         private readonly NetworkMapSizes _sizes;
         private readonly MapPainter _painter;
         private readonly DetailLayers _layers;
 
         public NetworkMapRenderer(
-            ItModel model, NetworkMapLabels labels, NetworkMapTheme theme, MapPainter painter, DetailLayers layers)
+            ItModel model, NetworkMapLabels labels, MapColors colors, NetworkMapSizes sizes, MapPainter painter,
+            DetailLayers layers)
         {
             _model = model;
             _labels = labels;
-            _colors = theme.NetworkMapColors;
-            _sizes = theme.NetworkMapSizes;
+            _colors = colors;
+            _sizes = sizes;
             _painter = painter;
             _layers = layers;
         }

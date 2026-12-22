@@ -9,9 +9,9 @@ namespace Cybertrap.Tests.EditMode.NetworkMap
     /// <summary>The values of the real theme asset must be usable by the Network screen.</summary>
     public sealed class ThemeAssetTests
     {
-        private static NetworkMapTheme Theme()
+        private static UITheme Theme()
         {
-            var theme = AssetDatabase.LoadAssetAtPath<NetworkMapTheme>(DataFiles.ThemeAssetPath);
+            var theme = AssetDatabase.LoadAssetAtPath<UITheme>(DataFiles.ThemeAssetPath);
             Assert.That(theme, Is.Not.Null, $"No theme at {DataFiles.ThemeAssetPath}.");
             return theme;
         }
