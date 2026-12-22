@@ -6,11 +6,15 @@ namespace Cybertrap.Core.Events
         /// <summary>HostIndex of an alert that is not about one host.</summary>
         public const int NoHost = -1;
 
-        public AlertRaised(string alertId, int hostIndex)
+        public AlertRaised(int number, string alertId, int hostIndex)
         {
+            Number = number;
             AlertId = alertId;
             HostIndex = hostIndex;
         }
+
+        /// <summary>Number of the entry in the alert feed, counted from 1.</summary>
+        public int Number { get; }
 
         /// <summary>Id of the alert in the alert catalog (a data file, never a text).</summary>
         public string AlertId { get; }

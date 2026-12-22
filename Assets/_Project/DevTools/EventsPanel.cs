@@ -12,6 +12,7 @@ namespace Cybertrap.DevTools
     {
         // Demo values for the sample events, not game data.
         private const int SampleHostIndex = 3;
+        private const int SampleAlertNumber = 1;
         private const string SampleAlertId = "sample-alert";
         private const string SampleDecisionId = "sample-decision";
         private const string SampleActorId = "devtools";
@@ -28,7 +29,7 @@ namespace Cybertrap.DevTools
 
             if (GUILayout.Button("Alert"))
             {
-                bus.Publish(new AlertRaised(SampleAlertId, SampleHostIndex));
+                bus.Publish(new AlertRaised(SampleAlertNumber, SampleAlertId, SampleHostIndex));
             }
 
             if (GUILayout.Button("Decision"))
