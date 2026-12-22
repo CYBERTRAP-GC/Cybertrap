@@ -1,6 +1,4 @@
-using System.IO;
 using Cybertrap.Content.Schema;
-using UnityEngine;
 
 namespace Cybertrap.Tests.EditMode.Model
 {
@@ -11,7 +9,7 @@ namespace Cybertrap.Tests.EditMode.Model
 
         public static string Json()
         {
-            return File.ReadAllText(Path.Combine(Application.dataPath, RelativePath));
+            return DataFiles.Read(RelativePath);
         }
 
         /// <summary>A fresh copy on every call, so a test can change it freely.</summary>
