@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Compiles the files of Assets/_Project/Simulation, which stay where Unity expects them. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../Assets/_Project/Simulation/**/*.cs" LinkBase="Simulation" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Cybertrap.Core/Cybertrap.Core.csproj" />
+  </ItemGroup>
+</Project>
