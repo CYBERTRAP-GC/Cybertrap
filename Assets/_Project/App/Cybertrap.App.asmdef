@@ -5,7 +5,9 @@
         "Cybertrap.Core",
         "Cybertrap.Content",
         "Cybertrap.UI",
-        "Cybertrap.Screens.NetworkMap"
+        "Cybertrap.Simulation",
+        "Cybertrap.Screens.NetworkMap",
+        "Cybertrap.Screens.Soc"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

@@ -25,3 +25,32 @@ netmap.host_role.server,Serveur
 netmap.host_role.domain_controller,Contrôleur de domaine
 netmap.host_role.backup,Sauvegarde
 netmap.host_role.ai_agent,Agent IA
+soc.feed.title,Fil d'alertes
+soc.feed.empty,Aucune alerte
+soc.filter.all,Toutes {0}
+soc.filter.critical,Critiques {0}
+soc.severity.info,Info
+soc.severity.low,Faible
+soc.severity.medium,Moyenne
+soc.severity.high,Élevée
+soc.severity.critical,Critique
+soc.logs.title,Journaux
+soc.logs.pending,La consultation des journaux n'est pas encore disponible.
+soc.sheet.title,Fiche poste
+soc.sheet.empty,Sélectionnez une alerte.
+soc.sheet.no_host,Cette alerte ne porte pas sur un poste.
+soc.sheet.site,Site
+soc.sheet.vlan,VLAN
+soc.sheet.subnet,Réseau
+soc.sheet.role,Rôle
+soc.sheet.state,État
+host.state.healthy,Sain
+host.state.suspect,Suspect
+host.state.infected,Infecté
+host.state.encrypted,Chiffré
+host.state.isolated,Isolé
+host.role.workstation,Poste de travail
+host.role.server,Serveur
+host.role.domain_controller,Contrôleur de domaine
+host.role.backup,Sauvegarde
+host.role.ai_agent,Agent IA
