@@ -1,4 +1,5 @@
 using Cybertrap.Core.Alerts;
+using Cybertrap.Core.Commands;
 using Cybertrap.Core.Events;
 using Cybertrap.Core.Model;
 using Cybertrap.Core.Text;
@@ -22,6 +23,12 @@ namespace Cybertrap.Screens.Soc.View
         public IEventStream Events { get; set; }
 
         public TextTable Texts { get; set; }
+
+        /// <summary>Where the player's actions go.</summary>
+        public ICommandSubmitter Commands { get; set; }
+
+        /// <summary>Who plays at this screen.</summary>
+        public Actor Actor { get; set; }
 
         /// <summary>From the clock settings, to write the time of an alert.</summary>
         public int StepsPerGameSecond { get; set; }

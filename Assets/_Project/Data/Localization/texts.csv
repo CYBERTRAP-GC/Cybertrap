@@ -28,7 +28,10 @@ netmap.host_role.ai_agent,Agent IA
 soc.feed.title,Fil d'alertes
 soc.feed.empty,Aucune alerte
 soc.filter.all,Toutes {0}
+soc.filter.unqualified,Non qualifiées {0}
 soc.filter.critical,Critiques {0}
+soc.verdict.true_positive,Vrai positif
+soc.verdict.false_positive,Faux positif
 soc.severity.info,Info
 soc.severity.low,Faible
 soc.severity.medium,Moyenne

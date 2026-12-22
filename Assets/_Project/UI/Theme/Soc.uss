@@ -35,7 +35,17 @@
 .alert-badge--high { background-color: rgb(58, 42, 14); color: rgb(240, 190, 90); }
 .alert-badge--critical { background-color: rgb(66, 20, 27); color: rgb(255, 110, 122); }
 
-.soc-sheet__body { padding: 16px; }
+.alert-row__verdict { font-size: 13px; flex-shrink: 0; margin: 0 12px 0 0; padding: 2px 6px; border-width: 1px;
+    border-radius: 4px; }
+
+.soc-verdicts { flex-direction: row; padding: 0 16px 16px; }
+.soc-verdict { flex-grow: 1; flex-basis: 0; font-size: 15px; -unity-font-style: bold; border-width: 2px;
+    border-radius: 6px; padding: 10px 0; margin: 0 4px; border-color: transparent; }
+.soc-verdict--true { background-color: rgb(66, 20, 27); color: rgb(255, 110, 122); }
+.soc-verdict--false { background-color: rgb(24, 48, 44); color: rgb(120, 205, 170); }
+.soc-verdict--chosen { border-color: rgb(230, 234, 240); }
+
+.soc-sheet__body { padding: 16px; flex-grow: 1; }
 .soc-sheet__name { font-size: 22px; -unity-font-style: bold; margin-bottom: 12px; }
 .soc-sheet__row { flex-direction: row; padding: 3px 0; }
 .soc-sheet__label { width: 170px; font-size: 15px; opacity: 0.65; }

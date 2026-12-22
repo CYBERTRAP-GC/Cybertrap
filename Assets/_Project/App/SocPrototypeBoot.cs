@@ -29,6 +29,9 @@ namespace Cybertrap.App
         // The prototype draws no random number yet, the loop still wants a generator.
         private const ulong Seed = 1;
 
+        // The solo player, until the lobby gives names and roles (T118).
+        private const string PlayerId = "solo";
+
         [SerializeField] private TextAsset _itModelFile;
         [SerializeField] private TextAsset _textFile;
         [SerializeField] private TextAsset _clockFile;
@@ -42,6 +45,7 @@ namespace Cybertrap.App
 
         private SimulationLoop _loop;
         private HostStateAlerts _hostStateAlerts;
+        private HostSuspicion _suspicion;
 
         private void Start()
         {
@@ -71,6 +75,7 @@ namespace Cybertrap.App
         private void OnDestroy()
         {
             _hostStateAlerts?.Dispose();
+            _suspicion?.Dispose();
         }
 
         private void Open(
@@ -81,8 +86,10 @@ namespace Cybertrap.App
             var commands = new CommandBus(() => clock.StepCount);
             var hosts = new HostTable(model.Hosts.Count);
             var desk = new AlertDesk(catalog, model.Hosts.Count, events);
-            var scenario = new ScriptedScenarioSystem(
-                script, settings.StepsPerGameSecond, desk, new HostAutomaton(hosts, events));
+            var automaton = new HostAutomaton(hosts, events);
+            var scenario = new ScriptedScenarioSystem(script, settings.StepsPerGameSecond, desk, automaton);
+            _suspicion = new HostSuspicion(desk, events, automaton, hosts);
+            AlertCommands.Register(commands, desk, _suspicion);
             _hostStateAlerts = new HostStateAlerts(events, script.AlertByHostState, desk);
             _loop = new SimulationLoop(clock, commands, events, new SimRandom(Seed));
             _loop.AddSystem(SimulationPhase.ScenarioTriggers, scenario);
@@ -95,6 +102,8 @@ namespace Cybertrap.App
                 Hosts = hosts,
                 Events = events,
                 Texts = texts,
+                Commands = commands,
+                Actor = new Actor(ActorRole.SocAnalyst, PlayerId),
                 StepsPerGameSecond = settings.StepsPerGameSecond,
             };
             _screen.Show(context, _crisisPalette ? _theme.Crisis : _theme.Day);

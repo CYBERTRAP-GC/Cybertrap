@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Cybertrap.Core.Alerts;
 using Cybertrap.Core.Events;
 using Cybertrap.Screens.Soc.Feed;
 using Cybertrap.Screens.Soc.Labels;
@@ -23,6 +24,9 @@ namespace Cybertrap.Screens.Soc.View
         private readonly List<IDisposable> _subscriptions = new List<IDisposable>();
         private AlertFeedPanel _feed;
         private HostSheetPanel _sheet;
+        private VerdictBar _verdicts;
+        private IAlertFeed _alerts;
+        private int _shownRevision;
         private bool _isOutdated;
 
         public void Show(SocContext context, PaletteSet palette)
@@ -31,7 +35,10 @@ namespace Cybertrap.Screens.Soc.View
             root.styleSheets.Add(_styleSheet);
             var view = new AlertFeedView(context.Alerts, context.Catalog);
             _sheet = new HostSheetPanel(context, view, palette);
-            _feed = new AlertFeedPanel(context, view, palette, _sheet.Refresh);
+            _verdicts = new VerdictBar(context, view);
+            _sheet.Root.Add(_verdicts.Root);
+            _feed = new AlertFeedPanel(context, view, palette, RefreshSelection);
+            _alerts = context.Alerts;
 
             VisualElement screen = SocElements.Box("soc-screen");
             screen.style.backgroundColor = palette.Night;
@@ -40,7 +47,6 @@ namespace Cybertrap.Screens.Soc.View
             screen.Add(_sheet.Root);
             root.Add(screen);
 
-            _subscriptions.Add(context.Events.Subscribe<AlertRaised>(_ => _isOutdated = true));
             _subscriptions.Add(context.Events.Subscribe<HostStateChanged>(_ => _isOutdated = true));
             _isOutdated = true;
         }
@@ -48,12 +54,21 @@ namespace Cybertrap.Screens.Soc.View
         // One redraw per frame, however many events the steps of the frame delivered.
         private void LateUpdate()
         {
-            if (_isOutdated)
+            if (_alerts == null || (!_isOutdated && _alerts.Revision == _shownRevision))
             {
-                _isOutdated = false;
-                _feed.Refresh();
-                _sheet.Refresh();
+                return;
             }
+
+            _isOutdated = false;
+            _shownRevision = _alerts.Revision;
+            _feed.Refresh();
+            RefreshSelection();
+        }
+
+        private void RefreshSelection()
+        {
+            _sheet.Refresh();
+            _verdicts.Refresh();
         }
 
         private void OnDestroy()

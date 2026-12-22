@@ -11,6 +11,7 @@ namespace Cybertrap.Screens.Soc.Labels
         public const string FeedTitle = "soc.feed.title";
         public const string FeedEmpty = "soc.feed.empty";
         public const string FilterAll = "soc.filter.all";
+        public const string FilterUnqualified = "soc.filter.unqualified";
         public const string FilterCritical = "soc.filter.critical";
         public const string LogsTitle = "soc.logs.title";
         public const string LogsPending = "soc.logs.pending";
@@ -33,6 +34,12 @@ namespace Cybertrap.Screens.Soc.Labels
                 case AlertSeverity.High: return "soc.severity.high";
                 default: return "soc.severity.critical";
             }
+        }
+
+        /// <param name="verdict">True or false positive: an unqualified alert shows no verdict.</param>
+        public static string Verdict(AlertVerdict verdict)
+        {
+            return verdict == AlertVerdict.TruePositive ? "soc.verdict.true_positive" : "soc.verdict.false_positive";
         }
 
         public static string State(HostState state)
@@ -65,7 +72,10 @@ namespace Cybertrap.Screens.Soc.Labels
             yield return FeedTitle;
             yield return FeedEmpty;
             yield return FilterAll;
+            yield return FilterUnqualified;
             yield return FilterCritical;
+            yield return Verdict(AlertVerdict.TruePositive);
+            yield return Verdict(AlertVerdict.FalsePositive);
             yield return LogsTitle;
             yield return LogsPending;
             yield return SheetTitle;

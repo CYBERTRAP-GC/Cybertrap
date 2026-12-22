@@ -1,3 +1,4 @@
+using Cybertrap.Core.Alerts;
 using Cybertrap.Core.Events;
 using Cybertrap.Screens.Soc.Feed;
 using Cybertrap.Simulation.Alerts;
@@ -37,6 +38,17 @@ namespace Cybertrap.Tests.EditMode.Alerts
             Assert.That(_view.Visible().ConvertAll(e => e.Number), Is.EqualTo(new[] { 2 }));
             Assert.That(_view.TryGetSelected(out var selected), Is.True);
             Assert.That(selected.HostIndex, Is.EqualTo(0));
+        }
+
+        [Test]
+        public void Visible_UnqualifiedFilter_DropsTheQualifiedAlerts()
+        {
+            _desk.Qualify(2, AlertVerdict.FalsePositive);
+            _view.Filter = AlertFilter.Unqualified;
+
+            Assert.That(_view.Visible().ConvertAll(e => e.Number), Is.EqualTo(new[] { 3, 1 }));
+            Assert.That(_view.Count(AlertFilter.Unqualified), Is.EqualTo(2));
+            Assert.That(_view.Count(AlertFilter.All), Is.EqualTo(3));
         }
 
         [TestCase(AlertFeedView.NoSelection)]
