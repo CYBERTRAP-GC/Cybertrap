@@ -17,6 +17,7 @@ namespace Cybertrap.Screens.Soc.View
         private const string WhereName = "where";
         private const string TimeName = "time";
         private const string BadgeName = "badge";
+        private const string VerdictName = "verdict";
 
         private readonly SocContext _context;
         private readonly AlertFeedView _view;
@@ -50,6 +51,7 @@ namespace Cybertrap.Screens.Soc.View
             _list.RefreshItems();
             _empty.style.display = visible.Count == 0 ? DisplayStyle.Flex : DisplayStyle.None;
             RefreshFilter(AlertFilter.All, SocTextKeys.FilterAll);
+            RefreshFilter(AlertFilter.Unqualified, SocTextKeys.FilterUnqualified);
             RefreshFilter(AlertFilter.Critical, SocTextKeys.FilterCritical);
         }
 
@@ -111,6 +113,7 @@ namespace Cybertrap.Screens.Soc.View
             texts.Add(Named(TitleName, "alert-row__title"));
             texts.Add(Named(WhereName, "alert-row__where"));
             row.Add(texts);
+            row.Add(Named(VerdictName, "alert-row__verdict"));
             row.Add(Named(TimeName, "alert-row__time"));
             row.RegisterCallback<ClickEvent>(_ => Select(row));
             return row;
@@ -134,6 +137,7 @@ namespace Cybertrap.Screens.Soc.View
             row.style.borderLeftColor = selected ? _palette.AccentText : Color.clear;
             row.style.borderBottomColor = _palette.Rule;
             BindBadge(row.Q<Label>(BadgeName), alert.Severity);
+            BindVerdict(row.Q<Label>(VerdictName), _context.Alerts.VerdictOf(entry.Number));
             SetText(row, TitleName, alert.Text);
             SetText(row, WhereName, Where(entry, alert));
             SetText(row, TimeName, CrisisTime.Format(entry.Step, _context.StepsPerGameSecond));
@@ -147,6 +151,18 @@ namespace Cybertrap.Screens.Soc.View
             }
 
             badge.text = _context.Texts.Get(SocTextKeys.Severity(severity));
+        }
+
+        private void BindVerdict(Label tag, AlertVerdict verdict)
+        {
+            bool qualified = verdict != AlertVerdict.Unqualified;
+            tag.style.display = qualified ? DisplayStyle.Flex : DisplayStyle.None;
+            if (qualified)
+            {
+                tag.text = _context.Texts.Get(SocTextKeys.Verdict(verdict));
+                tag.style.color = _palette.Text;
+                SocElements.SetBorderColor(tag, _palette.Rule);
+            }
         }
 
         private static string ClassOf(AlertSeverity severity)

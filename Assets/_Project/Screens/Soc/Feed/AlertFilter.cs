@@ -4,6 +4,7 @@ namespace Cybertrap.Screens.Soc.Feed
     public enum AlertFilter
     {
         All,
+        Unqualified,
         Critical,
     }
 }

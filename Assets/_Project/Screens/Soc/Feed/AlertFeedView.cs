@@ -68,7 +68,15 @@ namespace Cybertrap.Screens.Soc.Feed
 
         private bool Passes(AlertEntry entry, AlertFilter filter)
         {
-            return filter == AlertFilter.All || _catalog.Get(entry.AlertId).Severity == AlertSeverity.Critical;
+            switch (filter)
+            {
+                case AlertFilter.Unqualified:
+                    return _feed.VerdictOf(entry.Number) == AlertVerdict.Unqualified;
+                case AlertFilter.Critical:
+                    return _catalog.Get(entry.AlertId).Severity == AlertSeverity.Critical;
+                default:
+                    return true;
+            }
         }
     }
 }
