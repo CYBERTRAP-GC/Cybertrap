@@ -14,6 +14,7 @@ namespace Cybertrap.UI.Shell
         private const float LineWidthRatio = 0.09f;
         private const float PauseBarRatio = 0.18f;
         private const float FullTurn = 360f;
+        private const float HalfTurn = 180f;
 
         private static readonly Vector2 Centre = new Vector2(0.5f, 0.5f);
         private const float ClockRadius = 0.43f;
@@ -38,6 +39,11 @@ namespace Cybertrap.UI.Shell
             new Vector2(0.15f, 0.08f), new Vector2(0.95f, 0.5f), new Vector2(0.15f, 0.92f),
         };
 
+        private static readonly Vector2[] LockBody =
+        {
+            new Vector2(0.12f, 0.45f), new Vector2(0.88f, 0.45f), new Vector2(0.88f, 0.95f), new Vector2(0.12f, 0.95f),
+        };
+
         private static readonly Dictionary<PictogramShape, System.Action<Painter2D, Vector2>> Painters =
             new Dictionary<PictogramShape, System.Action<Painter2D, Vector2>>
             {
@@ -47,6 +53,7 @@ namespace Cybertrap.UI.Shell
                 [PictogramShape.ArrowDown] = (painter, size) => Fill(painter, size, ArrowDown),
                 [PictogramShape.Pause] = DrawPause,
                 [PictogramShape.Play] = (painter, size) => Fill(painter, size, PlayHead),
+                [PictogramShape.Lock] = DrawLock,
             };
 
         private PictogramShape _shape;
@@ -113,6 +120,19 @@ namespace Cybertrap.UI.Shell
             painter.lineWidth = size.x * PauseBarRatio;
             Line(painter, size, new Vector2(0.25f, 0.15f), new Vector2(0.25f, 0.85f));
             Line(painter, size, new Vector2(0.75f, 0.15f), new Vector2(0.75f, 0.85f));
+        }
+
+        private static void DrawLock(Painter2D painter, Vector2 size)
+        {
+            Fill(painter, size, LockBody);
+
+            // The shackle: the upper half of a circle on two short legs.
+            painter.BeginPath();
+            painter.MoveTo(Vector2.Scale(new Vector2(0.28f, 0.45f), size));
+            painter.LineTo(Vector2.Scale(new Vector2(0.28f, 0.3f), size));
+            painter.Arc(Vector2.Scale(new Vector2(0.5f, 0.3f), size), 0.22f * size.x, HalfTurn, FullTurn);
+            painter.LineTo(Vector2.Scale(new Vector2(0.72f, 0.45f), size));
+            painter.Stroke();
         }
 
         private static void Fill(Painter2D painter, Vector2 size, Vector2[] points)
