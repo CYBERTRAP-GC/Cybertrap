@@ -2,6 +2,7 @@ using Cybertrap.Core.Acts;
 using Cybertrap.Core.Clock;
 using Cybertrap.Core.Commands;
 using Cybertrap.Core.Market;
+using Cybertrap.Core.Screens;
 using Cybertrap.Core.Text;
 
 namespace Cybertrap.UI.Shell
@@ -20,6 +21,12 @@ namespace Cybertrap.UI.Shell
         public IStockTicker Stock { get; set; }
 
         public IActProgress Acts { get; set; }
+
+        /// <summary>The screens of this player and the one they look at.</summary>
+        public ScreenNavigator Screens { get; set; }
+
+        /// <summary>From the theme: how long a notice stays, in real seconds.</summary>
+        public float NoticeSeconds { get; set; }
 
         public CommandBus Commands { get; set; }
 

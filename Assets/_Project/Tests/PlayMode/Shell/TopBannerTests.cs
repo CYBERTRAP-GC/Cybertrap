@@ -38,6 +38,7 @@ namespace Cybertrap.Tests.PlayMode.Shell
                 ShellTextKeys.Company, ShellTextKeys.PriceCaption, ShellTextKeys.Price, ShellTextKeys.PriceUnknown,
                 ShellTextKeys.ChangeUp, ShellTextKeys.ChangeDown, ShellTextKeys.ChangeFlat, ShellTextKeys.Act,
                 ShellTextKeys.ClockCaption, ShellTextKeys.Pause, ShellTextKeys.Resume, ShellTextKeys.DecimalSeparator,
+                ShellTextKeys.EmptyScreen,
             };
             foreach (string key in keys)
             {

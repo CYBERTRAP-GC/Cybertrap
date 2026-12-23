@@ -22,6 +22,7 @@ Assets/_Project/
     Balance/     balance values (JSON, one file per domain)
     Scenario/    acts, messages, alerts, logs
     Localization/ game texts
+    Screens/     the screen table (ADR 0010)
   Tests/
     EditMode/    PlayMode/
 ```
@@ -138,7 +139,7 @@ The GDD aims at several thousand simulated hosts.
 ## 9. Unity: team practices
 
 - `.meta` files are **always** committed with their asset.
-- Avoid several people editing the same scene. One scene per screen, loaded additively.
+- Avoid several people editing the same scene. One scene per screen, loaded additively over `App/Boot.unity` (ADR 0010): play the game from that scene. A screen scene has no audio listener or event system of its own, and leaves the top of the window to the banner and the screen bar.
 - Prefer prefabs and prefab variants over scene edits.
 - ScriptableObjects hold Unity-side **data** (theme, audio, prefab references), never game state (runtime state lives in the serializable game state) and never balance (JSON, see §4).
 - Never change the Unity version or packages in a feature PR: dedicated PR, announced to the team.

@@ -6,7 +6,9 @@
         "UnityEditor.TestRunner",
         "Cybertrap.Core",
         "Cybertrap.Content",
-        "Cybertrap.UI"
+        "Cybertrap.UI",
+        "Unity.InputSystem",
+        "Unity.InputSystem.TestFramework"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
