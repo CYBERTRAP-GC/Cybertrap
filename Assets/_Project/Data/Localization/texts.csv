@@ -57,3 +57,20 @@ host.role.server,Serveur
 host.role.domain_controller,Contrôleur de domaine
 host.role.backup,Sauvegarde
 host.role.ai_agent,Agent IA
+banner.company,ORSÉA CAPITAL
+banner.caption,Cours Orséa Capital
+banner.price,{0} €
+banner.price.unknown,"—,—"
+banner.change.up,+{0} %
+banner.change.down,−{0} %
+banner.change.flat,{0} %
+banner.act,Acte {0} · {1}
+banner.clock,Horloge de crise
+banner.pause,Pause
+banner.resume,Reprendre
+format.decimal_separator,","
+act.1,Exploitation normale
+act.2,Détection
+act.3,Crise déclarée
+act.4,Confinement
+act.5,Remédiation et sortie de crise
