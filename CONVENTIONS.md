@@ -52,7 +52,7 @@ Each module folder holds one `.asmdef` named after its assembly (`Assets/_Projec
 | `Cybertrap.Simulation`, `Scenario`, `Economy`, `Content`, `UI` | `Core` |
 | `Cybertrap.Screens.*`, `Cybertrap.UI.Editor`, `Cybertrap.Sandbox.*` | `Core`, `UI` |
 | `Cybertrap.Session` | `Core`, `Simulation`, `Scenario`, `Economy`, `Content` |
-| `Cybertrap.DevTools` | `Core`, `Content` |
+| `Cybertrap.DevTools` | `Core`, `Simulation`, `Content` |
 | `Cybertrap.App`, tests | anything |
 
 `Cybertrap.DevTools` holds the developer overlay (clock controls for now). Its `defineConstraints` is `UNITY_EDITOR || DEVELOPMENT_BUILD`, so a release build does not compile it, and **no other module may reference it**: the overlay finds what it shows by itself. It is not player UI, so it does not use the theme or the text table.

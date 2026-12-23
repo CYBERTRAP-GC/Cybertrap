@@ -5,6 +5,7 @@
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner",
         "Cybertrap.Core",
+        "Cybertrap.Simulation",
         "Cybertrap.Content",
         "Cybertrap.UI",
         "Cybertrap.Screens.NetworkMap"

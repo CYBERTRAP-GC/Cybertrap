@@ -31,7 +31,7 @@ namespace Cybertrap.Tests.EditMode.Architecture
             ["Cybertrap.Scenario"] = OnlyCore,
             ["Cybertrap.Economy"] = OnlyCore,
             [ContentModule] = OnlyCore,
-            [DevToolsModule] = new[] { CoreModule, ContentModule },
+            [DevToolsModule] = new[] { CoreModule, "Cybertrap.Simulation", ContentModule },
             ["Cybertrap.UI"] = OnlyCore,
             ["Cybertrap.UI.Editor"] = CoreAndUi,
             ["Cybertrap.Session"] = new[]
