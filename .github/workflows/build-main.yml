@@ -65,6 +65,8 @@ jobs:
           unityVersion: auto
           targetPlatform: ${{ matrix.targetPlatform }}
           buildName: Cybertrap
+          # The default is 3, and Unity 6000.3.30f1 has no image of that version.
+          containerRegistryImageVersion: 4
 
       - uses: actions/upload-artifact@v4
         with:
