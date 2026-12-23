@@ -1,0 +1,34 @@
+/* Shared interface around the screens (mock-ups 15 and 19): layout, sizes and the tints that do not
+   follow day or crisis. The other colours come from the palette of UITheme. Sizes are for a 1920x1080
+   reference. */
+
+.banner { flex-direction: row; flex-shrink: 0; align-items: center; justify-content: space-between;
+    height: 64px; padding: 0 24px; border-bottom-width: 1px; }
+.banner__group { flex-direction: row; align-items: center; }
+/* A rule that spaces a label needs two classes to beat this reset. */
+.banner Label { margin: 0; padding: 0; }
+
+.banner__mark { width: 40px; height: 40px; margin-right: 12px; border-radius: 6px; align-items: center;
+    justify-content: center; background-color: rgb(200, 40, 58); color: rgb(255, 255, 255); }
+.banner__mark .pictogram { width: 22px; height: 20px; }
+.banner__company { font-size: 14px; -unity-font-style: bold; letter-spacing: 2px; opacity: 0.65; }
+.banner__caption { font-size: 14px; opacity: 0.8; }
+
+.banner .banner__price { min-width: 120px; margin-right: 14px; font-size: 30px; -unity-font-style: bold;
+    -unity-text-align: middle-right; }
+.banner__arrow { width: 12px; height: 12px; margin-right: 6px; }
+.banner__change { min-width: 90px; font-size: 22px; -unity-font-style: bold; }
+.quote--up { color: rgb(120, 205, 170); }
+.quote--down { color: rgb(255, 110, 122); }
+
+.banner__act-dot { width: 10px; height: 10px; margin-right: 12px; border-radius: 5px; }
+.banner__act { font-size: 20px; }
+
+.banner__clock-icon { width: 22px; height: 22px; margin-right: 12px; }
+.banner .banner__time { min-width: 160px; margin-right: 10px; font-size: 34px; -unity-font-style: bold; }
+.banner__clock-caption { font-size: 14px; opacity: 0.65; }
+
+.banner__pause { flex-direction: row; align-items: center; justify-content: center; min-width: 140px;
+    height: 40px; margin: 0; padding: 0 16px; border-width: 1px; border-radius: 6px; }
+.banner__pause .pictogram { width: 12px; height: 14px; margin-right: 10px; }
+.banner__pause-text { font-size: 16px; -unity-font-style: bold; }
