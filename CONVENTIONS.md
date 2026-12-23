@@ -136,7 +136,7 @@ The GDD aims at several thousand simulated hosts.
 - All simulation and economy logic has **EditMode** tests, with a **fixed seed**.
 - Naming: `Method_Condition_ExpectedResult` (for example `Propagate_IsolatedVlan_DoesNotInfectNeighbors`).
 - PlayMode tests validate screen integration.
-- EditMode tests outside `NetworkMap/` and `Theme/` also run under `dotnet test`: no engine API in them, data files are read through `DataFiles`, and only what Unity's NUnit 3.5 offers.
+- A test of a screen goes in the folder of that screen. EditMode tests outside `NetworkMap/`, `Soc/` and `Theme/` also run under `dotnet test`: no engine API in them, data files are read through `DataFiles`, and only what Unity's NUnit 3.5 offers.
 - A fixed bug first gets a test that catches it.
 
 ## 9. Unity: team practices

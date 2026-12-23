@@ -42,7 +42,7 @@ cd dotnet
 dotnet test Cybertrap.Dotnet.slnx
 ```
 
-`dotnet/` compiles the same `.cs` files as Unity: one project per engine-free assembly (`Core`, `Simulation`, `Content`) and the EditMode tests, except `NetworkMap/` and `Theme/`. It does not replace the Test Runner: the runtime and the NUnit version differ.
+`dotnet/` compiles the same `.cs` files as Unity: one project per engine-free assembly (`Core`, `Simulation`, `Content`) and the EditMode tests, except `NetworkMap/`, `Soc/` and `Theme/`. It does not replace the Test Runner: the runtime and the NUnit version differ.
 
 ### Sonar coverage
 
