@@ -1,0 +1,14 @@
+id;texte;source;gravite;vrai_faux;etape;acte;cible;indices;erreur;statut
+AL001;Mise à jour planifiée;WSUS;info;false;;1;serveur;;;à valider
+AL002;Sauvegarde terminée;Sauvegarde;info;false;;1;serveur;;;à valider
+AL003;Ouverture de session administrateur;Journaux;low;false;;1;serveur;;;à valider
+AL004;Nouveau périphérique USB;EDR;medium;false;;1;poste;;;à valider
+AL005;Pic de trafic sortant;Pare-feu;medium;false;;2;poste;;;à valider
+AL006;Nouvelle tâche planifiée;EDR;medium;true;;2;poste;;;à valider
+AL007;Échecs d'authentification répétés;SIEM;medium;true;;2;serveur;;;à valider
+AL008;Sortie vers une adresse inhabituelle;Pare-feu;high;true;;2;poste;;;à valider
+AL009;Script encodé lancé par un service;EDR;high;true;;2;poste;;;à valider
+AL010;Connexion VPN hors horaires;Pare-feu;high;false;;2;poste;;;à valider
+AL011;Compte de service créé hors procédure;Journaux d'ARIA;critical;true;;2;ARIA;;;à valider
+AL012;Processus au comportement suspect;EDR;high;true;;2;poste;;;à valider
+AL013;Chiffrement de fichiers en masse;EDR;critical;true;;3;poste;;;à valider

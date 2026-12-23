@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "description": "Prototype of the SOC alert feed (T023), shaped after mock-up 19. Fictitious alerts, not scenario content: to be validated by the Cyber Security group, and replaced by the scenario sequencer of T047.",
+  "alertOnHostState": {
+    "infected": "AL012",
+    "encrypted": "AL013"
+  },
+  "cues": [
+    { "atGameSeconds": 10, "host": "db-01", "alert": "AL001" },
+    { "atGameSeconds": 30, "host": "bak-01", "alert": "AL002" },
+    { "atGameSeconds": 50, "host": "PAR-WS-009", "alert": "AL004" },
+    { "atGameSeconds": 80, "host": "dc-01", "alert": "AL003" },
+    { "atGameSeconds": 120, "host": "STO-WS-011", "alert": "AL005" },
+    { "atGameSeconds": 160, "host": "PAR-WS-017", "alert": "AL006" },
+    { "atGameSeconds": 200, "host": "db-01", "alert": "AL007" },
+    { "atGameSeconds": 260, "host": "PAR-WS-017", "alert": "AL008" },
+    { "atGameSeconds": 320, "host": "LON-WS-018", "alert": "AL009" },
+    { "atGameSeconds": 360, "alert": "AL010" },
+    { "atGameSeconds": 420, "host": "aria-01", "alert": "AL011" },
+    { "atGameSeconds": 480, "host": "PAR-WS-042", "action": "infect" },
+    { "atGameSeconds": 600, "host": "PAR-WS-042", "action": "encrypt" },
+    { "atGameSeconds": 660, "host": "PAR-WS-043", "action": "infect" }
+  ]
+}

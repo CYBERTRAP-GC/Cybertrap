@@ -8,7 +8,8 @@
         "Cybertrap.Simulation",
         "Cybertrap.Content",
         "Cybertrap.UI",
-        "Cybertrap.Screens.NetworkMap"
+        "Cybertrap.Screens.NetworkMap",
+        "Cybertrap.Screens.Soc"
     ],
     "includePlatforms": [
         "Editor"

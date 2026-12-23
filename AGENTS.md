@@ -40,7 +40,7 @@ Architecture: `docs/architecture/index.html`. Decisions already taken: `docs/dec
 
 - Commits: `type(scope): description`, in English, imperative, lower case first letter, no trailing period. One commit = one atomic change.
 - Branches: `type/T020-short-description`.
-- Small PRs (1,000 changed lines at most), a single topic, title in Conventional Commits format.
+- Small PRs, a single topic, title in Conventional Commits format. 1,000 changed lines is the target, not a blocker: the CI warns above 1,000 and fails above 2,500 (CONTRIBUTING).
 - Squash merge only. Never push on `main`.
 
 ## Before proposing a change

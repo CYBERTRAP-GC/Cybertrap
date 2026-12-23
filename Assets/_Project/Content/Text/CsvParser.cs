@@ -4,13 +4,14 @@ using System.Text;
 namespace Cybertrap.Content.Text
 {
     /// <summary>
-    /// Reads comma-separated text as spreadsheets write it (RFC 4180): a field in double quotes may hold
+    /// Reads separated text, with commas unless told otherwise, as spreadsheets write it (RFC 4180): a field in double quotes may hold
     /// commas, line breaks and doubled quotes. Empty lines are skipped. Each row keeps its line number
     /// so that errors can point at the line to fix.
     /// </summary>
     internal static class CsvParser
     {
-        private const char Separator = ',';
+        private const char DefaultSeparator = ',';
+        private const char ByteOrderMark = '﻿';
         private const char Quote = '"';
         private const char LineFeed = '\n';
         private const char CarriageReturn = '\r';
@@ -27,11 +28,12 @@ namespace Cybertrap.Content.Text
             public List<string> Fields { get; }
         }
 
-        public static bool TryParse(string text, out List<Row> rows, out string error)
+        public static bool TryParse(
+            string text, out List<Row> rows, out string error, char separator = DefaultSeparator)
         {
             rows = new List<Row>();
             error = null;
-            var state = new State(text ?? string.Empty);
+            var state = new State((text ?? string.Empty).TrimStart(ByteOrderMark), separator);
             while (!state.AtEnd)
             {
                 int line = state.Line;
@@ -53,11 +55,13 @@ namespace Cybertrap.Content.Text
         {
             private readonly string _text;
 
-            public State(string text)
+            public State(string text, char separator)
             {
                 _text = text;
+                Separator = separator;
             }
 
+            public char Separator { get; }
             public int Position { get; private set; }
             public int Line { get; private set; } = 1;
             public bool AtEnd => Position >= _text.Length;
@@ -98,7 +102,7 @@ namespace Cybertrap.Content.Text
 
         private static bool IsSeparator(State state)
         {
-            bool separator = state.Current == Separator;
+            bool separator = state.Current == state.Separator;
             if (separator)
             {
                 state.Advance();
@@ -115,7 +119,7 @@ namespace Cybertrap.Content.Text
                 return TryReadQuoted(state, field, out error);
             }
 
-            while (!state.AtEnd && state.Current != Separator && state.Current != LineFeed && state.Current != CarriageReturn)
+            while (!state.AtEnd && state.Current != state.Separator && state.Current != LineFeed && state.Current != CarriageReturn)
             {
                 field.Append(state.Current);
                 state.Advance();
@@ -151,7 +155,7 @@ namespace Cybertrap.Content.Text
 
         private static bool EndsField(State state, out string error)
         {
-            bool ends = state.AtEnd || state.Current == Separator || state.Current == LineFeed
+            bool ends = state.AtEnd || state.Current == state.Separator || state.Current == LineFeed
                 || state.Current == CarriageReturn;
             error = ends ? null : $"line {state.Line}: text after the closing quote of a field";
             return ends;

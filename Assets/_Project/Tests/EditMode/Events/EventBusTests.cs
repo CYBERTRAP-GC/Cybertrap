@@ -409,13 +409,14 @@ namespace Cybertrap.Tests.EditMode.Events
             bus.Subscribe<DecisionTaken>(e => decision = e);
 
             bus.Publish(new HostStateChanged(12, HostState.Infected, HostState.Encrypted));
-            bus.Publish(new AlertRaised("aria-beacon", AlertRaised.NoHost));
+            bus.Publish(new AlertRaised(7, "aria-beacon", AlertRaised.NoHost));
             bus.Publish(new DecisionTaken("isolate-vlan", "network-admin"));
             bus.Flush(1);
 
             Assert.That(host.HostIndex, Is.EqualTo(12));
             Assert.That(host.Previous, Is.EqualTo(HostState.Infected));
             Assert.That(host.Current, Is.EqualTo(HostState.Encrypted));
+            Assert.That(alert.Number, Is.EqualTo(7));
             Assert.That(alert.AlertId, Is.EqualTo("aria-beacon"));
             Assert.That(alert.HostIndex, Is.EqualTo(AlertRaised.NoHost));
             Assert.That(decision.DecisionId, Is.EqualTo("isolate-vlan"));
