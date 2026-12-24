@@ -1,9 +1,7 @@
 using Cybertrap.Content.Alerts;
 using Cybertrap.Content.Schema;
-using Cybertrap.Content.Text;
 using Cybertrap.Core.Alerts;
 using Cybertrap.Core.Model;
-using Cybertrap.Screens.Soc.Labels;
 using NUnit.Framework;
 
 namespace Cybertrap.Tests.EditMode.Alerts
@@ -24,19 +22,6 @@ namespace Cybertrap.Tests.EditMode.Alerts
 
             Assert.That(script.IsSuccess, Is.True, string.Join("; ", script.Errors));
             Assert.That(script.Value.Cues, Is.Not.Empty);
-        }
-
-        [Test]
-        public void TextFile_HasEverySocScreenKey()
-        {
-            TextTableLoadResult texts = TextTableCsvReader.Read(
-                DataFiles.Read(DataFiles.TextTablePath), TextFileConstants.DefaultLanguage);
-            Assert.That(texts.IsSuccess, Is.True, string.Join("; ", texts.Errors));
-
-            foreach (string key in SocTextKeys.All())
-            {
-                Assert.That(texts.Table.Contains(key), Is.True, $"'{key}' is missing from {DataFiles.TextTablePath}.");
-            }
         }
     }
 }

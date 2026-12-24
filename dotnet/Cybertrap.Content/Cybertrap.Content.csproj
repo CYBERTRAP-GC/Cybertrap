@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Compiles the files of Assets/_Project/Content, which stay where Unity expects them. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../Assets/_Project/Content/**/*.cs" LinkBase="Content" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Cybertrap.Core/Cybertrap.Core.csproj" />
+    <!-- The version wrapped by com.unity.nuget.newtonsoft-json in Packages/manifest.json. -->
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.2" />
+  </ItemGroup>
+</Project>

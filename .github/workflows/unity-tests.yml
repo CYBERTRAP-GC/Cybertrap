@@ -56,13 +56,16 @@ jobs:
             Library-
 
       # unityVersion: auto reads ProjectSettings/ProjectVersion.txt (Unity 6.3 LTS).
-      - uses: game-ci/unity-test-runner@v4
+      # No UNITY_LICENSE here: the action would load the file, and Unity rejects a Personal
+      # .ulf. Without it, the action activates with the account.
+      # cliVersion is pinned because the CLI it downloads receives the password.
+      - uses: game-ci/unity-test-runner@bc6f9fd0366fedf9f18b938c5e7a8e9d9714269a # v4.4.1
         id: tests
         env:
-          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         with:
+          cliVersion: v0.1.85
           unityVersion: auto
           testMode: all
           githubToken: ${{ secrets.GITHUB_TOKEN }}
@@ -73,6 +76,4 @@ jobs:
           name: test-results
           path: ${{ steps.tests.outputs.artifactsPath }}
 
-  # --- Sonar analysis ----------------------------------------------------
-  # No job here: we rely on SonarQube Cloud's automatic analysis
-  # (C# in a Unity project is hard to scan in CI).
+  # The Sonar analysis is in dotnet-tests.yml: it needs no Unity licence.

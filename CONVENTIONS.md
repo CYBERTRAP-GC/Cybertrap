@@ -60,6 +60,8 @@ Each module folder holds one `.asmdef` named after its assembly (`Assets/_Projec
 
 `AsmdefRulesTests` (EditMode) reads the `.asmdef` files and fails on a wrong reference, on a missing `noEngineReferences`, on a module missing from its table, or on anything referencing `DevTools`. A new module is added to the table above and to that test in the same PR. An assembly with no script yet makes Unity print a warning until its first file arrives.
 
+An engine-free module also gets a project in `dotnet/`, with the same name and references, listed in `dotnet/Cybertrap.Dotnet.slnx`. That is what runs its tests without Unity and what Sonar analyses (D1).
+
 ## 3. C# style
 
 - Types, methods, properties, constants: `PascalCase`. Parameters and locals: `camelCase`. Private fields: `_camelCase`. Interfaces: `IPascalCase`.
@@ -134,6 +136,7 @@ The GDD aims at several thousand simulated hosts.
 - All simulation and economy logic has **EditMode** tests, with a **fixed seed**.
 - Naming: `Method_Condition_ExpectedResult` (for example `Propagate_IsolatedVlan_DoesNotInfectNeighbors`).
 - PlayMode tests validate screen integration.
+- A test of a screen goes in the folder of that screen. EditMode tests outside `NetworkMap/`, `Soc/` and `Theme/` also run under `dotnet test`: no engine API in them, data files are read through `DataFiles`, and only what Unity's NUnit 3.5 offers.
 - A fixed bug first gets a test that catches it.
 
 ## 9. Unity: team practices

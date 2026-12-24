@@ -36,6 +36,17 @@ namespace Cybertrap.Tests.EditMode.NetworkMap
         }
 
         [Test]
+        public void TextFile_HasEveryNetworkScreenKey()
+        {
+            TextTable table = DataFiles.LoadTextTable();
+
+            foreach (string key in NetworkMapTextKeys.All())
+            {
+                Assert.That(table.Contains(key), Is.True, $"'{key}' is missing from {DataFiles.TextTablePath}.");
+            }
+        }
+
+        [Test]
         public void SiteTitle_UsesTheNameKeyOfTheSite()
         {
             ItModel model = Model();
