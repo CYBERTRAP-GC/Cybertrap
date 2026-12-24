@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "sameVlanRatePerGameMinute": 0.6,
+  "allowedFlowRatePerGameMinute": 0.15,
+  "domainDeploymentRatePerGameMinute": 0.09,
+  "domainDeploymentDelayGameSeconds": 900
+}

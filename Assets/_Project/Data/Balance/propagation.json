@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "tickPeriodGameSeconds": 10,
+  "sameVlanRatePerGameMinute": 0.4,
+  "allowedFlowRatePerGameMinute": 0.1,
+  "interSiteFlowRatePerGameMinute": 0.04,
+  "domainDeploymentRatePerGameMinute": 0.06,
+  "domainDeploymentDelayGameSeconds": 1800,
+  "edrRateFactor": 0.5,
+  "encryptionDelayMinGameSeconds": 600,
+  "encryptionDelayMaxGameSeconds": 1800,
+  "edrAlertChancePercent": 70,
+  "edrAlertDelayMinGameSeconds": 120,
+  "edrAlertDelayMaxGameSeconds": 600
+}
