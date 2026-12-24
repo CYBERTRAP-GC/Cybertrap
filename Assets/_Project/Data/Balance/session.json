@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "durationGameSeconds": 54000,
+  "headquartersLostEncryptedPercent": 90,
+  "masteredEndingMinPrice": 75,
+  "deadlineUnscaledUpToGameSeconds": 14400,
+  "deadlineCompressionFactor": 20
+}

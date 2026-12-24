@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "isolateHostGameSeconds": 120,
+  "isolateVlanGameSeconds": 300,
+  "cutInterSiteLinkGameSeconds": 120,
+  "blockIpOrPortGameSeconds": 180,
+  "disableAccountGameSeconds": 120,
+  "resetAccountGameSeconds": 600,
+  "captureForensicsGameSeconds": 1200,
+  "cleanHostGameSeconds": 900,
+  "restoreServerGameSeconds": 3600,
+  "cutAiAgentGameSeconds": 300,
+  "reconfigureAiAgentGameSeconds": 1800
+}

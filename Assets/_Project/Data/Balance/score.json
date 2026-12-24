@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "finalPriceWeightPercent": 40,
+  "preservedHostsWeightPercent": 25,
+  "deadlinesWeightPercent": 20,
+  "communicationWeightPercent": 15,
+  "ransomPaidMaxScore": 60,
+  "earlyRestorationHostsFactor": 0.5
+}
