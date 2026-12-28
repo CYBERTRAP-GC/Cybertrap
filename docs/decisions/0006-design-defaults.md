@@ -82,6 +82,9 @@ Option 2 for reach, option 1 for the draw, option 2 for the price, option 1 for 
   - loss = `fullEncryptionPriceLoss` × newly encrypted share;
   - gain = `fullRestorationPriceGain` × restored share.
 - A "share" is weighted by site activity: the sum over sites of the site weight × the part of its hosts concerned, divided by the sum of the weights. Unavailable means encrypted or isolated. The weights belong to the IT model (schema version 2), not to the balance.
+- A host that was encrypted stays encrypted while it is isolated: cutting it off restores nothing.
+- The origin is the site of the first compromised host. The spread is stopped when no compromised host is connected any more.
+- What the model cannot see for itself (crisis declared, ransom note, leak, statements, notifications, boss steps) reaches it as a `MarketNewsPublished` event from the module that makes it happen. None publishes one yet.
 - Events apply once per occurrence:
   - the first encrypted host of a site other than the origin: `newSiteHit`, or `londonHit` instead for London;
   - `ransomNote` and `spreadStopped`: once per game;
