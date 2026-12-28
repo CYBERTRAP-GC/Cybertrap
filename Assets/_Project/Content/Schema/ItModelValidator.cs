@@ -8,7 +8,7 @@ namespace Cybertrap.Content.Schema
     /// Checks an IT model file before it is turned into a model: unique ids, references that resolve,
     /// values in range. It reports every problem it finds, each with the path of the faulty entry.
     /// </summary>
-    public sealed class ItModelValidator
+    public sealed partial class ItModelValidator
     {
         private readonly ItModelJson _model;
         private readonly List<string> _errors = new List<string>();
@@ -54,15 +54,18 @@ namespace Cybertrap.Content.Schema
             CheckHosts();
             CheckAccounts();
             CheckEverySiteHasAVlan();
+            CheckVersionRules();
             return _errors;
         }
 
         private void CheckSchemaVersion()
         {
-            if (_model.SchemaVersion != ItModelConstants.SupportedSchemaVersion)
+            if (_model.SchemaVersion < ItModelConstants.FirstSchemaVersion
+                || _model.SchemaVersion > ItModelConstants.LatestSchemaVersion)
             {
                 Add("schemaVersion",
-                    $"{_model.SchemaVersion} is not supported, expected {ItModelConstants.SupportedSchemaVersion}");
+                    $"{_model.SchemaVersion} is not supported, expected {ItModelConstants.FirstSchemaVersion}"
+                    + $" to {ItModelConstants.LatestSchemaVersion}");
             }
         }
 

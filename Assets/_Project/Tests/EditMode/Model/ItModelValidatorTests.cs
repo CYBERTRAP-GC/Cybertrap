@@ -28,7 +28,7 @@ namespace Cybertrap.Tests.EditMode.Model
         [Test]
         public void Validate_OtherSchemaVersion_ReportsIt()
         {
-            AssertError(ErrorsAfter(model => model.SchemaVersion = 2), "schemaVersion");
+            AssertError(ErrorsAfter(model => model.SchemaVersion = 3), "schemaVersion");
         }
 
         [Test]
@@ -152,7 +152,7 @@ namespace Cybertrap.Tests.EditMode.Model
         {
             var errors = ErrorsAfter(model =>
             {
-                model.SchemaVersion = 2;
+                model.SchemaVersion = 3;
                 model.Vlans[0].Tag = 0;
             });
 

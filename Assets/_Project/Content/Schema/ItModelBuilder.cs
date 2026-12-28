@@ -12,11 +12,14 @@ namespace Cybertrap.Content.Schema
     /// </summary>
     public sealed class ItModelBuilder
     {
+        private const int NoHost = -1;
+
         private readonly ItModelJson _json;
         private readonly IdIndex _sites;
         private readonly IdIndex _desks;
         private readonly IdIndex _vlans;
         private readonly IdIndex _devices;
+        private readonly IdIndex _links;
 
         private ItModelBuilder(ItModelJson json)
         {
@@ -25,6 +28,7 @@ namespace Cybertrap.Content.Schema
             _desks = IndexOf(json.Desks.Select(desk => desk.Id));
             _vlans = IndexOf(json.Vlans.Select(vlan => vlan.Id));
             _devices = IndexOf(json.Devices.Select(device => device.Id));
+            _links = IndexOf(json.Links.Select(link => link.Id));
         }
 
         public static ItModel Build(ItModelJson json)
@@ -35,9 +39,10 @@ namespace Cybertrap.Content.Schema
         private ItModel Build()
         {
             List<Host> hosts = BuildHosts();
+            IdIndex hostIds = IndexOf(hosts.Select(host => host.Id));
             return new ItModel(
                 _json.SchemaVersion, BuildSites(), BuildDesks(), BuildVlans(), BuildNetwork(), hosts,
-                BuildAccounts(IndexOf(hosts.Select(host => host.Id))));
+                BuildAccounts(hostIds), BuildBackups(hostIds));
         }
 
         private static IdIndex IndexOf(IEnumerable<string> ids)
@@ -53,7 +58,11 @@ namespace Cybertrap.Content.Schema
 
         private List<Site> BuildSites()
         {
-            return _json.Sites.Select((site, i) => new Site(i, site.Id, site.NameKey)).ToList();
+            return _json.Sites
+                .Select((site, i) => new Site(
+                    i, site.Id, site.NameKey, site.ActivityWeight ?? ItModelConstants.DefaultActivityWeight,
+                    site.UtcOffsetHours ?? 0, site.Headquarters ?? false, site.MarketCritical ?? false))
+                .ToList();
         }
 
         private List<Desk> BuildDesks()
@@ -82,9 +91,15 @@ namespace Cybertrap.Content.Schema
                 .ToList();
             List<Route> routes = _json.Routes
                 .Select(route => new Route(
-                    _vlans.IndexOf(route.FromVlan), _vlans.IndexOf(route.ToVlan), _devices.IndexOf(route.Via)))
+                    _vlans.IndexOf(route.FromVlan), _vlans.IndexOf(route.ToVlan), _devices.IndexOf(route.Via),
+                    route.Protocols.ToList()))
                 .ToList();
-            return new NetworkTopology(devices, links, routes);
+            List<InterSiteFlow> flows = _json.InterSiteFlows
+                .Select(flow => new InterSiteFlow(
+                    _vlans.IndexOf(flow.FromVlan), _vlans.IndexOf(flow.ToVlan), _links.IndexOf(flow.Link),
+                    flow.Protocols.ToList()))
+                .ToList();
+            return new NetworkTopology(devices, links, routes, flows);
         }
 
         private List<Host> BuildHosts()
@@ -92,35 +107,58 @@ namespace Cybertrap.Content.Schema
             var hosts = new List<Host>();
             foreach (ItModelJson.HostJson host in _json.Hosts)
             {
-                hosts.Add(NewHost(
-                    hosts.Count, host.Id, host.Site, host.Vlan, host.Desk, host.Role.Value,
-                    host.ReachFromVlans.Select(_vlans.IndexOf).ToList()));
+                hosts.Add(new Host(
+                    hosts.Count, host.Id, _sites.IndexOf(host.Site), _vlans.IndexOf(host.Vlan),
+                    _desks.IndexOf(host.Desk), host.Role.Value,
+                    host.ReachFromVlans.Select(_vlans.IndexOf).ToList(), host.Edr ?? false, false));
             }
 
             foreach (ItModelJson.HostGroupJson group in _json.HostGroups)
             {
-                HostRole role = group.Role ?? HostRole.Workstation;
-                foreach (string name in HostGroupExpander.ExpandNames(group))
-                {
-                    hosts.Add(NewHost(hosts.Count, name, group.Site, group.Vlan, group.Desk, role, Array.Empty<int>()));
-                }
+                AddGroupHosts(hosts, group);
             }
 
             return hosts;
         }
 
-        private Host NewHost(
-            int index, string id, string site, string vlan, string desk, HostRole role, IReadOnlyList<int> reach)
+        private void AddGroupHosts(List<Host> hosts, ItModelJson.HostGroupJson group)
         {
-            return new Host(index, id, _sites.IndexOf(site), _vlans.IndexOf(vlan), _desks.IndexOf(desk), role, reach);
+            HostRole role = group.Role ?? HostRole.Workstation;
+            int site = _sites.IndexOf(group.Site);
+            int vlan = _vlans.IndexOf(group.Vlan);
+            int desk = _desks.IndexOf(group.Desk);
+            foreach (string name in HostGroupExpander.ExpandNames(group))
+            {
+                hosts.Add(new Host(
+                    hosts.Count, name, site, vlan, desk, role, Array.Empty<int>(), group.Edr ?? false,
+                    group.ItStaff ?? false));
+            }
         }
 
         private List<Account> BuildAccounts(IdIndex hostIds)
         {
-            return _json.Accounts
+            List<Account> accounts = _json.Accounts
                 .Select((account, i) => new Account(
                     i, account.Id, account.Kind.Value, account.Privilege.Value,
-                    account.Hosts.Select(hostIds.IndexOf).ToList()))
+                    account.Hosts.Select(hostIds.IndexOf).ToList(), account.StrongAuthentication ?? false))
+                .ToList();
+
+            // A version 1 file says nothing about ordinary users: its model stays as it was.
+            if (_json.SchemaVersion >= ItModelConstants.LatestSchemaVersion)
+            {
+                OrdinaryAccounts.AddTo(accounts, _json.HostGroups, hostIds);
+            }
+
+            return accounts;
+        }
+
+        private List<Backup> BuildBackups(IdIndex hostIds)
+        {
+            return _json.Backups
+                .Select((backup, i) => new Backup(
+                    i, backup.Id, backup.Kind.Value,
+                    string.IsNullOrWhiteSpace(backup.Host) ? NoHost : hostIds.IndexOf(backup.Host),
+                    backup.Covers.Select(hostIds.IndexOf).ToList()))
                 .ToList();
         }
     }
