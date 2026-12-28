@@ -1,0 +1,284 @@
+/* CYBERTRAP interface kit (T040). Sizes are for a 1920x1080 reference. Colors that follow day or
+   crisis are not here: KitPaint takes them from UITheme. Only layout, fonts and fixed tints. */
+
+/* ---------- text ---------- */
+.kit { -unity-font-definition: url("/Assets/ThirdParty/IBMPlexSans/IBMPlexSans-Regular.ttf"); font-size: 18px;
+    --unity-cursor-color: rgb(228, 234, 240); }
+.kit--paper { --unity-cursor-color: rgb(16, 24, 32); }
+/* A rule that spaces a label needs two classes to beat this reset. */
+.kit Label { margin: 0; padding: 0; }
+
+.kit .kit-semibold { -unity-font-definition: url("/Assets/ThirdParty/IBMPlexSans/IBMPlexSans-SemiBold.ttf"); }
+.kit .kit-mono { -unity-font-definition: url("/Assets/ThirdParty/IBMPlexMono/IBMPlexMono-Regular.ttf"); }
+.kit .kit-mono-semibold { -unity-font-definition: url("/Assets/ThirdParty/IBMPlexMono/IBMPlexMono-SemiBold.ttf"); }
+.kit .kit-data { -unity-font-definition: url("/Assets/ThirdParty/IBMPlexMono/IBMPlexMono-Regular.ttf"); font-size: 16px; }
+.kit .kit-title { -unity-font-definition: url("/Assets/ThirdParty/IBMPlexSans/IBMPlexSans-SemiBold.ttf"); font-size: 40px; }
+.kit .kit-heading { -unity-font-definition: url("/Assets/ThirdParty/IBMPlexSans/IBMPlexSans-SemiBold.ttf"); font-size: 22px; }
+.kit .kit-label { font-size: 14px; }
+.kit .kit-figure { -unity-font-definition: url("/Assets/ThirdParty/IBMPlexMono/IBMPlexMono-SemiBold.ttf"); font-size: 34px; }
+/* The interface blends in linear space: dark backgrounds need less than light ones for the same look. */
+.kit-muted { opacity: 0.55; }
+.kit--paper .kit-muted { opacity: 0.85; }
+
+/* ---------- panel, pairs, rows ---------- */
+.kit-panel { border-width: 1px; border-radius: 8px; }
+.kit-panel__header { flex-direction: row; align-items: center; justify-content: space-between;
+    min-height: 46px; padding: 0 16px; border-bottom-width: 1px; }
+.kit .kit-panel__title { -unity-font-definition: url("/Assets/ThirdParty/IBMPlexSans/IBMPlexSans-SemiBold.ttf"); font-size: 17px; }
+.kit .kit-panel__header > .kit-badge { align-self: center; margin-right: 0; }
+.kit-panel__body { padding: 12px 16px; }
+.kit-card { border-width: 1px; border-radius: 8px; }
+
+.kit-pair { flex-direction: row; justify-content: space-between; align-items: center; min-height: 28px; }
+.kit .kit-pair__key { font-size: 16px; margin-right: 16px; }
+
+.kit-row { flex-direction: row; align-items: center; justify-content: space-between; min-height: 52px;
+    padding: 6px 14px 6px 11px; border-left-width: 3px; border-bottom-width: 1px; }
+.kit-row__texts { flex-grow: 1; flex-shrink: 1; }
+.kit .kit-row__title { font-size: 16px; }
+.kit .kit-row__detail { font-size: 14px; }
+.kit .kit-row__aside { font-size: 14px; margin-left: 12px; }
+
+.kit-hoverable:hover > .kit-wash { opacity: 0.1; }
+
+/* ---------- log lines, clues ---------- */
+.kit .kit-log { justify-content: flex-start; min-height: 34px; padding: 3px 14px 3px 14px; border-bottom-width: 0; }
+.kit .kit-log__time { width: 92px; flex-shrink: 0; }
+.kit .kit-log__kind { width: 68px; flex-shrink: 0; }
+.kit .kit-log__message { flex-shrink: 1; white-space: normal; }
+.kit .kit-log__kind--notable { color: rgb(240, 190, 90); }
+.kit--paper .kit-log__kind--notable { color: rgb(128, 80, 4); }
+
+.kit-finding { flex-direction: row; align-items: center; min-height: 38px; border-bottom-width: 1px; }
+.kit .kit-finding__check { -unity-background-image-tint-color: rgb(120, 205, 170); margin-right: 12px; }
+.kit--paper .kit-finding__check { -unity-background-image-tint-color: rgb(20, 98, 72); }
+.kit .kit-finding__value { flex-grow: 1; flex-shrink: 1; }
+.kit .kit-finding__kind { margin-left: 12px; }
+
+/* ---------- scrolling: a thin bar without arrows, readable on every theme ---------- */
+.kit .unity-scroller--vertical { width: 8px; min-width: 8px; border-width: 0; background-color: transparent; }
+.kit .unity-scroller__low-button, .kit .unity-scroller__high-button { display: none; }
+.kit .unity-scroller--vertical > .unity-slider { margin: 2px 0; }
+.kit .unity-scroller .unity-base-slider__tracker { border-width: 0; background-color: transparent; }
+.kit .unity-scroller .unity-base-slider__dragger { left: 1px; width: 5px; border-width: 0; border-radius: 3px;
+    background-color: rgba(128, 140, 155, 0.4); }
+.kit .unity-scroller .unity-base-slider__dragger-border { display: none; }
+
+/* ---------- icons ---------- */
+.kit-icon { width: 16px; height: 16px; flex-shrink: 0; }
+
+/* ---------- controls ---------- */
+.kit-button { flex-direction: row; align-items: center; justify-content: center; min-height: 40px;
+    margin: 0 8px 0 0; padding: 0 14px; border-width: 1px; border-radius: 6px; }
+.kit .kit-button__icon { width: 18px; height: 18px; margin-right: 8px; }
+.kit .kit-button__text { font-size: 16px; }
+.kit-button:disabled, .kit-switch:disabled, .kit-slider:disabled, .kit-field:disabled { opacity: 0.4; }
+
+/* Hover and pressed darken or light the control; the ring marks the keyboard focus. */
+.kit-wash { position: absolute; left: 0; top: 0; right: 0; bottom: 0; opacity: 0; border-radius: 5px; }
+.kit-ring { position: absolute; left: -4px; top: -4px; right: -4px; bottom: -4px; opacity: 0;
+    border-width: 2px; border-radius: 9px; }
+/* The classes kit--hover, kit--pressed and kit--focus force a look, for a highlight set by code.
+   KitPaint picks the color of the wash and its strength. */
+.kit-button:hover > .kit-wash, .kit-switch:hover > .kit-wash, .kit-button.kit--hover > .kit-wash { opacity: 0.1; }
+.kit-button:active > .kit-wash, .kit-button.kit--pressed > .kit-wash { opacity: 0.22; }
+.kit-button--primary:hover > .kit-wash, .kit-button--danger:hover > .kit-wash, .kit-button.kit--selected:hover > .kit-wash,
+.kit-button--primary.kit--hover > .kit-wash, .kit-button--danger.kit--hover > .kit-wash { opacity: 0.25; }
+.kit-button--primary:active > .kit-wash, .kit-button--danger:active > .kit-wash, .kit-button.kit--selected:active > .kit-wash,
+.kit-button--primary.kit--pressed > .kit-wash, .kit-button--danger.kit--pressed > .kit-wash { opacity: 0.45; }
+.kit-button:disabled > .kit-wash { opacity: 0; }
+.kit-button:focus > .kit-ring, .kit-switch:focus > .kit-ring, .kit .kit-button.kit--focus > .kit-ring { opacity: 1; }
+/* After a mouse click the control keeps the focus, without the ring (see KitFocus). */
+.kit--pointer .kit-button:focus > .kit-ring, .kit--pointer .kit-switch:focus > .kit-ring { opacity: 0; }
+
+.kit .kit-field { margin: 0; min-height: 40px; }
+.kit-field > .unity-text-field__input { padding: 0 12px; border-width: 1px; border-radius: 6px;
+    -unity-text-align: middle-left; font-size: 16px; }
+.kit-field:focus > .unity-text-field__input { border-width: 2px; }
+
+.kit-slider__line { flex-direction: row; align-items: center; min-height: 32px; }
+.kit .kit-slider { flex-grow: 1; margin: 0 8px; }
+.kit-slider .unity-base-slider__tracker { height: 4px; margin-top: -2px; border-width: 0; border-radius: 2px; }
+.kit-slider__fill { height: 4px; border-radius: 2px; }
+.kit-slider .unity-base-slider__dragger { width: 16px; height: 16px; margin-top: -8px; border-width: 2px;
+    border-radius: 8px; }
+.kit .kit-slider__value { min-width: 52px; margin-left: 8px; -unity-text-align: middle-right; }
+
+.kit-switch { width: 44px; height: 24px; flex-shrink: 0; }
+.kit-switch__track { width: 44px; height: 24px; border-radius: 12px; }
+.kit-switch__knob { position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 9px;
+    transition-property: translate; transition-duration: 0.12s; }
+.kit-switch.kit--selected .kit-switch__knob { translate: 20px 0; }
+.kit-switch > .kit-ring { border-radius: 16px; }
+.kit-switch > .kit-wash { border-radius: 12px; }
+
+.kit-chips { flex-direction: row; }
+.kit .kit-chips > .kit-button { min-height: 32px; padding: 0 12px; border-width: 0; }
+
+.kit-segmented { flex-direction: row; padding: 3px; border-width: 1px; border-radius: 8px; }
+.kit .kit-segmented > .kit-button { min-height: 32px; margin: 0; padding: 0 14px; border-width: 0;
+    border-radius: 5px; flex-grow: 1; }
+
+/* ---------- markers ---------- */
+.kit-picto { width: 22px; height: 22px; flex-shrink: 0; align-items: center; justify-content: center;
+    border-radius: 5px; }
+.kit .kit-picto > .kit-icon { width: 14px; height: 14px; }
+.kit-badge { flex-direction: row; align-items: center; align-self: flex-start; min-height: 28px;
+    padding: 0 10px; margin: 0 8px 0 0; border-radius: 6px; }
+.kit .kit-badge__text { font-size: 14px; }
+.kit .kit-badge > .kit-icon { margin-right: 7px; }
+.kit .kit-badge--state { padding: 0 10px 0 3px; }
+.kit .kit-badge--state > .kit-picto { margin-right: 8px; }
+
+/* Fixed tints: they do not follow day or crisis. Severities are those of Soc.uss. */
+.kit-tint--info { background-color: rgb(29, 39, 50); color: rgb(174, 183, 196); }
+.kit-tint--low { background-color: rgb(24, 48, 44); color: rgb(120, 205, 170); }
+.kit-tint--medium { background-color: rgb(20, 40, 62); color: rgb(122, 180, 240); }
+.kit-tint--high { background-color: rgb(58, 42, 14); color: rgb(240, 190, 90); }
+.kit-tint--critical { background-color: rgb(66, 20, 27); color: rgb(255, 110, 122); }
+.kit-tint--info > .kit-icon { -unity-background-image-tint-color: rgb(174, 183, 196); }
+.kit-tint--low > .kit-icon { -unity-background-image-tint-color: rgb(120, 205, 170); }
+.kit-tint--medium > .kit-icon { -unity-background-image-tint-color: rgb(122, 180, 240); }
+.kit-tint--high > .kit-icon { -unity-background-image-tint-color: rgb(240, 190, 90); }
+.kit-tint--critical > .kit-icon { -unity-background-image-tint-color: rgb(255, 110, 122); }
+
+.kit--paper .kit-tint--info { background-color: rgb(230, 235, 240); color: rgb(62, 76, 92); }
+.kit--paper .kit-tint--low { background-color: rgb(218, 240, 231); color: rgb(20, 98, 72); }
+.kit--paper .kit-tint--medium { background-color: rgb(220, 234, 249); color: rgb(24, 82, 148); }
+.kit--paper .kit-tint--high { background-color: rgb(251, 237, 208); color: rgb(128, 80, 4); }
+.kit--paper .kit-tint--critical { background-color: rgb(251, 225, 228); color: rgb(164, 26, 44); }
+.kit--paper .kit-tint--info > .kit-icon { -unity-background-image-tint-color: rgb(62, 76, 92); }
+.kit--paper .kit-tint--low > .kit-icon { -unity-background-image-tint-color: rgb(20, 98, 72); }
+.kit--paper .kit-tint--medium > .kit-icon { -unity-background-image-tint-color: rgb(24, 82, 148); }
+.kit--paper .kit-tint--high > .kit-icon { -unity-background-image-tint-color: rgb(128, 80, 4); }
+.kit--paper .kit-tint--critical > .kit-icon { -unity-background-image-tint-color: rgb(164, 26, 44); }
+
+/* ---------- gauges ---------- */
+.kit-mood { flex-direction: row; align-items: center; min-height: 24px; }
+.kit-mood__notches { flex-direction: row; }
+.kit-mood__notch { width: 22px; height: 10px; margin-right: 3px; border-radius: 2px; }
+.kit .kit-mood__word { font-size: 14px; margin-left: 9px; }
+
+.kit-split__bar { flex-direction: row; height: 12px; border-radius: 4px; overflow: hidden; }
+.kit-split__part { flex-basis: 0; height: 12px; margin-right: 2px; }
+.kit-split__legend { flex-direction: row; flex-wrap: wrap; margin-top: 10px; }
+.kit-split__entry { flex-direction: row; align-items: center; margin: 0 18px 6px 0; }
+.kit .kit-split__name { font-size: 14px; margin-left: 8px; }
+.kit .kit-split__count { font-size: 14px; margin-left: 8px; }
+
+.kit-progress__head { flex-direction: row; justify-content: space-between; margin-bottom: 6px; }
+.kit .kit-progress__name { font-size: 16px; }
+.kit-progress__track { height: 6px; border-radius: 3px; overflow: hidden; }
+.kit-progress__bar { height: 6px; }
+
+/* ---------- site tabs, notification ---------- */
+.kit-sites { flex-direction: row; }
+.kit .kit-sites > .kit-button > .kit-picto { margin-left: 10px; width: 20px; height: 20px; }
+
+.kit .kit-toast { justify-content: flex-start; min-height: 60px; margin: 0 0 8px 0; padding: 8px 14px 8px 18px;
+    border-radius: 8px; }
+.kit-toast__edge { position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; border-radius: 2px; }
+.kit-toast__mark { width: 40px; height: 40px; flex-shrink: 0; margin-right: 12px; align-items: center;
+    justify-content: center; border-radius: 6px; }
+.kit .kit-toast__mark > .kit-icon { width: 20px; height: 20px; }
+.kit-toast__texts { flex-shrink: 1; align-items: flex-start; }
+.kit .kit-toast__title { font-size: 16px; }
+.kit .kit-toast__detail { font-size: 14px; white-space: normal; -unity-text-align: upper-left; }
+
+/* ---------- veil and window ---------- */
+.kit-modal { position: absolute; left: 0; top: 0; right: 0; bottom: 0; align-items: center;
+    justify-content: center; }
+.kit-veil { position: absolute; left: 0; top: 0; right: 0; bottom: 0; opacity: 0.78; }
+/* A light veil hides far more than a dark one: what is behind the window must stay readable. */
+.kit--paper .kit-veil { opacity: 0.55; }
+.kit-window { width: 460px; max-width: 90%; padding: 24px; align-items: center; border-width: 1px;
+    border-radius: 10px; }
+.kit .kit-window__icon { width: 32px; height: 32px; margin-bottom: 12px; }
+.kit .kit-window__title { font-size: 22px; margin-bottom: 8px; -unity-text-align: middle-center;
+    white-space: normal; }
+.kit .kit-window__note { font-size: 16px; -unity-text-align: upper-center; white-space: normal; }
+.kit .kit-window__cost { flex-direction: row; align-self: stretch; justify-content: space-between;
+    align-items: center; margin-top: 16px; padding: 10px 14px; }
+.kit .kit-window__cost-name { font-size: 16px; }
+.kit .kit-window__cost-value { font-size: 18px; }
+.kit-window__actions { flex-direction: row; margin-top: 20px; }
+.kit .kit-window__actions > .kit-button { margin: 0 6px; min-width: 140px; }
+
+/* ---------- icon set (generated from T090 icons.csv) ---------- */
+.kit-icon--state-healthy { background-image: url("/Assets/_Art/Icons/check.svg"); }
+.kit-icon--state-suspect { background-image: url("/Assets/_Art/Icons/circle-question-mark.svg"); }
+.kit-icon--state-infected { background-image: url("/Assets/_Art/Icons/bug.svg"); }
+.kit-icon--state-encrypted { background-image: url("/Assets/_Art/Icons/lock.svg"); }
+.kit-icon--state-isolated { background-image: url("/Assets/_Art/Icons/ban.svg"); }
+.kit-icon--severity-info { background-image: url("/Assets/_Art/Icons/info.svg"); }
+.kit-icon--severity-low { background-image: url("/Assets/_Art/Icons/circle-arrow-down.svg"); }
+.kit-icon--severity-medium { background-image: url("/Assets/_Art/Icons/circle-exclamation-point.svg"); }
+.kit-icon--severity-high { background-image: url("/Assets/_Art/Icons/triangle-exclamation-point.svg"); }
+.kit-icon--severity-critical { background-image: url("/Assets/_Art/Icons/octagon-exclamation-point.svg"); }
+.kit-icon--role-crisis-lead { background-image: url("/Assets/_Art/Icons/users.svg"); }
+.kit-icon--role-soc-analyst { background-image: url("/Assets/_Art/Icons/shield.svg"); }
+.kit-icon--role-network-admin { background-image: url("/Assets/_Art/Icons/network.svg"); }
+.kit-icon--role-systems-admin { background-image: url("/Assets/_Art/Icons/monitor.svg"); }
+.kit-icon--role-communication { background-image: url("/Assets/_Art/Icons/mail.svg"); }
+.kit-icon--screen-floors { background-image: url("/Assets/_Art/Icons/monitor.svg"); }
+.kit-icon--screen-network { background-image: url("/Assets/_Art/Icons/network.svg"); }
+.kit-icon--screen-soc { background-image: url("/Assets/_Art/Icons/shield.svg"); }
+.kit-icon--screen-crisis-cell { background-image: url("/Assets/_Art/Icons/users.svg"); }
+.kit-icon--device-router { background-image: url("/Assets/_Art/Icons/router.svg"); }
+.kit-icon--device-switch { background-image: url("/Assets/_Art/Icons/ethernet-port.svg"); }
+.kit-icon--device-firewall { background-image: url("/Assets/_Art/Icons/brick-wall-shield.svg"); }
+.kit-icon--device-server { background-image: url("/Assets/_Art/Icons/server.svg"); }
+.kit-icon--device-host-group { background-image: url("/Assets/_Art/Icons/monitor.svg"); }
+.kit-icon--device-internet { background-image: url("/Assets/_Art/Icons/globe.svg"); }
+.kit-icon--host-workstation { background-image: url("/Assets/_Art/Icons/monitor.svg"); }
+.kit-icon--host-server { background-image: url("/Assets/_Art/Icons/server.svg"); }
+.kit-icon--host-domain-controller { background-image: url("/Assets/_Art/Icons/server-cog.svg"); }
+.kit-icon--host-backup { background-image: url("/Assets/_Art/Icons/database-backup.svg"); }
+.kit-icon--host-ai-agent { background-image: url("/Assets/_Art/Icons/bot.svg"); }
+.kit-icon--action-analyze { background-image: url("/Assets/_Art/Icons/search.svg"); }
+.kit-icon--action-isolate { background-image: url("/Assets/_Art/Icons/ban.svg"); }
+.kit-icon--action-release { background-image: url("/Assets/_Art/Icons/plug.svg"); }
+.kit-icon--action-cut-link { background-image: url("/Assets/_Art/Icons/unplug.svg"); }
+.kit-icon--action-block { background-image: url("/Assets/_Art/Icons/shield-ban.svg"); }
+.kit-icon--action-disable-account { background-image: url("/Assets/_Art/Icons/user-x.svg"); }
+.kit-icon--action-reset-credentials { background-image: url("/Assets/_Art/Icons/key-round.svg"); }
+.kit-icon--action-forensic-capture { background-image: url("/Assets/_Art/Icons/camera.svg"); }
+.kit-icon--action-restore { background-image: url("/Assets/_Art/Icons/archive-arrow-up.svg"); }
+.kit-icon--action-disable-agent { background-image: url("/Assets/_Art/Icons/bot-off.svg"); }
+.kit-icon--action-throttle { background-image: url("/Assets/_Art/Icons/gauge.svg"); }
+.kit-icon--action-logs { background-image: url("/Assets/_Art/Icons/scroll-text.svg"); }
+.kit-icon--action-true-positive { background-image: url("/Assets/_Art/Icons/check.svg"); }
+.kit-icon--action-false-positive { background-image: url("/Assets/_Art/Icons/x.svg"); }
+.kit-icon--action-escalate { background-image: url("/Assets/_Art/Icons/arrow-up-right.svg"); }
+.kit-icon--action-mark { background-image: url("/Assets/_Art/Icons/flag.svg"); }
+.kit-icon--action-declare-crisis { background-image: url("/Assets/_Art/Icons/siren.svg"); }
+.kit-icon--action-answer-call { background-image: url("/Assets/_Art/Icons/phone.svg"); }
+.kit-icon--action-send { background-image: url("/Assets/_Art/Icons/send.svg"); }
+.kit-icon--action-pay { background-image: url("/Assets/_Art/Icons/banknote.svg"); }
+.kit-icon--action-negotiate { background-image: url("/Assets/_Art/Icons/handshake.svg"); }
+.kit-icon--action-export { background-image: url("/Assets/_Art/Icons/download.svg"); }
+.kit-icon--control-pause { background-image: url("/Assets/_Art/Icons/pause.svg"); }
+.kit-icon--control-play { background-image: url("/Assets/_Art/Icons/play.svg"); }
+.kit-icon--control-zoom-in { background-image: url("/Assets/_Art/Icons/plus.svg"); }
+.kit-icon--control-zoom-out { background-image: url("/Assets/_Art/Icons/minus.svg"); }
+.kit-icon--control-close { background-image: url("/Assets/_Art/Icons/x.svg"); }
+.kit-icon--control-rotate-left { background-image: url("/Assets/_Art/Icons/rotate-ccw.svg"); }
+.kit-icon--control-rotate-right { background-image: url("/Assets/_Art/Icons/rotate-cw.svg"); }
+.kit-icon--control-recenter { background-image: url("/Assets/_Art/Icons/locate-fixed.svg"); }
+.kit-icon--control-settings { background-image: url("/Assets/_Art/Icons/settings.svg"); }
+.kit-icon--control-sound-on { background-image: url("/Assets/_Art/Icons/volume-2.svg"); }
+.kit-icon--control-sound-off { background-image: url("/Assets/_Art/Icons/volume-x.svg"); }
+.kit-icon--control-help { background-image: url("/Assets/_Art/Icons/circle-question-mark.svg"); }
+.kit-icon--control-next { background-image: url("/Assets/_Art/Icons/chevron-right.svg"); }
+.kit-icon--control-expand { background-image: url("/Assets/_Art/Icons/chevron-down.svg"); }
+.kit-icon--control-quit { background-image: url("/Assets/_Art/Icons/log-out.svg"); }
+.kit-icon--banner-alert { background-image: url("/Assets/_Art/Icons/triangle-exclamation-point.svg"); }
+.kit-icon--banner-clock { background-image: url("/Assets/_Art/Icons/clock.svg"); }
+.kit-icon--banner-notification { background-image: url("/Assets/_Art/Icons/bell.svg"); }
+.kit-icon--status-locked { background-image: url("/Assets/_Art/Icons/lock.svg"); }
+.kit-icon--player-user { background-image: url("/Assets/_Art/Icons/user.svg"); }
+.kit-icon--player-trainer { background-image: url("/Assets/_Art/Icons/graduation-cap.svg"); }
+.kit-icon--banner-price-up { background-image: url("/Assets/_Art/Icons/arrow-up.svg"); }
+.kit-icon--banner-price-down { background-image: url("/Assets/_Art/Icons/arrow-down.svg"); }
+.kit-icon--status-unlocked { background-image: url("/Assets/_Art/Icons/lock-open.svg"); }
+.kit-icon--banner-quote { background-image: url("/Assets/_Art/Icons/chart-line.svg"); }

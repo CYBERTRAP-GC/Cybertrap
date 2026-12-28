@@ -28,7 +28,7 @@ Architecture: `docs/architecture/index.html`. Decisions already taken: `docs/dec
 - No `GameObject` or `MonoBehaviour` per simulated host.
 - Modular code: one assembly definition per module, short methods, one responsibility per class.
 - Any logic code comes with EditMode tests using a fixed seed.
-- **Every third-party asset has a line** in `docs/ASSET_REGISTRY.md` (path, pack, author, license, link, date): one line per pack folder if unmodified, one line per file if modified or made by the team. Third-party packs go in `Assets/ThirdParty/<pack name>/` and only under a license that allows redistribution (the repo is public). No file without a source and a license.
+- **Every third-party asset has a line** in `docs/ASSET_REGISTRY.md` (path, pack, author, license, link, date): one line per pack folder if unmodified, one line per file if modified or made by the team, or one line for the folder of a kit (files that share the same source, author, license and change). Third-party packs go in `Assets/ThirdParty/<pack name>/` and only under a license that allows redistribution (the repo is public). No file without a source and a license.
 
 ## Do not touch
 
