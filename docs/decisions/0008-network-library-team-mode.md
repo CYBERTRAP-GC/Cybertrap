@@ -73,6 +73,7 @@ These results come from a Windows player of the prototype run several times on a
 What the prototype settled while it was built (Netcode for GameObjects 2.14.0):
 
 - The clients get the whole snapshot again, up to four times a second while the game changes. No event batch is sent: there is nothing to serialise per event and a client cannot drift, at a cost of 80 KB/s per player in the worst case. T053 keeps event batches open if traffic, sounds or animations ask for them.
+- The interface is simpler than planned above: `ITransport` only sends bytes, and `Session` defines the messages (join, refusal, snapshot, command).
 - The trainer PC runs a server without a local client: the trainer plays on the local session.
 - A player whose machine dies without closing the connection is noticed after about 30 s (transport timeout); the game goes on meanwhile.
 - A client sends commands and the host runs them under the role given on joining, whatever the message says.
