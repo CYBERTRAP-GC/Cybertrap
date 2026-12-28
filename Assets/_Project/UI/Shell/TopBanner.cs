@@ -1,8 +1,10 @@
 using Cybertrap.Core.Clock;
 using Cybertrap.Core.Commands;
 using Cybertrap.Core.Market;
+using Cybertrap.UI.Kit;
 using Cybertrap.UI.Theme;
 using UnityEngine.UIElements;
+using KitElements = Cybertrap.UI.Kit.Kit;
 
 namespace Cybertrap.UI.Shell
 {
@@ -22,14 +24,20 @@ namespace Cybertrap.UI.Shell
         private const string UpClass = "quote--up";
         private const string DownClass = "quote--down";
 
+        // Built once: the icons change while the game runs.
+        private static readonly string PriceUpIcon = KitClass.IconOf(KitIconId.PriceUp);
+        private static readonly string PriceDownIcon = KitClass.IconOf(KitIconId.PriceDown);
+        private static readonly string PlayIcon = KitClass.IconOf(KitIconId.Play);
+        private static readonly string PauseIcon = KitClass.IconOf(KitIconId.Pause);
+
         private readonly ShellContext _context;
         private readonly Label _price;
         private readonly VisualElement _changeGroup;
-        private readonly Pictogram _arrow;
+        private readonly VisualElement _arrow;
         private readonly Label _change;
         private readonly Label _act;
         private readonly Label _time;
-        private readonly Pictogram _pauseIcon;
+        private readonly VisualElement _pauseIcon;
         private readonly Label _pauseText;
 
         // What is on screen now, so a frame where nothing moved writes and allocates nothing.
@@ -51,8 +59,7 @@ namespace Cybertrap.UI.Shell
             Root.Add(NewBrand(context));
 
             _price = Text(string.Empty, "banner__price", PriceName);
-            _arrow = new Pictogram(PictogramShape.None);
-            _arrow.AddToClassList("banner__arrow");
+            _arrow = KitElements.Icon(KitIconId.PriceUp, "banner__arrow");
             _change = Text(string.Empty, "banner__change", ChangeName);
             _changeGroup = Group(_arrow, _change);
             Root.Add(Group(_price, _changeGroup));
@@ -62,14 +69,14 @@ namespace Cybertrap.UI.Shell
             _act = Text(string.Empty, "banner__act", ActName);
             Root.Add(Group(dot, _act));
 
-            var clockIcon = new Pictogram(PictogramShape.Clock);
-            clockIcon.AddToClassList("banner__clock-icon");
-            clockIcon.style.color = palette.AccentText;
+            VisualElement clockIcon = KitElements.Icon(KitIconId.Clock, "banner__clock-icon");
+            clockIcon.style.unityBackgroundImageTintColor = palette.AccentText;
             _time = Text(string.Empty, "banner__time", TimeName);
             Label caption = Text(context.Texts.Get(ShellTextKeys.ClockCaption), "banner__clock-caption", null);
             Root.Add(Group(clockIcon, _time, caption));
 
-            _pauseIcon = new Pictogram(PictogramShape.Pause);
+            _pauseIcon = KitElements.Icon(KitIconId.Pause);
+            _pauseIcon.style.unityBackgroundImageTintColor = palette.Text;
             _pauseText = Text(string.Empty, "banner__pause-text", PauseTextName);
             Root.Add(NewPauseButton(palette));
         }
@@ -126,17 +133,19 @@ namespace Cybertrap.UI.Shell
 
             // The arrow and the sign say the direction too, so it never rests on the color alone.
             string key = ShellTextKeys.ChangeFlat;
-            _arrow.Shape = PictogramShape.None;
             if (trend == StockTrend.Up)
             {
                 key = ShellTextKeys.ChangeUp;
-                _arrow.Shape = PictogramShape.ArrowUp;
             }
             else if (trend == StockTrend.Down)
             {
                 key = ShellTextKeys.ChangeDown;
-                _arrow.Shape = PictogramShape.ArrowDown;
             }
+
+            // A flat price keeps the room of the arrow, so that the figures do not move.
+            _arrow.style.visibility = trend == StockTrend.Flat ? Visibility.Hidden : Visibility.Visible;
+            _arrow.EnableInClassList(PriceUpIcon, trend == StockTrend.Up);
+            _arrow.EnableInClassList(PriceDownIcon, trend == StockTrend.Down);
 
             _change.text = _context.Texts.Format(key, StockQuoteNumbers.Change(changePercent, separator));
         }
@@ -166,7 +175,8 @@ namespace Cybertrap.UI.Shell
             if (!_isDrawn || clock.IsPaused != _shownPaused)
             {
                 _shownPaused = clock.IsPaused;
-                _pauseIcon.Shape = clock.IsPaused ? PictogramShape.Play : PictogramShape.Pause;
+                _pauseIcon.EnableInClassList(PlayIcon, clock.IsPaused);
+                _pauseIcon.EnableInClassList(PauseIcon, !clock.IsPaused);
                 _pauseText.text = _context.Texts.Get(clock.IsPaused ? ShellTextKeys.Resume : ShellTextKeys.Pause);
             }
         }
@@ -193,7 +203,7 @@ namespace Cybertrap.UI.Shell
         private static VisualElement NewBrand(ShellContext context)
         {
             VisualElement mark = Box("banner__mark");
-            mark.Add(new Pictogram(PictogramShape.Warning));
+            mark.Add(KitElements.Icon(KitIconId.Alert));
 
             VisualElement names = Box("banner__names");
             names.Add(Text(context.Texts.Get(ShellTextKeys.Company), "banner__company", null));

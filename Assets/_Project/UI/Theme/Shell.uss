@@ -1,6 +1,10 @@
 /* Shared interface around the screens (mock-ups 15 and 19): layout, sizes and the tints that do not
    follow day or crisis. The other colours come from the palette of UITheme. Sizes are for a 1920x1080
-   reference. */
+   reference. The icons come from the interface kit. */
+
+@import url("Kit.uss");
+
+.banner, .screen-bar, .shell-content, .shell-notice { -unity-font-definition: url("/Assets/ThirdParty/IBMPlexSans/IBMPlexSans-Regular.ttf"); }
 
 .banner { flex-direction: row; flex-shrink: 0; align-items: center; justify-content: space-between;
     height: 64px; padding: 0 24px; border-bottom-width: 1px; }
@@ -10,38 +14,44 @@
 
 .banner__mark { width: 40px; height: 40px; margin-right: 12px; border-radius: 6px; align-items: center;
     justify-content: center; background-color: rgb(200, 40, 58); color: rgb(255, 255, 255); }
-.banner__mark .pictogram { width: 22px; height: 20px; }
-.banner__company { font-size: 14px; -unity-font-style: bold; letter-spacing: 2px; opacity: 0.65; }
+.banner__mark .kit-icon { width: 22px; height: 22px; }
+.banner__company { font-size: 14px; -unity-font-definition: url("/Assets/ThirdParty/IBMPlexSans/IBMPlexSans-SemiBold.ttf"); letter-spacing: 2px; opacity: 0.65; }
 .banner__caption { font-size: 14px; opacity: 0.8; }
 
-.banner .banner__price { min-width: 120px; margin-right: 14px; font-size: 30px; -unity-font-style: bold;
+/* Figures in the fixed-width face, so that the price and the clock do not move as they change. */
+.banner .banner__price { min-width: 120px; margin-right: 14px; font-size: 34px; -unity-font-definition: url("/Assets/ThirdParty/IBMPlexMono/IBMPlexMono-SemiBold.ttf");
     -unity-text-align: middle-right; }
 .banner__arrow { width: 12px; height: 12px; margin-right: 6px; }
-.banner__change { min-width: 90px; font-size: 22px; -unity-font-style: bold; }
+.banner .banner__change { min-width: 90px; font-size: 20px; -unity-font-definition: url("/Assets/ThirdParty/IBMPlexMono/IBMPlexMono-SemiBold.ttf"); }
 .quote--up { color: rgb(120, 205, 170); }
 .quote--down { color: rgb(255, 110, 122); }
+.quote--up .banner__arrow { -unity-background-image-tint-color: rgb(120, 205, 170); }
+.quote--down .banner__arrow { -unity-background-image-tint-color: rgb(255, 110, 122); }
 
 .banner__act-dot { width: 10px; height: 10px; margin-right: 12px; border-radius: 5px; }
-.banner__act { font-size: 20px; }
+.banner .banner__act { font-size: 20px; -unity-font-definition: url("/Assets/ThirdParty/IBMPlexSans/IBMPlexSans-SemiBold.ttf"); }
 
 .banner__clock-icon { width: 22px; height: 22px; margin-right: 12px; }
-.banner .banner__time { min-width: 160px; margin-right: 10px; font-size: 34px; -unity-font-style: bold; }
+.banner .banner__time { min-width: 160px; margin-right: 10px; font-size: 34px; -unity-font-definition: url("/Assets/ThirdParty/IBMPlexMono/IBMPlexMono-SemiBold.ttf"); }
 .banner__clock-caption { font-size: 14px; opacity: 0.65; }
 
 .banner__pause { flex-direction: row; align-items: center; justify-content: center; min-width: 140px;
     height: 40px; margin: 0; padding: 0 16px; border-width: 1px; border-radius: 6px; }
-.banner__pause .pictogram { width: 12px; height: 14px; margin-right: 10px; }
-.banner__pause-text { font-size: 16px; -unity-font-style: bold; }
+.banner__pause .kit-icon { width: 14px; height: 14px; margin-right: 10px; }
+.banner .banner__pause-text { font-size: 16px; -unity-font-definition: url("/Assets/ThirdParty/IBMPlexSans/IBMPlexSans-SemiBold.ttf"); }
 
 .screen-bar { flex-direction: row; flex-shrink: 0; height: 52px; padding: 0 12px; border-bottom-width: 1px; }
 .screen-tab { flex-direction: row; align-items: center; margin: 0 8px 0 0; padding: 0 22px;
     background-color: transparent; border-width: 0; border-bottom-width: 3px; border-radius: 0; }
 .screen-tab Label { margin: 0; padding: 0; }
 .screen-tab .screen-tab__key { width: 24px; height: 24px; margin-right: 12px; border-radius: 4px; font-size: 14px;
-    -unity-font-style: bold; -unity-text-align: middle-center; }
+    -unity-font-definition: url("/Assets/ThirdParty/IBMPlexSans/IBMPlexSans-SemiBold.ttf"); -unity-text-align: middle-center; }
 .screen-tab__name { font-size: 18px; }
-.screen-tab__lock { width: 13px; height: 15px; margin-left: 12px; }
+.screen-tab--active .screen-tab__name { -unity-font-definition: url("/Assets/ThirdParty/IBMPlexSans/IBMPlexSans-SemiBold.ttf"); }
+.screen-tab__lock { width: 14px; height: 14px; margin-left: 12px; }
+.screen-tab:hover { background-color: rgba(228, 234, 240, 0.025); }
 .screen-tab--locked { opacity: 0.45; }
+.screen-tab--locked:hover { background-color: transparent; }
 
 .shell-content { flex-grow: 1; align-items: center; justify-content: center; }
 .shell-note { font-size: 18px; opacity: 0.7; }
