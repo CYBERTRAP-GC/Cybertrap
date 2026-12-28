@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Cybertrap.Content/Cybertrap.Content.csproj" />
+  <Project Path="Cybertrap.Core/Cybertrap.Core.csproj" />
+  <Project Path="Cybertrap.Simulation/Cybertrap.Simulation.csproj" />
+  <Project Path="Cybertrap.Tests.EditMode/Cybertrap.Tests.EditMode.csproj" />
+</Solution>

@@ -87,9 +87,10 @@ The CI checks the **PR title** and the **branch name**. Since we squash merge, t
 
 | When                  | What                                                                                     |
 | --------------------- | ---------------------------------------------------------------------------------------- |
-| On every PR           | title, branch name and size (re-checked when the title or labels change), Sonar analysis |
+| On every PR           | title, branch name and size (re-checked when the title or labels change)                 |
+| On every PR           | dotnet tests of the engine-free modules, with coverage and the Sonar analysis            |
 | On every non-draft PR | Unity tests, on code changes only (if the license is available)                          |
-| On `main`             | Windows build, published as an artifact                                                  |
+| On `main`             | Windows build, published as an artifact; dotnet tests and Sonar analysis                 |
 
 A red CI is not bypassed: fix it, or open a `ci:` PR if the CI itself is at fault.
 

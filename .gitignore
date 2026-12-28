@@ -37,6 +37,12 @@ ExportedObj/
 *.VC.db
 *.sln.iml
 
+# Except the hand-written projects that compile the engine-free modules outside Unity (ADR 0002 D1)
+!dotnet/**/*.csproj
+!dotnet/*.slnx
+dotnet/**/bin/
+.sonarqube/
+
 # Builds and packages
 *.apk
 *.aab

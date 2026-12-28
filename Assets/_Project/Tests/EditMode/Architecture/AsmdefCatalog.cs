@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using UnityEngine;
+using Newtonsoft.Json;
 
 namespace Cybertrap.Tests.EditMode.Architecture
 {
@@ -36,19 +36,18 @@ namespace Cybertrap.Tests.EditMode.Architecture
         private const string MetaGuidKey = "guid:";
         private const string GuidPrefix = "GUID:";
 
-        // Field names match the keys of the .asmdef JSON, which JsonUtility needs.
-        [Serializable]
+        // Property names match the keys of the .asmdef JSON, without regard to case.
         private sealed class AsmdefJson
         {
-            public string name;
-            public string[] references;
-            public bool noEngineReferences;
-            public string[] defineConstraints;
+            public string Name { get; set; }
+            public string[] References { get; set; }
+            public bool NoEngineReferences { get; set; }
+            public string[] DefineConstraints { get; set; }
         }
 
         public static IReadOnlyList<AsmdefInfo> LoadProjectAsmdefs()
         {
-            string root = Path.Combine(Application.dataPath, ProjectFolder);
+            string root = Path.Combine(DataFiles.AssetsDirectory, ProjectFolder);
             string[] files = Directory.GetFiles(root, AsmdefPattern, SearchOption.AllDirectories);
             Dictionary<string, AsmdefJson> byPath = files.ToDictionary(path => path, ReadJson);
             Dictionary<string, string> guidToName = MapGuidsToNames(byPath);
@@ -57,7 +56,7 @@ namespace Cybertrap.Tests.EditMode.Architecture
 
         private static AsmdefJson ReadJson(string path)
         {
-            return JsonUtility.FromJson<AsmdefJson>(File.ReadAllText(path));
+            return JsonConvert.DeserializeObject<AsmdefJson>(File.ReadAllText(path));
         }
 
         private static Dictionary<string, string> MapGuidsToNames(Dictionary<string, AsmdefJson> byPath)
@@ -68,7 +67,7 @@ namespace Cybertrap.Tests.EditMode.Architecture
                 string guid = ReadGuid(entry.Key + MetaExtension);
                 if (guid != null)
                 {
-                    guidToName[guid] = entry.Value.name;
+                    guidToName[guid] = entry.Value.Name;
                 }
             }
 
@@ -88,9 +87,9 @@ namespace Cybertrap.Tests.EditMode.Architecture
 
         private static AsmdefInfo ToInfo(AsmdefJson json, Dictionary<string, string> guidToName)
         {
-            IEnumerable<string> references = json.references ?? Array.Empty<string>();
+            IEnumerable<string> references = json.References ?? Array.Empty<string>();
             List<string> names = references.Select(reference => ResolveName(reference, guidToName)).ToList();
-            return new AsmdefInfo(json.name, names, json.noEngineReferences, json.defineConstraints ?? Array.Empty<string>());
+            return new AsmdefInfo(json.Name, names, json.NoEngineReferences, json.DefineConstraints ?? Array.Empty<string>());
         }
 
         // A GUID that is not ours (a Unity or package assembly) stays as written: the rules ignore it.

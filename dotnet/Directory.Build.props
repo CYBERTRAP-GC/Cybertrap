@@ -1,0 +1,8 @@
+<Project>
+  <!-- The same language settings as Unity 6.3, so that code which builds here also builds there. -->
+  <PropertyGroup>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+</Project>

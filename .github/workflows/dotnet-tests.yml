@@ -1,0 +1,71 @@
+name: Dotnet tests
+
+# The engine-free modules and their tests, compiled outside Unity (ADR 0002 D1). It needs no Unity
+# licence, and it is the Sonar analysis of the repository.
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dotnet-tests-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  dotnet-tests:
+    name: Dotnet tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write # secretless analysis: GitHub vouches for the job, no token is stored
+    defaults:
+      run:
+        working-directory: dotnet
+    env:
+      # GitHub gives a PR from a fork no identity token: it runs the tests and skips the analysis.
+      ANALYSE: ${{ github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Sonar reads the history to tell new code from old
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: dotnet/global.json
+
+      # Sets SONAR_TOKEN for the next steps. It lasts 30 minutes, more than the job can.
+      - name: Get a short-lived Sonar token
+        if: env.ANALYSE == 'true'
+        uses: SonarSource/sonarqube-auth-action@b372e2c2930aadfcc4f4399446da1e12772709ad # v1.2.0
+
+      # Only one analysis per commit: a second one would replace this one.
+      - name: Start the Sonar analysis
+        if: env.ANALYSE == 'true'
+        run: |
+          dotnet tool restore
+          dotnet sonarscanner begin \
+            /k:CYBERTRAP-GC_Cybertrap \
+            /o:cybertrap-gc \
+            /d:sonar.token="$SONAR_TOKEN" \
+            /d:sonar.projectBaseDir="$GITHUB_WORKSPACE" \
+            /d:sonar.cs.opencover.reportsPaths="$GITHUB_WORKSPACE/dotnet/TestResults/**/coverage.opencover.xml" \
+            /d:sonar.exclusions='**/*.meta,**/Generated/**,Assets/ThirdParty/**,Assets/_Art/**' \
+            /d:sonar.cpd.exclusions='Assets/_Project/Data/**'
+
+      - name: Build
+        run: dotnet build Cybertrap.Dotnet.slnx
+
+      - name: Test with coverage
+        run: >
+          dotnet test Cybertrap.Dotnet.slnx --no-build
+          --results-directory TestResults
+          --collect "XPlat Code Coverage;Format=opencover"
+
+      - name: Send the Sonar analysis
+        if: env.ANALYSE == 'true'
+        run: dotnet sonarscanner end /d:sonar.token="$SONAR_TOKEN"

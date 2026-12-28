@@ -2,9 +2,10 @@ using Cybertrap.Core.Alerts;
 using Cybertrap.Core.Events;
 using Cybertrap.Screens.Soc.Feed;
 using Cybertrap.Simulation.Alerts;
+using Cybertrap.Tests.EditMode.Alerts;
 using NUnit.Framework;
 
-namespace Cybertrap.Tests.EditMode.Alerts
+namespace Cybertrap.Tests.EditMode.Soc
 {
     public sealed class AlertFeedViewTests
     {

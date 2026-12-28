@@ -56,7 +56,7 @@ jobs:
           restore-keys: |
             Library-${{ matrix.targetPlatform }}-
 
-      - uses: game-ci/unity-builder@v4
+      - uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00 # v4.8.2
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
@@ -65,6 +65,8 @@ jobs:
           unityVersion: auto
           targetPlatform: ${{ matrix.targetPlatform }}
           buildName: Cybertrap
+          # The default is 3, and Unity 6000.3.30f1 has no image of that version.
+          containerRegistryImageVersion: 4
 
       - uses: actions/upload-artifact@v4
         with:

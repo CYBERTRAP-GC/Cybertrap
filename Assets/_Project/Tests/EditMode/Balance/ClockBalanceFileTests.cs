@@ -2,7 +2,6 @@ using System.IO;
 using Cybertrap.Content.Balance;
 using Cybertrap.Core.Clock;
 using NUnit.Framework;
-using UnityEngine;
 
 namespace Cybertrap.Tests.EditMode.Balance
 {
@@ -14,8 +13,8 @@ namespace Cybertrap.Tests.EditMode.Balance
 
         private static BalanceLoadResult<ClockSettings> LoadRealFile()
         {
-            string path = Path.Combine(Application.dataPath, BalanceFolder, ClockFile);
-            return ClockBalanceLoader.Load(new BalanceSource(ClockFile, File.ReadAllText(path)));
+            string text = DataFiles.Read(Path.Combine(BalanceFolder, ClockFile));
+            return ClockBalanceLoader.Load(new BalanceSource(ClockFile, text));
         }
 
         [Test]

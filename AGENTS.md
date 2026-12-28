@@ -11,6 +11,7 @@ Architecture: `docs/architecture/index.html`. Decisions already taken: `docs/dec
 - EditMode tests from the command line:
   `"<path to Unity>" -batchmode -nographics -projectPath . -runTests -testPlatform EditMode -testResults TestResults/editmode.xml`
 - PlayMode tests: same command with `-testPlatform PlayMode`.
+- Without Unity, for the engine-free modules: `dotnet test Cybertrap.Dotnet.slnx` from `dotnet/`. It does not replace the EditMode run.
 
 ## Principles (from the GDD and the board)
 
