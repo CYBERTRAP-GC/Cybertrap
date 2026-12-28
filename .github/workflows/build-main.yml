@@ -2,8 +2,7 @@ name: Build main
 
 on:
   push:
-    # TEMPORARY: the second branch tests the build before the merge. Remove it before merging.
-    branches: [main, ci/build-licence-activation]
+    branches: [main]
     paths-ignore:
       - '**.md'
       - 'docs/**'
