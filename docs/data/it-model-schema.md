@@ -67,6 +67,8 @@ The file describes the network at VLAN level. Links between individual hosts are
 
 A file that fails a check is not loaded: `ItModelLoader.Load` returns the errors and no model.
 
-## Sample files
+## Files
 
-The sample files in `Assets/_Project/Tests/EditMode/Model/TestData/` are test data, one per version. The Orsea file with the four real sites is task T033, and the Cyber Security group reviews its topology.
+`Assets/_Project/Data/Scenario/it-model.json` is the Orsea IT system, four sites and about 3,100 hosts. It is exported from the workbook of the exchange with the Cyber Security group, which lives outside this repository: change the workbook and export again rather than editing the file, or the next export loses the change. Its current values are a starting proposal that the group has not reviewed yet.
+
+The files in `Assets/_Project/Tests/EditMode/Model/TestData/` are test data, one per version.

@@ -10,9 +10,9 @@ namespace Cybertrap.Tests.EditMode.Alerts
     public sealed class AlertFileTests
     {
         [Test]
-        public void PrototypeAlertFiles_LoadAgainstThePrototypeModel()
+        public void PrototypeAlertFiles_LoadAgainstTheItModel()
         {
-            ItModel model = ItModelLoader.Load(DataFiles.Read(DataFiles.PrototypeItModelPath)).Model;
+            ItModel model = ItModelLoader.Load(DataFiles.Read(DataFiles.ItModelPath)).Model;
             AlertLoadResult<AlertCatalog> catalog =
                 AlertCatalogCsvReader.Read(DataFiles.Read(DataFiles.PrototypeAlertsPath));
             Assert.That(catalog.IsSuccess, Is.True, string.Join("; ", catalog.Errors));

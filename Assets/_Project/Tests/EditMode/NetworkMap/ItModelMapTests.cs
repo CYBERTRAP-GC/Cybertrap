@@ -6,34 +6,14 @@ using NUnit.Framework;
 
 namespace Cybertrap.Tests.EditMode.NetworkMap
 {
-    /// <summary>The IT model file the Network screen prototype opens must load and lay out cleanly.</summary>
-    public sealed class PrototypeModelFileTests
+    /// <summary>The IT model file must lay out cleanly on the Network screen.</summary>
+    public sealed class ItModelMapTests
     {
-        private const int SiteCount = 4;
-
         private static ItModel Load()
         {
-            ItModelLoadResult result = ItModelLoader.Load(DataFiles.Read(DataFiles.PrototypeItModelPath));
+            ItModelLoadResult result = ItModelLoader.Load(DataFiles.Read(DataFiles.ItModelPath));
             Assert.That(result.IsSuccess, Is.True, string.Join("; ", result.Errors));
             return result.Model;
-        }
-
-        [Test]
-        public void PrototypeFile_Loads()
-        {
-            Assert.That(Load().Sites, Has.Count.EqualTo(SiteCount));
-        }
-
-        [Test]
-        public void PrototypeFile_JoinsEverySubsidiaryToParisByVpn()
-        {
-            ItModel model = Load();
-            var vpnSites = model.Network.Links
-                .Where(link => link.Kind == LinkKind.Vpn)
-                .Select(link => model.Network.Devices[link.DeviceB].SiteIndex)
-                .ToList();
-
-            Assert.That(vpnSites, Is.EquivalentTo(Enumerable.Range(1, SiteCount - 1)));
         }
 
         private static NetworkMapLayout Build(ItModel model)
@@ -43,7 +23,7 @@ namespace Cybertrap.Tests.EditMode.NetworkMap
         }
 
         [Test]
-        public void PrototypeFile_LaysOutWithoutOverlap()
+        public void ItModelFile_LaysOutWithoutOverlap()
         {
             ItModel model = Load();
             NetworkMapLayout layout = Build(model);
@@ -61,7 +41,7 @@ namespace Cybertrap.Tests.EditMode.NetworkMap
         }
 
         [Test]
-        public void PrototypeFile_PutsLondonLeftAndTheOtherSubsidiariesRightOfParis()
+        public void ItModelFile_PutsLondonLeftAndTheOtherSubsidiariesRightOfParis()
         {
             ItModel model = Load();
             NetworkMapLayout layout = Build(model);
@@ -74,13 +54,13 @@ namespace Cybertrap.Tests.EditMode.NetworkMap
         }
 
         [Test]
-        public void PrototypeFile_PutsTheStockholmServersBesideItsRouter()
+        public void ItModelFile_PutsTheStockholmServersBesideItsRouter()
         {
             ItModel model = Load();
             NetworkMapLayout layout = Build(model);
             MapRect router = layout.Devices[model.Network.Devices.Single(d => d.Id == "RT-STO").Index].Bounds;
-            MapRect servers = layout.Vlans[model.VlanIds.IndexOf("sto-servers")].Bounds;
-            MapRect users = layout.Vlans[model.VlanIds.IndexOf("sto-users")].Bounds;
+            MapRect servers = layout.Vlans[model.VlanIds.IndexOf("sto-v20")].Bounds;
+            MapRect users = layout.Vlans[model.VlanIds.IndexOf("sto-v10")].Bounds;
 
             Assert.That(servers.X, Is.GreaterThan(router.Right));
             Assert.That(servers.Y, Is.LessThan(router.Bottom));

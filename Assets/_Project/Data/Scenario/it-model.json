@@ -1,0 +1,736 @@
+{
+  "schemaVersion": 2,
+  "description": "Fictitious IT system of Orsea Capital, exported from the exchange workbook.",
+  "sites": [
+    {
+      "id": "paris",
+      "nameKey": "site.paris",
+      "activityWeight": 40,
+      "utcOffsetHours": 1,
+      "headquarters": true
+    },
+    {
+      "id": "london",
+      "nameKey": "site.london",
+      "activityWeight": 35,
+      "utcOffsetHours": 0,
+      "marketCritical": true
+    },
+    {
+      "id": "stockholm",
+      "nameKey": "site.stockholm",
+      "activityWeight": 10,
+      "utcOffsetHours": 1
+    },
+    {
+      "id": "istanbul",
+      "nameKey": "site.istanbul",
+      "activityWeight": 15,
+      "utcOffsetHours": 3
+    }
+  ],
+  "desks": [
+    {
+      "id": "paris-finance",
+      "site": "paris",
+      "zone": "Finance"
+    },
+    {
+      "id": "paris-backoffice",
+      "site": "paris",
+      "zone": "Back-office"
+    },
+    {
+      "id": "paris-it",
+      "site": "paris",
+      "zone": "Support IT"
+    },
+    {
+      "id": "paris-direction",
+      "site": "paris",
+      "zone": "Direction"
+    },
+    {
+      "id": "paris-serveurs",
+      "site": "paris",
+      "zone": "Salle serveurs"
+    },
+    {
+      "id": "londres-marches",
+      "site": "london",
+      "zone": "Salle de marchés"
+    },
+    {
+      "id": "londres-support",
+      "site": "london",
+      "zone": "Support et conformité"
+    },
+    {
+      "id": "londres-serveurs",
+      "site": "london",
+      "zone": "Local technique"
+    },
+    {
+      "id": "stockholm-bureaux",
+      "site": "stockholm",
+      "zone": "Bureaux"
+    },
+    {
+      "id": "stockholm-technique",
+      "site": "stockholm",
+      "zone": "Baie de sauvegarde"
+    },
+    {
+      "id": "istanbul-bureaux",
+      "site": "istanbul",
+      "zone": "Bureaux"
+    },
+    {
+      "id": "istanbul-technique",
+      "site": "istanbul",
+      "zone": "Local technique"
+    }
+  ],
+  "vlans": [
+    {
+      "id": "par-v10",
+      "site": "paris",
+      "tag": 10,
+      "subnet": "10.1.10.0/23",
+      "kind": "users"
+    },
+    {
+      "id": "par-v11",
+      "site": "paris",
+      "tag": 11,
+      "subnet": "10.1.12.0/22",
+      "kind": "users"
+    },
+    {
+      "id": "par-v12",
+      "site": "paris",
+      "tag": 12,
+      "subnet": "10.1.16.0/24",
+      "kind": "users"
+    },
+    {
+      "id": "par-v20",
+      "site": "paris",
+      "tag": 20,
+      "subnet": "10.1.20.0/24",
+      "kind": "servers"
+    },
+    {
+      "id": "par-v30",
+      "site": "paris",
+      "tag": 30,
+      "subnet": "10.1.30.0/24",
+      "kind": "dmz"
+    },
+    {
+      "id": "par-v40",
+      "site": "paris",
+      "tag": 40,
+      "subnet": "10.1.40.0/24",
+      "kind": "users"
+    },
+    {
+      "id": "lon-v10",
+      "site": "london",
+      "tag": 10,
+      "subnet": "10.2.10.0/23",
+      "kind": "users"
+    },
+    {
+      "id": "lon-v11",
+      "site": "london",
+      "tag": 11,
+      "subnet": "10.2.12.0/23",
+      "kind": "users"
+    },
+    {
+      "id": "lon-v20",
+      "site": "london",
+      "tag": 20,
+      "subnet": "10.2.20.0/24",
+      "kind": "servers"
+    },
+    {
+      "id": "sto-v10",
+      "site": "stockholm",
+      "tag": 10,
+      "subnet": "10.3.10.0/23",
+      "kind": "users"
+    },
+    {
+      "id": "sto-v20",
+      "site": "stockholm",
+      "tag": 20,
+      "subnet": "10.3.20.0/24",
+      "kind": "servers"
+    },
+    {
+      "id": "ist-v10",
+      "site": "istanbul",
+      "tag": 10,
+      "subnet": "10.4.10.0/23",
+      "kind": "users"
+    },
+    {
+      "id": "ist-v20",
+      "site": "istanbul",
+      "tag": 20,
+      "subnet": "10.4.20.0/24",
+      "kind": "servers"
+    }
+  ],
+  "devices": [
+    {
+      "id": "FW-PAR",
+      "site": "paris",
+      "kind": "firewall",
+      "vlans": [
+        "par-v20",
+        "par-v30"
+      ]
+    },
+    {
+      "id": "RT-PAR",
+      "site": "paris",
+      "kind": "router",
+      "vlans": [
+        "par-v10",
+        "par-v11",
+        "par-v12",
+        "par-v20",
+        "par-v30",
+        "par-v40"
+      ]
+    },
+    {
+      "id": "VPN-PAR",
+      "site": "paris",
+      "kind": "vpnGateway",
+      "vlans": [
+        "par-v10",
+        "par-v11",
+        "par-v12",
+        "par-v20",
+        "par-v40"
+      ]
+    },
+    {
+      "id": "RT-LON",
+      "site": "london",
+      "kind": "router",
+      "vlans": [
+        "lon-v10",
+        "lon-v11",
+        "lon-v20"
+      ]
+    },
+    {
+      "id": "VPN-LON",
+      "site": "london",
+      "kind": "vpnGateway",
+      "vlans": [
+        "lon-v10",
+        "lon-v11",
+        "lon-v20"
+      ]
+    },
+    {
+      "id": "RT-STO",
+      "site": "stockholm",
+      "kind": "router",
+      "vlans": [
+        "sto-v10",
+        "sto-v20"
+      ]
+    },
+    {
+      "id": "VPN-STO",
+      "site": "stockholm",
+      "kind": "vpnGateway",
+      "vlans": [
+        "sto-v10",
+        "sto-v20"
+      ]
+    },
+    {
+      "id": "RT-IST",
+      "site": "istanbul",
+      "kind": "router",
+      "vlans": [
+        "ist-v10",
+        "ist-v20"
+      ]
+    },
+    {
+      "id": "VPN-IST",
+      "site": "istanbul",
+      "kind": "vpnGateway",
+      "vlans": [
+        "ist-v10",
+        "ist-v20"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "lan-par-rt-fw",
+      "kind": "lan",
+      "from": "RT-PAR",
+      "to": "FW-PAR"
+    },
+    {
+      "id": "lan-par-rt-vpn",
+      "kind": "lan",
+      "from": "RT-PAR",
+      "to": "VPN-PAR"
+    },
+    {
+      "id": "lan-lon-rt-vpn",
+      "kind": "lan",
+      "from": "RT-LON",
+      "to": "VPN-LON"
+    },
+    {
+      "id": "lan-sto-rt-vpn",
+      "kind": "lan",
+      "from": "RT-STO",
+      "to": "VPN-STO"
+    },
+    {
+      "id": "lan-ist-rt-vpn",
+      "kind": "lan",
+      "from": "RT-IST",
+      "to": "VPN-IST"
+    },
+    {
+      "id": "vpn-par-lon",
+      "kind": "vpn",
+      "from": "VPN-PAR",
+      "to": "VPN-LON"
+    },
+    {
+      "id": "vpn-par-sto",
+      "kind": "vpn",
+      "from": "VPN-PAR",
+      "to": "VPN-STO"
+    },
+    {
+      "id": "vpn-par-ist",
+      "kind": "vpn",
+      "from": "VPN-PAR",
+      "to": "VPN-IST"
+    }
+  ],
+  "routes": [
+    {
+      "fromVlan": "par-v10",
+      "toVlan": "par-v20",
+      "via": "RT-PAR",
+      "protocols": [
+        "SMB",
+        "HTTPS"
+      ]
+    },
+    {
+      "fromVlan": "par-v11",
+      "toVlan": "par-v20",
+      "via": "RT-PAR",
+      "protocols": [
+        "SMB",
+        "HTTPS"
+      ]
+    },
+    {
+      "fromVlan": "par-v12",
+      "toVlan": "par-v20",
+      "via": "RT-PAR",
+      "protocols": [
+        "SMB",
+        "HTTPS",
+        "RDP"
+      ]
+    },
+    {
+      "fromVlan": "par-v40",
+      "toVlan": "par-v20",
+      "via": "RT-PAR",
+      "protocols": [
+        "SMB",
+        "HTTPS"
+      ]
+    },
+    {
+      "fromVlan": "par-v12",
+      "toVlan": "par-v10",
+      "via": "RT-PAR",
+      "protocols": [
+        "RDP",
+        "WinRM"
+      ]
+    },
+    {
+      "fromVlan": "par-v12",
+      "toVlan": "par-v11",
+      "via": "RT-PAR",
+      "protocols": [
+        "RDP",
+        "WinRM"
+      ]
+    },
+    {
+      "fromVlan": "par-v10",
+      "toVlan": "par-v30",
+      "via": "RT-PAR",
+      "protocols": [
+        "HTTPS"
+      ]
+    },
+    {
+      "fromVlan": "par-v30",
+      "toVlan": "par-v20",
+      "via": "FW-PAR",
+      "protocols": [
+        "SQL"
+      ]
+    },
+    {
+      "fromVlan": "lon-v10",
+      "toVlan": "lon-v20",
+      "via": "RT-LON",
+      "protocols": [
+        "SMB",
+        "HTTPS"
+      ]
+    },
+    {
+      "fromVlan": "lon-v11",
+      "toVlan": "lon-v20",
+      "via": "RT-LON",
+      "protocols": [
+        "SMB",
+        "HTTPS"
+      ]
+    },
+    {
+      "fromVlan": "sto-v10",
+      "toVlan": "sto-v20",
+      "via": "RT-STO",
+      "protocols": [
+        "SMB",
+        "HTTPS"
+      ]
+    },
+    {
+      "fromVlan": "ist-v10",
+      "toVlan": "ist-v20",
+      "via": "RT-IST",
+      "protocols": [
+        "SMB",
+        "HTTPS"
+      ]
+    }
+  ],
+  "interSiteFlows": [
+    {
+      "fromVlan": "par-v20",
+      "toVlan": "lon-v20",
+      "link": "vpn-par-lon",
+      "protocols": [
+        "SMB",
+        "LDAP"
+      ]
+    },
+    {
+      "fromVlan": "lon-v20",
+      "toVlan": "par-v20",
+      "link": "vpn-par-lon",
+      "protocols": [
+        "SMB",
+        "LDAP"
+      ]
+    },
+    {
+      "fromVlan": "par-v20",
+      "toVlan": "sto-v20",
+      "link": "vpn-par-sto",
+      "protocols": [
+        "SMB",
+        "LDAP"
+      ]
+    },
+    {
+      "fromVlan": "sto-v20",
+      "toVlan": "par-v20",
+      "link": "vpn-par-sto",
+      "protocols": [
+        "SMB",
+        "LDAP"
+      ]
+    },
+    {
+      "fromVlan": "par-v20",
+      "toVlan": "ist-v20",
+      "link": "vpn-par-ist",
+      "protocols": [
+        "SMB",
+        "LDAP"
+      ]
+    },
+    {
+      "fromVlan": "ist-v20",
+      "toVlan": "par-v20",
+      "link": "vpn-par-ist",
+      "protocols": [
+        "SMB",
+        "LDAP"
+      ]
+    }
+  ],
+  "hostGroups": [
+    {
+      "id": "par-finance",
+      "site": "paris",
+      "vlan": "par-v10",
+      "desk": "paris-finance",
+      "count": 500,
+      "namePattern": "PC-FIN-{0:000}",
+      "startIndex": 1,
+      "edr": true
+    },
+    {
+      "id": "par-backoffice",
+      "site": "paris",
+      "vlan": "par-v11",
+      "desk": "paris-backoffice",
+      "count": 800,
+      "namePattern": "PC-BO-{0:000}",
+      "startIndex": 1,
+      "edr": true
+    },
+    {
+      "id": "par-it",
+      "site": "paris",
+      "vlan": "par-v12",
+      "desk": "paris-it",
+      "count": 220,
+      "namePattern": "PC-IT-{0:000}",
+      "startIndex": 1,
+      "edr": true,
+      "itStaff": true
+    },
+    {
+      "id": "par-direction",
+      "site": "paris",
+      "vlan": "par-v40",
+      "desk": "paris-direction",
+      "count": 80,
+      "namePattern": "PC-DIR-{0:000}",
+      "startIndex": 1,
+      "edr": true
+    },
+    {
+      "id": "lon-marches",
+      "site": "london",
+      "vlan": "lon-v10",
+      "desk": "londres-marches",
+      "count": 450,
+      "namePattern": "PC-TRD-{0:000}",
+      "startIndex": 1,
+      "edr": true
+    },
+    {
+      "id": "lon-support",
+      "site": "london",
+      "vlan": "lon-v11",
+      "desk": "londres-support",
+      "count": 300,
+      "namePattern": "PC-LSP-{0:000}",
+      "startIndex": 1,
+      "edr": true
+    },
+    {
+      "id": "sto-bureaux",
+      "site": "stockholm",
+      "vlan": "sto-v10",
+      "desk": "stockholm-bureaux",
+      "count": 300,
+      "namePattern": "PC-STO-{0:000}",
+      "startIndex": 1
+    },
+    {
+      "id": "ist-bureaux",
+      "site": "istanbul",
+      "vlan": "ist-v10",
+      "desk": "istanbul-bureaux",
+      "count": 450,
+      "namePattern": "PC-IST-{0:000}",
+      "startIndex": 1
+    }
+  ],
+  "hosts": [
+    {
+      "id": "srv-dc-01",
+      "site": "paris",
+      "vlan": "par-v20",
+      "desk": "paris-serveurs",
+      "role": "domainController"
+    },
+    {
+      "id": "srv-db-01",
+      "site": "paris",
+      "vlan": "par-v20",
+      "desk": "paris-serveurs",
+      "role": "server"
+    },
+    {
+      "id": "srv-bak-01",
+      "site": "paris",
+      "vlan": "par-v20",
+      "desk": "paris-serveurs",
+      "role": "backup"
+    },
+    {
+      "id": "srv-aria-01",
+      "site": "paris",
+      "vlan": "par-v20",
+      "desk": "paris-serveurs",
+      "role": "aiAgent"
+    },
+    {
+      "id": "srv-file-01",
+      "site": "paris",
+      "vlan": "par-v20",
+      "desk": "paris-serveurs",
+      "role": "server"
+    },
+    {
+      "id": "srv-web-01",
+      "site": "paris",
+      "vlan": "par-v30",
+      "desk": "paris-serveurs",
+      "role": "server"
+    },
+    {
+      "id": "srv-lon-dc-01",
+      "site": "london",
+      "vlan": "lon-v20",
+      "desk": "londres-serveurs",
+      "role": "domainController"
+    },
+    {
+      "id": "srv-lon-trade-01",
+      "site": "london",
+      "vlan": "lon-v20",
+      "desk": "londres-serveurs",
+      "role": "server"
+    },
+    {
+      "id": "srv-lon-file-01",
+      "site": "london",
+      "vlan": "lon-v20",
+      "desk": "londres-serveurs",
+      "role": "server"
+    },
+    {
+      "id": "srv-sto-dc-01",
+      "site": "stockholm",
+      "vlan": "sto-v20",
+      "desk": "stockholm-technique",
+      "role": "domainController"
+    },
+    {
+      "id": "nas-sto-01",
+      "site": "stockholm",
+      "vlan": "sto-v20",
+      "desk": "stockholm-technique",
+      "role": "backup"
+    },
+    {
+      "id": "srv-ist-dc-01",
+      "site": "istanbul",
+      "vlan": "ist-v20",
+      "desk": "istanbul-technique",
+      "role": "domainController"
+    },
+    {
+      "id": "srv-ist-file-01",
+      "site": "istanbul",
+      "vlan": "ist-v20",
+      "desk": "istanbul-technique",
+      "role": "server"
+    }
+  ],
+  "accounts": [
+    {
+      "id": "adm-domain",
+      "kind": "admin",
+      "privilege": "domain",
+      "hosts": [
+        "srv-dc-01",
+        "srv-lon-dc-01"
+      ]
+    },
+    {
+      "id": "adm-it",
+      "kind": "admin",
+      "privilege": "elevated",
+      "hosts": [
+        "srv-file-01",
+        "srv-db-01"
+      ]
+    },
+    {
+      "id": "svc-aria",
+      "kind": "service",
+      "privilege": "elevated",
+      "hosts": [
+        "srv-aria-01",
+        "srv-dc-01"
+      ]
+    },
+    {
+      "id": "svc-backup",
+      "kind": "service",
+      "privilege": "elevated",
+      "hosts": [
+        "srv-bak-01",
+        "srv-db-01",
+        "srv-file-01"
+      ]
+    },
+    {
+      "id": "svc-trading",
+      "kind": "service",
+      "privilege": "standard",
+      "hosts": [
+        "srv-lon-trade-01"
+      ]
+    }
+  ],
+  "backups": [
+    {
+      "id": "bak-paris",
+      "kind": "online",
+      "host": "srv-bak-01",
+      "covers": [
+        "srv-dc-01",
+        "srv-db-01",
+        "srv-file-01",
+        "srv-aria-01"
+      ]
+    },
+    {
+      "id": "bak-stockholm",
+      "kind": "online",
+      "host": "nas-sto-01",
+      "covers": [
+        "srv-sto-dc-01"
+      ]
+    }
+  ]
+}
