@@ -15,8 +15,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  unity-license:
-    name: Unity license available
+  unity-account:
+    name: Unity account available
     if: github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     outputs:
@@ -24,20 +24,20 @@ jobs:
     steps:
       - id: check
         env:
-          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          HAS_ACCOUNT: ${{ secrets.UNITY_EMAIL != '' && secrets.UNITY_PASSWORD != '' }}
           IS_FORK: ${{ github.event.pull_request.head.repo.full_name != github.repository }}
         run: |
-          if [ -n "$UNITY_LICENSE" ] && [ "$IS_FORK" = "false" ]; then
+          if [ "$HAS_ACCOUNT" = "true" ] && [ "$IS_FORK" = "false" ]; then
             echo "available=true" >> "$GITHUB_OUTPUT"
           else
             echo "available=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::Unity tests skipped: UNITY_LICENSE secret missing, or PR coming from a fork."
+            echo "::notice::Unity tests skipped: UNITY_EMAIL or UNITY_PASSWORD secret missing, or PR coming from a fork."
           fi
 
   unity-tests:
     name: Unity tests
-    needs: unity-license
-    if: needs.unity-license.outputs.available == 'true'
+    needs: unity-account
+    if: needs.unity-account.outputs.available == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
@@ -56,9 +56,8 @@ jobs:
             Library-
 
       # unityVersion: auto reads ProjectSettings/ProjectVersion.txt (Unity 6.3 LTS).
-      # No UNITY_LICENSE here: the action would load the file, and Unity rejects a Personal
-      # .ulf. Without it, the action activates with the account.
-      # cliVersion is pinned because the CLI it downloads receives the password.
+      # The action activates with the account: no licence file. cliVersion is pinned because
+      # the CLI it downloads receives the password.
       - uses: game-ci/unity-test-runner@bc6f9fd0366fedf9f18b938c5e7a8e9d9714269a # v4.4.1
         id: tests
         env:
