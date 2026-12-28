@@ -32,3 +32,18 @@
     height: 40px; margin: 0; padding: 0 16px; border-width: 1px; border-radius: 6px; }
 .banner__pause .pictogram { width: 12px; height: 14px; margin-right: 10px; }
 .banner__pause-text { font-size: 16px; -unity-font-style: bold; }
+
+.screen-bar { flex-direction: row; flex-shrink: 0; height: 52px; padding: 0 12px; border-bottom-width: 1px; }
+.screen-tab { flex-direction: row; align-items: center; margin: 0 8px 0 0; padding: 0 22px;
+    background-color: transparent; border-width: 0; border-bottom-width: 3px; border-radius: 0; }
+.screen-tab Label { margin: 0; padding: 0; }
+.screen-tab .screen-tab__key { width: 24px; height: 24px; margin-right: 12px; border-radius: 4px; font-size: 14px;
+    -unity-font-style: bold; -unity-text-align: middle-center; }
+.screen-tab__name { font-size: 18px; }
+.screen-tab__lock { width: 13px; height: 15px; margin-left: 12px; }
+.screen-tab--locked { opacity: 0.45; }
+
+.shell-content { flex-grow: 1; align-items: center; justify-content: center; }
+.shell-note { font-size: 18px; opacity: 0.7; }
+.shell-notice { position: absolute; top: 16px; padding: 12px 20px; border-width: 1px; border-radius: 8px;
+    font-size: 16px; }

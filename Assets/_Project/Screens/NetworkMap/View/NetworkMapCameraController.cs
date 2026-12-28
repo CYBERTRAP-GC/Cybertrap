@@ -22,6 +22,7 @@ namespace Cybertrap.Screens.NetworkMap.View
         private ViewState _view;
         private float _aspect;
         private DetailLevel _level;
+        private bool _isDragging;
 
         public event Action<DetailLevel> LevelChanged;
 
@@ -114,16 +115,37 @@ namespace Cybertrap.Screens.NetworkMap.View
                 return;
             }
 
+            // Outside the camera's part of the window, the pointer belongs to the shared interface.
+            Vector2 position = mouse.position.ReadValue();
+            bool isOnMap = _camera.pixelRect.Contains(position);
+            if (isOnMap)
+            {
+                ReadWheel(mouse, position);
+            }
+
+            ReadDrag(mouse, isOnMap);
+        }
+
+        private void ReadWheel(Mouse mouse, Vector2 position)
+        {
             float scroll = mouse.scroll.ReadValue().y;
             if (scroll != 0f)
             {
-                Vector3 anchor = _camera.ScreenToWorldPoint(mouse.position.ReadValue());
+                Vector3 anchor = _camera.ScreenToWorldPoint(position);
                 float factor = scroll > 0f ? _style.ZoomStep : 1f / _style.ZoomStep;
                 _view = _viewport.Zoom(_view, factor, anchor.x, anchor.y);
             }
+        }
 
-            // The right button stays free for the context menu of the GDD (part 5).
-            if (mouse.leftButton.isPressed || mouse.middleButton.isPressed)
+        // The right button stays free for the context menu of the GDD (part 5).
+        private void ReadDrag(Mouse mouse, bool isOnMap)
+        {
+            if (mouse.leftButton.wasPressedThisFrame || mouse.middleButton.wasPressedThisFrame)
+            {
+                _isDragging = isOnMap;
+            }
+
+            if (_isDragging && (mouse.leftButton.isPressed || mouse.middleButton.isPressed))
             {
                 Vector2 delta = mouse.delta.ReadValue();
                 float unitsPerPixel = 2f * _view.HalfHeight / _camera.pixelHeight;

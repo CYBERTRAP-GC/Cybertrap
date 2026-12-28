@@ -9,5 +9,6 @@ namespace Cybertrap.UI.Shell
         ArrowDown,
         Pause,
         Play,
+        Lock,
     }
 }

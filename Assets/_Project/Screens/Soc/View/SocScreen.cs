@@ -4,6 +4,7 @@ using Cybertrap.Core.Alerts;
 using Cybertrap.Core.Events;
 using Cybertrap.Screens.Soc.Feed;
 using Cybertrap.Screens.Soc.Labels;
+using Cybertrap.UI.Shell;
 using Cybertrap.UI.Theme;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -13,11 +14,14 @@ namespace Cybertrap.Screens.Soc.View
     /// <summary>
     /// The SOC screen (US25), built with UI Toolkit (ADR 0002, D3): the alert feed, the place of the
     /// logs (T067) and a short host sheet. The screen does not load anything: whoever opens it gives
-    /// what it reads and the palette state.
+    /// what it reads and the palette state. Hidden, it stops displaying its elements: disabling the
+    /// document would throw them away.
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
-    public sealed class SocScreen : MonoBehaviour
+    public sealed class SocScreen : MonoBehaviour, IShellScreen
     {
+        private const float PercentPerUnit = 100f;
+
         [Tooltip("The layout and fixed tints of the screen, from the theme folder.")]
         [SerializeField] private StyleSheet _styleSheet;
 
@@ -25,14 +29,21 @@ namespace Cybertrap.Screens.Soc.View
         private AlertFeedPanel _feed;
         private HostSheetPanel _sheet;
         private VerdictBar _verdicts;
+        private VisualElement _screen;
         private IAlertFeed _alerts;
         private int _shownRevision;
         private bool _isOutdated;
+
+        // No field to type in yet.
+        public bool CapturesKeyboard => false;
 
         public void Show(SocContext context, PaletteSet palette)
         {
             VisualElement root = GetComponent<UIDocument>().rootVisualElement;
             root.styleSheets.Add(_styleSheet);
+            // The panel covers the whole window: only the screen itself may take the pointer.
+            root.style.flexGrow = 1;
+            root.pickingMode = PickingMode.Ignore;
             var view = new AlertFeedView(context.Alerts, context.Catalog);
             _sheet = new HostSheetPanel(context, view, palette);
             _verdicts = new VerdictBar(context, view);
@@ -40,15 +51,27 @@ namespace Cybertrap.Screens.Soc.View
             _feed = new AlertFeedPanel(context, view, palette, RefreshSelection);
             _alerts = context.Alerts;
 
-            VisualElement screen = SocElements.Box("soc-screen");
-            screen.style.backgroundColor = palette.Night;
-            screen.Add(_feed.Root);
-            screen.Add(NewLogsPlaceholder(context, palette));
-            screen.Add(_sheet.Root);
-            root.Add(screen);
+            _screen = SocElements.Box("soc-screen");
+            _screen.style.backgroundColor = palette.Night;
+            _screen.Add(_feed.Root);
+            _screen.Add(NewLogsPlaceholder(context, palette));
+            _screen.Add(_sheet.Root);
+            root.Add(_screen);
 
             _subscriptions.Add(context.Events.Subscribe<HostStateChanged>(_ => _isOutdated = true));
             _isOutdated = true;
+        }
+
+        public void OnShow(float coveredTop)
+        {
+            _screen.StretchToParentSize();
+            _screen.style.top = Length.Percent(coveredTop * PercentPerUnit);
+            _screen.style.display = DisplayStyle.Flex;
+        }
+
+        public void OnHide()
+        {
+            _screen.style.display = DisplayStyle.None;
         }
 
         // One redraw per frame, however many events the steps of the frame delivered.

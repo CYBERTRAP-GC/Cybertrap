@@ -74,3 +74,9 @@ act.2,Détection
 act.3,Crise déclarée
 act.4,Confinement
 act.5,Remédiation et sortie de crise
+screen.floors,Plateaux 3D
+screen.network,Réseau
+screen.soc,SOC
+screen.crisis_cell,Cellule de crise
+screen.crisis_cell.locked,La cellule de crise ouvrira à la demande de rançon.
+screen.empty,Cet écran n'est pas encore construit.

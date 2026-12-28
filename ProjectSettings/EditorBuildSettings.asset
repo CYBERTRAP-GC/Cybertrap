@@ -15,6 +15,15 @@ EditorBuildSettings:
     path: Assets/_Project/Screens/Floors3D/OfficeMapPrototype.unity
     guid: 2b2dff30e2748784ab9571e206697184
   - enabled: 1
+    path: Assets/_Project/Screens/NetworkMap/Screen_Network.unity
+    guid: dfb691d1563d0224db8d392dca331e21
+  - enabled: 1
+    path: Assets/_Project/Screens/Soc/Screen_Soc.unity
+    guid: 8b44e910a79f8f141b6087184d869c8b
+  - enabled: 1
+    path: Assets/_Project/Screens/CrisisCell/Screen_CrisisCell.unity
+    guid: d34b60d80d247b848944ddee518455c8
+  - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
   m_configObjects:

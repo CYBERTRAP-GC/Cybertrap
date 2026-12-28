@@ -15,19 +15,26 @@ namespace Cybertrap.Screens.NetworkMap.View
     {
         private readonly Text _level;
         private readonly TextTable _texts;
+        private readonly RectTransform _area;
 
         public NetworkMapHud(Transform parent, TextTable texts, NetworkMapSizes sizes, MapColors colors, Font font)
         {
             _texts = texts;
-            Transform canvas = NewCanvas(parent, sizes);
-            _level = NewLabel(canvas, font, sizes, colors, TextAnchor.UpperLeft, Vector2.up);
-            Text help = NewLabel(canvas, font, sizes, colors, TextAnchor.LowerLeft, Vector2.zero);
+            _area = NewArea(NewCanvas(parent, sizes));
+            _level = NewLabel(_area, font, sizes, colors, TextAnchor.UpperLeft, Vector2.up);
+            Text help = NewLabel(_area, font, sizes, colors, TextAnchor.LowerLeft, Vector2.zero);
             help.text = texts.Get(NetworkMapTextKeys.Help);
         }
 
         public void Show(DetailLevel level)
         {
             _level.text = _texts.Get(KeyOf(level));
+        }
+
+        /// <param name="coveredTop">Share of the window height, from the top, that the labels leave free.</param>
+        public void Fit(float coveredTop)
+        {
+            _area.anchorMax = new Vector2(1f, 1f - coveredTop);
         }
 
         private static string KeyOf(DetailLevel level)
@@ -52,6 +59,18 @@ namespace Cybertrap.Screens.NetworkMap.View
             scaler.referenceResolution = sizes.HudReferenceResolution;
             scaler.matchWidthOrHeight = sizes.HudMatchWidthOrHeight;
             return item.transform;
+        }
+
+        // The part of the canvas the labels are placed in: all of it until Fit says otherwise.
+        private static RectTransform NewArea(Transform canvas)
+        {
+            var area = new GameObject("Area").AddComponent<RectTransform>();
+            area.SetParent(canvas, false);
+            area.anchorMin = Vector2.zero;
+            area.anchorMax = Vector2.one;
+            area.offsetMin = Vector2.zero;
+            area.offsetMax = Vector2.zero;
+            return area;
         }
 
         // The corner is both the anchor and the pivot, so the label grows away from the screen edge.

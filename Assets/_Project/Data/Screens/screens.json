@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "screens": [
+    {
+      "id": "floors",
+      "scene": "OfficeMapPrototype",
+      "key": 1,
+      "roles": ["SystemsAdmin"],
+      "unlockAct": 1,
+      "textKey": "screen.floors"
+    },
+    {
+      "id": "network",
+      "scene": "Screen_Network",
+      "key": 2,
+      "roles": ["NetworkAdmin"],
+      "unlockAct": 1,
+      "textKey": "screen.network"
+    },
+    {
+      "id": "soc",
+      "scene": "Screen_Soc",
+      "key": 3,
+      "roles": ["SocAnalyst"],
+      "unlockAct": 1,
+      "textKey": "screen.soc"
+    },
+    {
+      "id": "crisis_cell",
+      "scene": "Screen_CrisisCell",
+      "key": 4,
+      "roles": ["CrisisLead", "CommunicationLead"],
+      "unlockAct": 3,
+      "textKey": "screen.crisis_cell",
+      "lockedTextKey": "screen.crisis_cell.locked"
+    }
+  ]
+}

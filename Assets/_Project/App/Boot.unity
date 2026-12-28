@@ -219,6 +219,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Cybertrap.App::Cybertrap.App.ShellBoot
   _textFile: {fileID: 4900000, guid: da0db46958c4167acc53c212d6bbeb64, type: 3}
   _clockFile: {fileID: 4900000, guid: 21268ac9b7a312b488c341e2a2e82dfa, type: 3}
+  _screenFile: {fileID: 4900000, guid: 69d3d31ae4485ac44aace025418ff9ca, type: 3}
+  _itModelFile: {fileID: 4900000, guid: 1d6b8966ea2c22a4009a815f50443cb2, type: 3}
+  _alertFile: {fileID: 4900000, guid: eab782aa93b876949bfaf1b71fae0865, type: 3}
+  _alertScriptFile: {fileID: 4900000, guid: 9a4e84cd46c620c4e8edcc64245a0041, type: 3}
   _theme: {fileID: 11400000, guid: b5de2079f4fca0d47be3a24899e8ff29, type: 2}
   _shell: {fileID: 136171748}
   _backgroundCamera: {fileID: 2049706762}

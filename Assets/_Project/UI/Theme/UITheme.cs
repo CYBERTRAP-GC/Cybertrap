@@ -19,6 +19,9 @@ namespace Cybertrap.UI.Theme
         [SerializeField] private NetworkMapSizes _networkMapSizes = new NetworkMapSizes();
         [SerializeField] private NetworkMapCameraStyle _networkMapCamera = new NetworkMapCameraStyle();
 
+        [Header("Shared interface")]
+        [SerializeField] private ShellStyle _shell = new ShellStyle();
+
         /// <summary>Normal working day (Crisis01 = 0).</summary>
         public PaletteSet Day => _day;
 
@@ -35,5 +38,8 @@ namespace Cybertrap.UI.Theme
 
         /// <summary>Zoom and pan settings of the Network screen.</summary>
         public NetworkMapCameraStyle NetworkMapCamera => _networkMapCamera;
+
+        /// <summary>Banner and screen bar settings.</summary>
+        public ShellStyle Shell => _shell;
     }
 }

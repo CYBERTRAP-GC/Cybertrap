@@ -15,6 +15,7 @@ namespace Cybertrap.UI.Shell
         public const string Pause = "banner.pause";
         public const string Resume = "banner.resume";
         public const string DecimalSeparator = "format.decimal_separator";
+        public const string EmptyScreen = "screen.empty";
 
         private const string ActNamePrefix = "act.";
 
