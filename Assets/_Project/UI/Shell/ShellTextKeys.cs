@@ -16,6 +16,10 @@ namespace Cybertrap.UI.Shell
         public const string Resume = "banner.resume";
         public const string DecimalSeparator = "format.decimal_separator";
         public const string EmptyScreen = "screen.empty";
+        public const string GameSaved = "save.done";
+        public const string GameNotSaved = "save.failed";
+        public const string GameLoaded = "load.done";
+        public const string GameNotLoaded = "load.failed";
 
         private const string ActNamePrefix = "act.";
 

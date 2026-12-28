@@ -6,6 +6,7 @@
         "Cybertrap.Content",
         "Cybertrap.UI",
         "Cybertrap.Simulation",
+        "Cybertrap.Session",
         "Cybertrap.Screens.NetworkMap",
         "Cybertrap.Screens.Soc",
         "Unity.InputSystem"

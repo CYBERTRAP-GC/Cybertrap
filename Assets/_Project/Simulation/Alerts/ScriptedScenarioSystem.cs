@@ -30,6 +30,21 @@ namespace Cybertrap.Simulation.Alerts
             _stepsPerGameSecond = stepsPerGameSecond;
         }
 
+        public ScriptedScenarioState Capture()
+        {
+            return new ScriptedScenarioState { NextCue = _next };
+        }
+
+        public void Restore(ScriptedScenarioState state)
+        {
+            if (state == null || state.NextCue < 0 || state.NextCue > _script.Cues.Count)
+            {
+                throw new ArgumentException("the saved place in the script is outside it", nameof(state));
+            }
+
+            _next = state.NextCue;
+        }
+
         public void Step(in StepContext context)
         {
             while (_next < _script.Cues.Count

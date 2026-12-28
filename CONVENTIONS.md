@@ -44,7 +44,7 @@ Assets produced by the team go in `Assets/_Art/<type>/`, third-party packs in `A
 Each module folder holds one `.asmdef` named after its assembly (`Assets/_Project/Core/Cybertrap.Core.asmdef`). Copy an existing one to start a new module, then:
 
 - `rootNamespace` is the assembly name, `autoReferenced` is `false`.
-- `noEngineReferences` is `true` for `Core`, `Simulation`, `Scenario`, `Economy` and `Content`. `Content` reads JSON with `Newtonsoft.Json.dll` (`overrideReferences` and `precompiledReferences`), only there.
+- `noEngineReferences` is `true` for `Core`, `Simulation`, `Scenario`, `Economy`, `Content` and `Session`. `Content` reads JSON with `Newtonsoft.Json.dll` (`overrideReferences` and `precompiledReferences`), only there.
 - A module references only what the table allows. Screens reference `Core` and `UI` only.
 
 | Assembly | May reference |

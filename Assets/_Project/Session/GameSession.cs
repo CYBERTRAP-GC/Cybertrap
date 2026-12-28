@@ -1,0 +1,123 @@
+using System;
+using Cybertrap.Content.Saves;
+using Cybertrap.Core.Alerts;
+using Cybertrap.Core.Clock;
+using Cybertrap.Core.Commands;
+using Cybertrap.Core.Events;
+using Cybertrap.Core.Loop;
+using Cybertrap.Core.Model;
+using Cybertrap.Core.Randomness;
+using Cybertrap.Core.State;
+using Cybertrap.Simulation.Alerts;
+using Cybertrap.Simulation.Hosts;
+
+namespace Cybertrap.Session
+{
+    /// <summary>
+    /// A game running on this machine: the parts of the simulation wired on one clock and one seed,
+    /// driven by frames, saved and loaded as a whole. Screens read it and send it commands.
+    /// </summary>
+    public sealed class GameSession : IDisposable
+    {
+        private readonly EventBus _events = new EventBus();
+        private readonly SimulationLoop _loop;
+        private readonly GameState _state;
+        private readonly HostTable _hosts;
+        private readonly AlertDesk _desk;
+        private readonly HostSuspicion _suspicion;
+        private readonly HostStateAlerts _hostStateAlerts;
+
+        public GameSession(SessionSetup setup)
+        {
+            if (setup == null)
+            {
+                throw new ArgumentNullException(nameof(setup));
+            }
+
+            Model = setup.Model;
+            Catalog = setup.Catalog;
+            Clock = new GameClock(setup.Clock);
+            Commands = new CommandBus(() => Clock.StepCount);
+            var random = new SimRandom(setup.Seed);
+            _loop = new SimulationLoop(Clock, Commands, _events, random);
+            _hosts = new HostTable(setup.Model.Hosts.Count);
+            _desk = new AlertDesk(setup.Catalog, setup.Model.Hosts.Count, _events);
+            var automaton = new HostAutomaton(_hosts, _events);
+            _suspicion = new HostSuspicion(_desk, _events, automaton, _hosts);
+            _hostStateAlerts = new HostStateAlerts(_events, setup.Script.AlertByHostState, _desk);
+            var scenario = new ScriptedScenarioSystem(setup.Script, setup.Clock.StepsPerGameSecond, _desk, automaton);
+            ClockCommands.Register(Commands, Clock, setup.TeamMode);
+            AlertCommands.Register(Commands, _desk, _suspicion);
+            _loop.AddSystem(SimulationPhase.ScenarioTriggers, scenario);
+            _state = new GameState(Clock, random, Commands, _events);
+            AddStateParts(scenario);
+        }
+
+        public ItModel Model { get; }
+
+        public AlertCatalog Catalog { get; }
+
+        public GameClock Clock { get; }
+
+        /// <summary>The only way to change the game.</summary>
+        public CommandBus Commands { get; }
+
+        public IEventStream Events => _events;
+
+        public IHostStates Hosts => _hosts;
+
+        public IAlertFeed Alerts => _desk;
+
+        /// <summary>One frame: the waiting commands, then the steps that are due. Returns how many ran.</summary>
+        public int RunFrame(double realSeconds)
+        {
+            return _loop.RunFrame(realSeconds);
+        }
+
+        /// <summary>The whole game as text. The commands still waiting are run first, so none is lost.</summary>
+        public string Save()
+        {
+            _loop.RunFrame(0);
+            return GameSnapshotJson.Write(_state.Capture());
+        }
+
+        /// <summary>Puts a saved game in place of this one. A text that does not fit changes nothing.</summary>
+        public bool TryLoad(string save, out string error)
+        {
+            if (!GameSnapshotJson.TryRead(save, _state.Parts, out GameSnapshot snapshot, out error))
+            {
+                return false;
+            }
+
+            _loop.RunFrame(0);
+            GameSnapshot before = _state.Capture();
+            try
+            {
+                _state.Restore(snapshot);
+                return true;
+            }
+            catch (ArgumentException exception)
+            {
+                _state.Restore(before);
+                error = exception.Message;
+                return false;
+            }
+        }
+
+        public void Dispose()
+        {
+            _hostStateAlerts.Dispose();
+            _suspicion.Dispose();
+        }
+
+        private void AddStateParts(ScriptedScenarioSystem scenario)
+        {
+            _state.Add(StatePart.Of<HostTableState>(SessionStateKeys.Hosts, _hosts.Capture, _hosts.Restore));
+            _state.Add(StatePart.Of<AlertDeskState>(SessionStateKeys.Alerts, _desk.Capture, _desk.Restore));
+            _state.Add(StatePart.Of<HostSuspicionState>(
+                SessionStateKeys.Suspicion, _suspicion.Capture, _suspicion.Restore));
+            _state.Add(StatePart.Of<ScriptedScenarioState>(
+                SessionStateKeys.Scenario, scenario.Capture, scenario.Restore));
+        }
+    }
+}

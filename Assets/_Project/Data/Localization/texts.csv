@@ -80,3 +80,7 @@ screen.soc,SOC
 screen.crisis_cell,Cellule de crise
 screen.crisis_cell.locked,La cellule de crise ouvrira à la demande de rançon.
 screen.empty,Cet écran n'est pas encore construit.
+save.done,Partie sauvegardée
+save.failed,La partie n'a pas pu être sauvegardée
+load.done,Partie rechargée
+load.failed,La sauvegarde n'a pas pu être rechargée

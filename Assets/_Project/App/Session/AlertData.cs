@@ -1,7 +1,9 @@
 using Cybertrap.Content.Alerts;
 using Cybertrap.Content.Schema;
 using Cybertrap.Core.Alerts;
+using Cybertrap.Core.Clock;
 using Cybertrap.Core.Model;
+using Cybertrap.Session;
 using UnityEngine;
 
 namespace Cybertrap.App.Session
@@ -21,6 +23,19 @@ namespace Cybertrap.App.Session
         public AlertCatalog Catalog { get; }
 
         public AlertScript Script { get; }
+
+        public SessionSetup NewSetup(ClockSettings clock, ulong seed, bool teamMode)
+        {
+            return new SessionSetup
+            {
+                Model = Model,
+                Catalog = Catalog,
+                Script = Script,
+                Clock = clock,
+                Seed = seed,
+                TeamMode = teamMode,
+            };
+        }
 
         /// <returns>Null when a file has errors; they are then in the console.</returns>
         public static AlertData Load(

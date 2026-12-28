@@ -42,7 +42,8 @@ namespace Cybertrap.Tests.EditMode.Architecture
 
         private static readonly string[] EngineFreeModules =
         {
-            CoreModule, "Cybertrap.Simulation", "Cybertrap.Scenario", "Cybertrap.Economy", ContentModule
+            CoreModule, "Cybertrap.Simulation", "Cybertrap.Scenario", "Cybertrap.Economy", ContentModule,
+            "Cybertrap.Session"
         };
 
         private static IReadOnlyList<AsmdefInfo> Modules()

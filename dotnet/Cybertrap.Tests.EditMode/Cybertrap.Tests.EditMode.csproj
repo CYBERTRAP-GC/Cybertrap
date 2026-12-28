@@ -17,6 +17,7 @@
   <ItemGroup>
     <ProjectReference Include="../Cybertrap.Content/Cybertrap.Content.csproj" />
     <ProjectReference Include="../Cybertrap.Core/Cybertrap.Core.csproj" />
+    <ProjectReference Include="../Cybertrap.Session/Cybertrap.Session.csproj" />
     <ProjectReference Include="../Cybertrap.Simulation/Cybertrap.Simulation.csproj" />
   </ItemGroup>
   <ItemGroup>

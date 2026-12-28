@@ -34,6 +34,29 @@ namespace Cybertrap.Core.Commands
         /// <summary>Every command that ran, in order. This is what a save, a replay and the debrief read.</summary>
         public IReadOnlyList<CommandRecord> Journal => _journal;
 
+        /// <summary>The number the next accepted command gets.</summary>
+        public long NextSequence => _nextSequence;
+
+        /// <summary>Takes back the journal of a snapshot. The commands still queued belong to the game left behind.</summary>
+        public void Restore(IReadOnlyList<CommandRecord> journal, long nextSequence)
+        {
+            if (journal == null)
+            {
+                throw new ArgumentNullException(nameof(journal));
+            }
+
+            long last = journal.Count > 0 ? journal[journal.Count - 1].Sequence : 0;
+            if (nextSequence <= last)
+            {
+                throw new ArgumentException("the next number must come after the journal", nameof(nextSequence));
+            }
+
+            _pending.Clear();
+            _journal.Clear();
+            _journal.AddRange(journal);
+            _nextSequence = nextSequence;
+        }
+
         /// <summary>Declares a kind of command: how to rebuild it from its arguments, and what running it does.</summary>
         public void Register<T>(string typeId, Func<CommandArguments, T> factory, Action<T> handler) where T : class, ICommand
         {
