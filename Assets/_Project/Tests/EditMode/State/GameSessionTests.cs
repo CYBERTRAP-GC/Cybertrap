@@ -1,8 +1,5 @@
 using System.Linq;
 using System.Text;
-using Cybertrap.Content.Alerts;
-using Cybertrap.Content.Balance;
-using Cybertrap.Content.Schema;
 using Cybertrap.Core.Alerts;
 using Cybertrap.Core.Commands;
 using Cybertrap.Core.Market;
@@ -29,25 +26,7 @@ namespace Cybertrap.Tests.EditMode.State
 
         private static GameSession NewSession(ulong seed = Seed)
         {
-            ItModel model = ItModelLoader.Load(DataFiles.Read(DataFiles.ItModelPath)).Model;
-            AlertCatalog catalog = AlertCatalogCsvReader.Read(DataFiles.Read(DataFiles.PrototypeAlertsPath)).Value;
-            var clock = ClockBalanceLoader.Load(
-                new BalanceSource("clock.json", DataFiles.Read("_Project/Data/Balance/clock.json")));
-            var propagation = PropagationBalanceLoader.Load(new BalanceSource(
-                "propagation.json", DataFiles.Read("_Project/Data/Balance/propagation.json")));
-            var economy = EconomyBalanceLoader.Load(
-                new BalanceSource("economy.json", DataFiles.Read("_Project/Data/Balance/economy.json")));
-            return new GameSession(new SessionSetup
-            {
-                Model = model,
-                Catalog = catalog,
-                Script = AlertScriptLoader.Load(
-                    DataFiles.Read(DataFiles.PrototypeAlertScriptPath), catalog, model).Value,
-                Clock = clock.Settings,
-                Propagation = propagation.Settings,
-                Economy = economy.Settings,
-                Seed = seed,
-            });
+            return RealGame.NewSession(seed);
         }
 
         private static void Run(GameSession session, int frames)

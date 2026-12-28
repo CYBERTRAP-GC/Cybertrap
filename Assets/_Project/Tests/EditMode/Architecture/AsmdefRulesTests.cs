@@ -39,6 +39,11 @@ namespace Cybertrap.Tests.EditMode.Architecture
             {
                 CoreModule, "Cybertrap.Simulation", "Cybertrap.Scenario", "Cybertrap.Economy", "Cybertrap.Content"
             },
+            ["Cybertrap.Multiplayer"] = new[]
+            {
+                CoreModule, "Cybertrap.Simulation", "Cybertrap.Scenario", "Cybertrap.Economy", "Cybertrap.Content",
+                "Cybertrap.Session"
+            },
         };
 
         private static readonly string[] EngineFreeModules =

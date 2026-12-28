@@ -1,0 +1,19 @@
+{
+    "name": "Cybertrap.Multiplayer",
+    "rootNamespace": "Cybertrap.Multiplayer",
+    "references": [
+        "Cybertrap.Core",
+        "Cybertrap.Session",
+        "Unity.Netcode.Runtime",
+        "Unity.Collections"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
