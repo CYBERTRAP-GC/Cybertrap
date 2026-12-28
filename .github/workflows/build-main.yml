@@ -15,27 +15,27 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  unity-license:
-    name: Unity license available
+  unity-account:
+    name: Unity account available
     runs-on: ubuntu-latest
     outputs:
       available: ${{ steps.check.outputs.available }}
     steps:
       - id: check
         env:
-          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          HAS_ACCOUNT: ${{ secrets.UNITY_EMAIL != '' && secrets.UNITY_PASSWORD != '' }}
         run: |
-          if [ -n "$UNITY_LICENSE" ]; then
+          if [ "$HAS_ACCOUNT" = "true" ]; then
             echo "available=true" >> "$GITHUB_OUTPUT"
           else
             echo "available=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::Build skipped: UNITY_LICENSE secret missing."
+            echo "::notice::Build skipped: UNITY_EMAIL or UNITY_PASSWORD secret missing."
           fi
 
   build:
     name: Build ${{ matrix.targetPlatform }}
-    needs: unity-license
-    if: needs.unity-license.outputs.available == 'true'
+    needs: unity-account
+    if: needs.unity-account.outputs.available == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
@@ -56,17 +56,17 @@ jobs:
           restore-keys: |
             Library-${{ matrix.targetPlatform }}-
 
-      - uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00 # v4.8.2
+      # The action activates with the account: no licence file. cliVersion is pinned because
+      # the CLI it downloads receives the password.
+      - uses: game-ci/unity-builder@0f5bb589bc44895b88a5ce023182e4271420cf54 # v6.0.1
         env:
-          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         with:
+          cliVersion: v0.1.85
           unityVersion: auto
           targetPlatform: ${{ matrix.targetPlatform }}
           buildName: Cybertrap
-          # The default is 3, and Unity 6000.3.30f1 has no image of that version.
-          containerRegistryImageVersion: 4
 
       - uses: actions/upload-artifact@v4
         with:
