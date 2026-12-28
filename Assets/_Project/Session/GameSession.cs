@@ -5,9 +5,11 @@ using Cybertrap.Core.Clock;
 using Cybertrap.Core.Commands;
 using Cybertrap.Core.Events;
 using Cybertrap.Core.Loop;
+using Cybertrap.Core.Market;
 using Cybertrap.Core.Model;
 using Cybertrap.Core.Randomness;
 using Cybertrap.Core.State;
+using Cybertrap.Economy;
 using Cybertrap.Simulation.Alerts;
 using Cybertrap.Simulation.Hosts;
 using Cybertrap.Simulation.Propagation;
@@ -27,6 +29,7 @@ namespace Cybertrap.Session
         private readonly AlertDesk _desk;
         private readonly HostSuspicion _suspicion;
         private readonly HostStateAlerts _hostStateAlerts;
+        private readonly StockModel _stock;
 
         public GameSession(SessionSetup setup)
         {
@@ -55,6 +58,10 @@ namespace Cybertrap.Session
             _state = new GameState(Clock, random, Commands, _events);
             AddStateParts(scenario);
             AddPropagation(setup, automaton);
+            _stock = new StockModel(
+                setup.Model, setup.Economy.Stock, setup.Clock.StepsPerGameSecond, _hosts, _events);
+            _loop.AddSystem(SimulationPhase.Economy, _stock);
+            _state.Add(StatePart.Of<StockState>(SessionStateKeys.Stock, _stock.Capture, _stock.Restore));
         }
 
         public ItModel Model { get; }
@@ -71,6 +78,8 @@ namespace Cybertrap.Session
         public IHostStates Hosts => _hosts;
 
         public IAlertFeed Alerts => _desk;
+
+        public IStockTicker Stock => _stock;
 
         /// <summary>One frame: the waiting commands, then the steps that are due. Returns how many ran.</summary>
         public int RunFrame(double realSeconds)
@@ -112,6 +121,7 @@ namespace Cybertrap.Session
         {
             _hostStateAlerts.Dispose();
             _suspicion.Dispose();
+            _stock.Dispose();
         }
 
         // The compromised hosts are followed first, so the spread sees what has just been infected.

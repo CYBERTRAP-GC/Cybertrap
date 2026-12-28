@@ -1,5 +1,4 @@
 using Cybertrap.App.Session;
-using Cybertrap.Content.Balance;
 using Cybertrap.Content.Text;
 using Cybertrap.Core.Commands;
 using Cybertrap.Core.Text;
@@ -26,6 +25,7 @@ namespace Cybertrap.App
         [SerializeField] private TextAsset _textFile;
         [SerializeField] private TextAsset _clockFile;
         [SerializeField] private TextAsset _propagationFile;
+        [SerializeField] private TextAsset _economyFile;
         [SerializeField] private TextAsset _alertFile;
         [SerializeField] private TextAsset _alertScriptFile;
         [SerializeField] private UITheme _theme;
@@ -39,14 +39,11 @@ namespace Cybertrap.App
         private void Start()
         {
             TextTableLoadResult texts = TextTableCsvReader.Read(_textFile.text, TextFileConstants.DefaultLanguage);
-            var clock = ClockBalanceLoader.Load(new BalanceSource(_clockFile.name, _clockFile.text));
-            var propagation = PropagationBalanceLoader.Load(
-                new BalanceSource(_propagationFile.name, _propagationFile.text));
+            BalanceData balance = BalanceData.Load(_clockFile, _propagationFile, _economyFile, this);
             AlertData alerts = AlertData.Load(_itModelFile, _alertFile, _alertScriptFile, this);
-            if (LoadErrors.Check(_textFile, texts.Errors, this) & LoadErrors.Check(_clockFile, clock.Errors, this)
-                & LoadErrors.Check(_propagationFile, propagation.Errors, this) & alerts != null)
+            if (LoadErrors.Check(_textFile, texts.Errors, this) & balance != null & alerts != null)
             {
-                Open(alerts.NewSetup(clock.Settings, propagation.Settings, Seed, false), texts.Table);
+                Open(alerts.NewSetup(balance, Seed, false), texts.Table);
             }
         }
 

@@ -9,5 +9,6 @@ namespace Cybertrap.Session
         public const string Scenario = "scenario";
         public const string Compromise = "compromise";
         public const string Links = "links";
+        public const string Stock = "stock";
     }
 }
