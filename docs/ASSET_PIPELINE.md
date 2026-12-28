@@ -2,7 +2,7 @@
 
 How an asset gets from its source file to the screen, and what it must respect on the way. Board: T015 (US82).
 
-**Status: draft.** Every number below is a starting value. They are confirmed (or corrected) by taking one test asset through the whole pipeline (hypothesis H14 of the [mockups](mockups/index.html), board 07), then adjusted when the art charter (T042) is written.
+**Status: draft.** Every number below is a starting value. They are confirmed (or corrected) by taking one test asset through the whole pipeline (hypothesis H14 of the [mockups](mockups/index.html), board 07), then adjusted with the [art charter](ART_CHARTER.md) (T042).
 
 Licenses and sources are not covered here: see [ASSET_REGISTRY.md](ASSET_REGISTRY.md). Nothing enters the repository without a registry line.
 
@@ -57,12 +57,12 @@ Triangle budgets, per prefab (all visible meshes of the piece):
 
 | Piece | Budget | Note |
 |---|---|---|
-| Workstation | 500 | desk, chair, case and screens merged |
+| Workstation | 1,400 | desk, chair, case, keyboard and screens merged |
 | Employee | 700 | one base mesh, four color variants through the palette |
 | Server rack | 300 | |
-| Visible floor (one screen) | 60,000 | floor, walls, workstations, employees |
+| Visible floor (one screen) | 100,000 | floor, walls, workstations, employees, outline included |
 
-Other pieces are given a budget when they are first modeled, written in the registry line. Budgets above are the same as the mockup board 07.
+Other pieces are given a budget when they are first modeled, written in the registry line. The employee and server rack budgets are those of mockup board 07; the two others were raised after the first measurement (section 7).
 
 ## 5. Icons, fonts and sound
 
@@ -160,10 +160,15 @@ This is a working hypothesis of the project, not a figure from the GDD. It is co
 
 | Measure | Limit | Where |
 |---|---|---|
-| Triangles in view | 60,000 | Stats window |
-| Draw calls per floor | 100 | Frame Debugger |
+| Triangles in view | 100,000 | Stats window |
+| Draw calls per floor | 250 | Frame Debugger |
 | Textures | 1 palette + 1 icon atlas, no texture per object | review |
 | Frame time | 16.6 ms (60 fps) on the reference machine | Profiler |
+
+The triangle and draw call limits were raised after the first measurement, on a test assembly of the floors that is not in the
+repository yet. The Paris floor, the heaviest, draws about 75,000 triangles with the outline and 163 draw calls with
+the GPU Resident Drawer, far under the frame time limit, with screen space ambient occlusion off. To be confirmed on
+the reference machine.
 
 ### How it is followed
 
@@ -173,7 +178,7 @@ This is a working hypothesis of the project, not a figure from the GDD. It is co
 
 | Date | Scene | Triangles | Draw calls | Frame time | Machine | Who |
 |---|---|---|---|---|---|---|
-| _to be filled at the first measurement_ | | | | | | |
+| 2026-12-27 | Paris floor, static, development build | 75,100 | 163 | 1.5 ms | Core Ultra 7 155H, Intel Arc (not the reference machine) | lead |
 
 ### Not built yet
 
@@ -186,6 +191,6 @@ Neither is part of T015. They need a board task.
 
 | Point | Why it is open | Decided in |
 |---|---|---|
-| Real budgets | Starting values, to confirm with a test asset (H14) | first test asset, then T042 |
+| Real budgets | Raised after a first measurement, not yet measured on the reference machine | first run on that machine |
 | Palette that changes during the crisis | Per-instance values or one material per state, to check with URP | T064 |
 | WebGL | A lighter 3D view may need lower budgets | T083 |
