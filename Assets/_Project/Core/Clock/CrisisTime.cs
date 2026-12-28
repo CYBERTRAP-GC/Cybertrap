@@ -1,7 +1,7 @@
 using System;
 using System.Globalization;
 
-namespace Cybertrap.Screens.Soc.Feed
+namespace Cybertrap.Core.Clock
 {
     /// <summary>Writes a simulation step as the time of the crisis clock, hours:minutes:seconds.</summary>
     public static class CrisisTime

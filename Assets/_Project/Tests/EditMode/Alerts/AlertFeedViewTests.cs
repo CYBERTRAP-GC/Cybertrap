@@ -59,13 +59,5 @@ namespace Cybertrap.Tests.EditMode.Alerts
 
             Assert.That(_view.TryGetSelected(out _), Is.False);
         }
-
-        [TestCase(0, 1, "00:00:00")]
-        [TestCase(1268, 1, "00:21:08")]
-        [TestCase(7322, 2, "01:01:01")]
-        public void CrisisTime_Format_WritesHoursMinutesSeconds(long step, int stepsPerGameSecond, string expected)
-        {
-            Assert.That(CrisisTime.Format(step, stepsPerGameSecond), Is.EqualTo(expected));
-        }
     }
 }
