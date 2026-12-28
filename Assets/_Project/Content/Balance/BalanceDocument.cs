@@ -40,6 +40,23 @@ namespace Cybertrap.Content.Balance
             return ok ? merged : null;
         }
 
+        /// <summary>The name to quote: once overlays are merged an error can come from any of them.</summary>
+        public static string Label(BalanceSource baseFile, IReadOnlyList<BalanceSource> overlays)
+        {
+            if (overlays == null || overlays.Count == 0)
+            {
+                return baseFile.Name;
+            }
+
+            var names = new List<string>();
+            foreach (BalanceSource overlay in overlays)
+            {
+                names.Add(overlay.Name);
+            }
+
+            return $"{baseFile.Name} (with {string.Join(", ", names)})";
+        }
+
         private static JObject ParseFile(BalanceSource source, List<string> errors)
         {
             if (string.IsNullOrWhiteSpace(source.Json))

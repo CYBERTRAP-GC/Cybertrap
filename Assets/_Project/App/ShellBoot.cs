@@ -4,7 +4,6 @@ using Cybertrap.App.Session;
 using Cybertrap.Content.Balance;
 using Cybertrap.Content.Screens;
 using Cybertrap.Content.Text;
-using Cybertrap.Core.Clock;
 using Cybertrap.Core.Commands;
 using Cybertrap.Core.Screens;
 using Cybertrap.Core.Text;
@@ -30,6 +29,7 @@ namespace Cybertrap.App
 
         [SerializeField] private TextAsset _textFile;
         [SerializeField] private TextAsset _clockFile;
+        [SerializeField] private TextAsset _propagationFile;
         [SerializeField] private TextAsset _screenFile;
         [SerializeField] private TextAsset _itModelFile;
         [SerializeField] private TextAsset _alertFile;
@@ -57,12 +57,16 @@ namespace Cybertrap.App
         {
             TextTableLoadResult texts = TextTableCsvReader.Read(_textFile.text, TextFileConstants.DefaultLanguage);
             var clock = ClockBalanceLoader.Load(new BalanceSource(_clockFile.name, _clockFile.text));
+            var propagation = PropagationBalanceLoader.Load(
+                new BalanceSource(_propagationFile.name, _propagationFile.text));
             ScreenTableLoadResult screens = ScreenTableLoader.Load(_screenFile.text);
             AlertData alerts = AlertData.Load(_itModelFile, _alertFile, _alertScriptFile, this);
             if (LoadErrors.Check(_textFile, texts.Errors, this) & LoadErrors.Check(_clockFile, clock.Errors, this)
+                & LoadErrors.Check(_propagationFile, propagation.Errors, this)
                 & LoadErrors.Check(_screenFile, screens.Errors, this) & alerts != null)
             {
-                Open(texts.Table, clock.Settings, screens.Table, alerts);
+                SessionSetup setup = alerts.NewSetup(clock.Settings, propagation.Settings, Seed, _teamMode);
+                Open(texts.Table, setup, screens.Table, alerts);
             }
         }
 
@@ -88,10 +92,10 @@ namespace Cybertrap.App
             _session?.Dispose();
         }
 
-        private void Open(TextTable texts, ClockSettings settings, ScreenTable screenTable, AlertData data)
+        private void Open(TextTable texts, SessionSetup setup, ScreenTable screenTable, AlertData data)
         {
             _texts = texts;
-            _session = new GameSession(data.NewSetup(settings, Seed, _teamMode));
+            _session = new GameSession(setup);
             _quickSave = new QuickSave(_session, !_teamMode || _playerRole == ActorRole.Trainer);
 
             var acts = new OpeningAct();

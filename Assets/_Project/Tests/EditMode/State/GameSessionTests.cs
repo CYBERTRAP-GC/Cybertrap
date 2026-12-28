@@ -21,6 +21,9 @@ namespace Cybertrap.Tests.EditMode.State
         private const int FramesBeforeSave = 9;
         private const int FramesAfterSave = 60;
 
+        // The script infects its first host after 48 frames: by this one the attack has spread.
+        private const int FramesIntoTheOutbreak = 300;
+
         private static readonly Actor Analyst = new Actor(ActorRole.SocAnalyst, "p1");
 
         private static GameSession NewSession(ulong seed = Seed)
@@ -29,6 +32,8 @@ namespace Cybertrap.Tests.EditMode.State
             AlertCatalog catalog = AlertCatalogCsvReader.Read(DataFiles.Read(DataFiles.PrototypeAlertsPath)).Value;
             var clock = ClockBalanceLoader.Load(
                 new BalanceSource("clock.json", DataFiles.Read("_Project/Data/Balance/clock.json")));
+            var propagation = PropagationBalanceLoader.Load(new BalanceSource(
+                "propagation.json", DataFiles.Read("_Project/Data/Balance/propagation.json")));
             return new GameSession(new SessionSetup
             {
                 Model = model,
@@ -36,6 +41,7 @@ namespace Cybertrap.Tests.EditMode.State
                 Script = AlertScriptLoader.Load(
                     DataFiles.Read(DataFiles.PrototypeAlertScriptPath), catalog, model).Value,
                 Clock = clock.Settings,
+                Propagation = propagation.Settings,
                 Seed = seed,
             });
         }
@@ -114,6 +120,27 @@ namespace Cybertrap.Tests.EditMode.State
 
             Assert.That(Describe(session), Is.EqualTo(atSave));
             Assert.That(session.Alerts.Revision, Is.Not.EqualTo(revision));
+        }
+
+        [Test]
+        public void Load_ASaveInTheMiddleOfTheOutbreak_SpreadsTheSame()
+        {
+            GameSession played = NewSession();
+            Run(played, FramesIntoTheOutbreak);
+            Assert.That(Held(played), Is.GreaterThan(1));
+            GameSession loaded = NewSession(1);
+            Assert.That(loaded.TryLoad(played.Save(), out string error), Is.True, error);
+
+            Run(played, FramesAfterSave);
+            Run(loaded, FramesAfterSave);
+
+            Assert.That(Describe(loaded), Is.EqualTo(Describe(played)));
+        }
+
+        private static int Held(GameSession session)
+        {
+            return Enumerable.Range(0, session.Hosts.Count).Count(i =>
+                session.Hosts.StateOf(i) == HostState.Infected || session.Hosts.StateOf(i) == HostState.Encrypted);
         }
 
         [Test]

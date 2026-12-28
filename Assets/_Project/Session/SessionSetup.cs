@@ -1,6 +1,7 @@
 using Cybertrap.Core.Alerts;
 using Cybertrap.Core.Clock;
 using Cybertrap.Core.Model;
+using Cybertrap.Core.Propagation;
 
 namespace Cybertrap.Session
 {
@@ -14,6 +15,8 @@ namespace Cybertrap.Session
         public AlertScript Script { get; set; }
 
         public ClockSettings Clock { get; set; }
+
+        public PropagationSettings Propagation { get; set; }
 
         public ulong Seed { get; set; }
 

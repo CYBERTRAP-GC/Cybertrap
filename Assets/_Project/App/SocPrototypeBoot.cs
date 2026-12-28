@@ -1,7 +1,6 @@
 using Cybertrap.App.Session;
 using Cybertrap.Content.Balance;
 using Cybertrap.Content.Text;
-using Cybertrap.Core.Clock;
 using Cybertrap.Core.Commands;
 using Cybertrap.Core.Text;
 using Cybertrap.Screens.Soc.View;
@@ -17,7 +16,7 @@ namespace Cybertrap.App
     /// </summary>
     public sealed class SocPrototypeBoot : MonoBehaviour
     {
-        // The prototype draws no random number yet.
+        // A new seed for each game comes with the lobby (T118).
         private const ulong Seed = 1;
 
         // The solo player, until the lobby gives names and roles (T118).
@@ -26,6 +25,7 @@ namespace Cybertrap.App
         [SerializeField] private TextAsset _itModelFile;
         [SerializeField] private TextAsset _textFile;
         [SerializeField] private TextAsset _clockFile;
+        [SerializeField] private TextAsset _propagationFile;
         [SerializeField] private TextAsset _alertFile;
         [SerializeField] private TextAsset _alertScriptFile;
         [SerializeField] private UITheme _theme;
@@ -40,11 +40,13 @@ namespace Cybertrap.App
         {
             TextTableLoadResult texts = TextTableCsvReader.Read(_textFile.text, TextFileConstants.DefaultLanguage);
             var clock = ClockBalanceLoader.Load(new BalanceSource(_clockFile.name, _clockFile.text));
+            var propagation = PropagationBalanceLoader.Load(
+                new BalanceSource(_propagationFile.name, _propagationFile.text));
             AlertData alerts = AlertData.Load(_itModelFile, _alertFile, _alertScriptFile, this);
             if (LoadErrors.Check(_textFile, texts.Errors, this) & LoadErrors.Check(_clockFile, clock.Errors, this)
-                & alerts != null)
+                & LoadErrors.Check(_propagationFile, propagation.Errors, this) & alerts != null)
             {
-                Open(alerts, texts.Table, clock.Settings);
+                Open(alerts.NewSetup(clock.Settings, propagation.Settings, Seed, false), texts.Table);
             }
         }
 
@@ -58,9 +60,9 @@ namespace Cybertrap.App
             _session?.Dispose();
         }
 
-        private void Open(AlertData data, TextTable texts, ClockSettings settings)
+        private void Open(SessionSetup setup, TextTable texts)
         {
-            _session = new GameSession(data.NewSetup(settings, Seed, false));
+            _session = new GameSession(setup);
             SocContext context = SocContexts.Of(_session, texts, new Actor(ActorRole.SocAnalyst, PlayerId));
             _screen.Show(context, _crisisPalette ? _theme.Crisis : _theme.Day);
         }
