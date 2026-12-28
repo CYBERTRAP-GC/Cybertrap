@@ -8,6 +8,7 @@
         "Cybertrap.Simulation",
         "Cybertrap.Content",
         "Cybertrap.UI",
+        "Cybertrap.UI.Editor",
         "Cybertrap.Screens.NetworkMap",
         "Cybertrap.Screens.Soc"
     ],

@@ -138,6 +138,8 @@ Enforced by presets. A model that needs another value is an exception written in
 | Ambience loop | Streaming, Vorbis, mono or stereo as the file |
 | Music | Streaming, Vorbis, stereo |
 
+Models of the 3D kit (`Assets/_Art/3D/Kit/`) also get their outline directions baked into the tangents at import (`OutlinePostprocessor`). A vertex with a red color of 0 is left without outline: thin parts and architecture use it.
+
 A preset is applied by default through the Preset Manager (`ProjectSettings/`, changed in a dedicated PR requested by the lead).
 
 ## 7. Performance budget
