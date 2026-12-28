@@ -191,7 +191,7 @@ namespace Cybertrap.Tests.EditMode.Loop
         }
 
         [Test]
-        public void RunFrame_EventPublishedByAListener_IsDeliveredAtTheEndOfTheNextStep()
+        public void RunFrame_EventPublishedByAListener_IsDeliveredInTheSameStep()
         {
             _loop.AddSystem(SimulationPhase.ActionQueue, new ActionSystem(c =>
             {
@@ -211,7 +211,29 @@ namespace Cybertrap.Tests.EditMode.Loop
 
             _loop.RunFrame(OneStep * 2);
 
-            Assert.That(_log, Is.EqualTo(new[] { "tick1@1", "tick99@2" }));
+            Assert.That(_log, Is.EqualTo(new[] { "tick1@1", "tick99@1" }));
+        }
+
+        [Test]
+        public void RunFrame_ListenersThatKeepAnswering_Throws()
+        {
+            _events.Subscribe<Tick>(e => _events.Publish(new Tick(e.Step)));
+            _events.Publish(new Tick(1));
+
+            Assert.That(() => _loop.RunFrame(0), Throws.InvalidOperationException);
+        }
+
+        [Test]
+        public void RunFrame_Paused_StillDeliversWhatIsWaiting()
+        {
+            _events.Subscribe<Tick>(e => _log.Add($"tick@{_events.CurrentStep}"));
+            _loop.RunFrame(OneStep);
+            _clock.Pause();
+            _events.Publish(new Tick(5));
+
+            _loop.RunFrame(OneStep);
+
+            Assert.That(_log, Is.EqualTo(new[] { "tick@1" }));
         }
 
         [Test]

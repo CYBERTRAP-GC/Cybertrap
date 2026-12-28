@@ -42,6 +42,40 @@ namespace Cybertrap.Core.Events
         }
 
         /// <summary>
+        /// Flushes batch after batch until nothing is waiting, so the reactions of the listeners are
+        /// told in the same step. Throws when listeners keep answering each other.
+        /// </summary>
+        public void FlushUntilEmpty(long step)
+        {
+            for (int batch = 0; _publishOrder.Count > 0; batch++)
+            {
+                if (batch == EventConstants.MaxBatchesPerStep)
+                {
+                    throw new InvalidOperationException(
+                        $"Listeners still publish after {batch} batches: they are answering each other.");
+                }
+
+                Flush(step);
+            }
+        }
+
+        /// <summary>Drops the events not delivered yet, when the game they tell about is left.</summary>
+        public void DiscardPending()
+        {
+            if (_isFlushing)
+            {
+                throw new InvalidOperationException("Events cannot be discarded while they are delivered.");
+            }
+
+            for (int i = 0; i < _channels.Count; i++)
+            {
+                _channels[i].Clear();
+            }
+
+            _publishOrder.Clear();
+        }
+
+        /// <summary>
         /// Delivers every event published so far, then stops: events published by the handlers wait
         /// for the next call. Every handler runs even if another one fails; the failures are then
         /// thrown together, and the bus is left clean.

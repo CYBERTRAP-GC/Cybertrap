@@ -5,8 +5,8 @@ using UnityEngine;
 namespace Cybertrap.DevTools
 {
     /// <summary>
-    /// The panel of the event bus: publish a sample event, see it wait for the end of the step,
-    /// then see it delivered. Pause the sandbox clock and the events stay pending.
+    /// The panel of the event bus: publish a sample event and see it delivered by the next frame of the
+    /// loop, dated with the steps run so far, even while the clock is paused.
     /// </summary>
     internal static class EventsPanel
     {
@@ -20,7 +20,7 @@ namespace Cybertrap.DevTools
         public static void Draw(EventBus bus, EventLog log)
         {
             GUILayout.Label("Event bus");
-            GUILayout.Label($"Pending: {bus.PendingCount} (delivered at the end of the next step)");
+            GUILayout.Label($"Pending: {bus.PendingCount} (delivered by the next frame)");
             GUILayout.BeginHorizontal();
             if (GUILayout.Button("Host"))
             {

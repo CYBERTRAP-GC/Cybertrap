@@ -14,6 +14,9 @@ namespace Cybertrap.Core.Events
 
         /// <summary>Forgets what was delivered and drops listeners that unsubscribed during the flush.</summary>
         public abstract void EndFlush();
+
+        /// <summary>Drops the events not delivered. Not during a flush.</summary>
+        public abstract void Clear();
     }
 
     /// <summary>The queue and the listeners of one event type. Arrays and index loops only, so delivery allocates nothing.</summary>
@@ -71,6 +74,11 @@ namespace Cybertrap.Core.Events
             _delivered = 0;
             _isFlushing = false;
             RemoveCancelled();
+        }
+
+        public override void Clear()
+        {
+            _events.Clear();
         }
 
         private void Unsubscribe(Subscription subscription)
