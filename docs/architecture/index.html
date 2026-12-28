@@ -286,7 +286,7 @@ footer{margin-top:70px;padding-top:18px;border-top:1px solid var(--line);font-si
   <div class="tw wide"><table>
     <thead><tr><th>What</th><th>Format</th><th>Who edits it</th></tr></thead>
     <tbody>
-      <tr><td>IT model: sites, VLANs, hosts, links, accounts (US07)</td><td>JSON files in <code>Data/Scenario</code></td><td>Game designers and developers. Diffs stay readable in a pull request.</td></tr>
+      <tr><td>IT model: sites, VLANs, hosts, links, flows, accounts, backups (US07)</td><td>JSON files in <code>Data/Scenario</code></td><td>Game designers and developers. Diffs stay readable in a pull request.</td></tr>
       <tr><td>Alerts, logs, IOC, messages, notification delays</td><td>CSV files in <code>Data/Scenario</code>, from the spreadsheet templates of T007</td><td>The Cyber Sécurité group, in a spreadsheet, without opening Unity.</td></tr>
       <tr><td>Dialogues</td><td>Ink files (decision D8)</td><td>Whoever writes the boss scenes.</td></tr>
       <tr><td>Balance: speeds, probabilities, the −40 % threshold, stock impacts</td><td>JSON files in <code>Data/Balance</code>, one per domain, with optional overlays for difficulty (record 0005)</td><td>Designers and developers, in a text editor. The loader names the file, the key and the allowed range when a value is wrong.</td></tr>
@@ -366,7 +366,7 @@ public sealed class HostTable {
   </ul>
 
   <h2 id="decisions">Decisions</h2>
-  <p>D1 to D8 were taken on 14 December 2026 and recorded in <code>docs/decisions/0002-architecture-decisions.md</code>. D9 was narrowed on 15 December (<code>docs/decisions/0003-hosts-network-scope-and-role-views.md</code>) and settled the same day, with the shape of the IT model file (<code>docs/decisions/0004-it-model-schema.md</code>). The balance part of D2 was changed on 16 December (<code>docs/decisions/0005-balance-data-format.md</code>). The options stay listed so the reasoning is not lost. The last column says when each choice is checked against reality.</p>
+  <p>D1 to D8 were taken on 14 December 2026 and recorded in <code>docs/decisions/0002-architecture-decisions.md</code>. D9 was narrowed on 15 December (<code>docs/decisions/0003-hosts-network-scope-and-role-views.md</code>) and settled the same day, with the shape of the IT model file (<code>docs/decisions/0004-it-model-schema.md</code>). Version 2 of that file is record 0007 (<code>docs/decisions/0007-it-model-schema-v2.md</code>). The balance part of D2 was changed on 16 December (<code>docs/decisions/0005-balance-data-format.md</code>). The options stay listed so the reasoning is not lost. The last column says when each choice is checked against reality.</p>
   <div class="tw wide"><table>
     <thead><tr><th>Decision</th><th>Options</th><th>Chosen</th><th>Checked</th></tr></thead>
     <tbody>
