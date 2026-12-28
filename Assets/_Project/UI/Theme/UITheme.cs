@@ -22,6 +22,9 @@ namespace Cybertrap.UI.Theme
         [Header("Shared interface")]
         [SerializeField] private ShellStyle _shell = new ShellStyle();
 
+        [Header("3D floors")]
+        [SerializeField] private FloorStyle _floors = new FloorStyle();
+
         /// <summary>Normal working day (Crisis01 = 0).</summary>
         public PaletteSet Day => _day;
 
@@ -41,5 +44,8 @@ namespace Cybertrap.UI.Theme
 
         /// <summary>Banner and screen bar settings.</summary>
         public ShellStyle Shell => _shell;
+
+        /// <summary>Host states, selection and crisis light on the 3D floors.</summary>
+        public FloorStyle Floors => _floors;
     }
 }

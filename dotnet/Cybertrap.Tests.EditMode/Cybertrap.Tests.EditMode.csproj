@@ -9,9 +9,9 @@
     <EnableNETAnalyzers>false</EnableNETAnalyzers>
   </PropertyGroup>
   <ItemGroup>
-    <!-- NetworkMap, Soc, Theme and UI need the engine: they run in Unity only. -->
+    <!-- NetworkMap, Soc, Theme, UI and Floors3D need the engine: they run in Unity only. -->
     <Compile Include="../../Assets/_Project/Tests/EditMode/**/*.cs"
-             Exclude="../../Assets/_Project/Tests/EditMode/NetworkMap/**;../../Assets/_Project/Tests/EditMode/Soc/**;../../Assets/_Project/Tests/EditMode/Theme/**;../../Assets/_Project/Tests/EditMode/UI/**"
+             Exclude="../../Assets/_Project/Tests/EditMode/NetworkMap/**;../../Assets/_Project/Tests/EditMode/Soc/**;../../Assets/_Project/Tests/EditMode/Theme/**;../../Assets/_Project/Tests/EditMode/UI/**;../../Assets/_Project/Tests/EditMode/Floors3D/**"
              LinkBase="EditMode" />
   </ItemGroup>
   <ItemGroup>

@@ -1,4 +1,4 @@
-// Inverted hull outline with a width fixed on screen (sheet A-25). Drawn by a second renderer that shares the
+// Inverted hull outline with a width fixed on screen. Drawn by a second renderer that shares the
 // mesh of the object. The mesh carries the smoothed direction and its miter in the tangents (SmoothNormals).
 // Vertices whose red color is off are dropped: small details have no outline.
 Shader "Cybertrap/Outline"

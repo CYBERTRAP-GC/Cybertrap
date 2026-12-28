@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Cybertrap.UI.Editor.Outline
 {
     /// <summary>
-    /// The directions an outline grows along (sheet A-25). Hard edged models split their vertices: growing each
+    /// The directions an outline grows along. Hard edged models split their vertices: growing each
     /// along its own normal would open the outline at every corner, so vertices at one position share a direction.
     /// </summary>
     public static class SmoothNormals
