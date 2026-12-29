@@ -54,7 +54,7 @@ jobs:
             /d:sonar.token="$SONAR_TOKEN" \
             /d:sonar.projectBaseDir="$GITHUB_WORKSPACE" \
             /d:sonar.cs.opencover.reportsPaths="$GITHUB_WORKSPACE/dotnet/TestResults/**/coverage.opencover.xml" \
-            /d:sonar.exclusions='**/*.meta,**/Generated/**,Assets/ThirdParty/**,Assets/_Art/**' \
+            /d:sonar.exclusions='**/*.meta,**/Generated/**,Assets/ThirdParty/**,Assets/_Art/**,Art/**' \
             /d:sonar.cpd.exclusions='Assets/_Project/Data/**'
 
       - name: Build

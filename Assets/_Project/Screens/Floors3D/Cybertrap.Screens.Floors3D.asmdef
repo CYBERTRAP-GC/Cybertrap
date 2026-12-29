@@ -3,7 +3,8 @@
     "rootNamespace": "Cybertrap.Screens.Floors3D",
     "references": [
         "Cybertrap.Core",
-        "Cybertrap.UI"
+        "Cybertrap.UI",
+        "UnityEngine.UI"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

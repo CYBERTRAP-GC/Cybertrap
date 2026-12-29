@@ -2,7 +2,7 @@
 
 How an asset gets from its source file to the screen, and what it must respect on the way. Board: T015 (US82).
 
-**Status: draft.** Every number below is a starting value. They are confirmed (or corrected) by taking one test asset through the whole pipeline (hypothesis H14 of the [mockups](mockups/index.html), board 07), then adjusted when the art charter (T042) is written.
+**Status: draft.** Every number below is a starting value. They are confirmed (or corrected) by taking one test asset through the whole pipeline (hypothesis H14 of the [mockups](mockups/index.html), board 07), then adjusted with the [art charter](ART_CHARTER.md) (T042).
 
 Licenses and sources are not covered here: see [ASSET_REGISTRY.md](ASSET_REGISTRY.md). Nothing enters the repository without a registry line.
 
@@ -18,7 +18,7 @@ Licenses and sources are not covered here: see [ASSET_REGISTRY.md](ASSET_REGISTR
 | # | Step | What happens |
 |---|---|---|
 | 1 | Model | Blender for 3D, a vector tool for icons. One piece per file, see section 4. Sources go in `Art/Source/` (section 3). |
-| 2 | Export | FBX for 3D, SVG then PNG for icons, WAV for sound. Axes and scale applied before export. |
+| 2 | Export | FBX for 3D, SVG for icons (PNG only where a shader reads them), WAV for sound. Axes and scale applied before export. |
 | 3 | Import | A model preset forces the import settings (section 6). Nobody sets them by hand. |
 | 4 | Palette and material | One palette material for the whole kit. A state (healthy, infected, isolated) is a value set per instance, not one material per state. |
 | 5 | Assemble | Prefabs and scenes, see the [architecture page](https://cybertrap-gc.github.io/Cybertrap/architecture/). Out of scope here. |
@@ -57,12 +57,12 @@ Triangle budgets, per prefab (all visible meshes of the piece):
 
 | Piece | Budget | Note |
 |---|---|---|
-| Workstation | 500 | desk, chair, case and screens merged |
+| Workstation | 1,400 | desk, chair, case, keyboard and screens merged |
 | Employee | 700 | one base mesh, four color variants through the palette |
 | Server rack | 300 | |
-| Visible floor (one screen) | 60,000 | floor, walls, workstations, employees |
+| Visible floor (one screen) | 100,000 | floor, walls, workstations, employees, outline included |
 
-Other pieces are given a budget when they are first modeled, written in the registry line. Budgets above are the same as the mockup board 07.
+Other pieces are given a budget when they are first modeled, written in the registry line. The employee and server rack budgets are those of mockup board 07; the two others were raised after the first measurement (section 7).
 
 ## 5. Icons, fonts and sound
 
@@ -73,11 +73,11 @@ Sources vary a lot from one pack to another (SVG, PNG, OGG, MP3, FLAC, WAV). The
 | Rule | Value |
 |---|---|
 | Source | SVG, one file per icon |
-| Exported | White (or single color) on transparent PNG, 64 px and 128 px. **The color comes from the theme**, never from the file, so one icon serves every state and the crisis palette. |
+| Exported | Interface: the SVG itself, with white strokes, imported as a UI Toolkit vector image with *Preserve Viewport* on. 3D view: white on transparent PNG. **The color comes from the theme**, never from the file, so one icon serves every state and the crisis palette. |
 | Set | [Lucide](https://github.com/lucide-icons/lucide) (validated). A symbol it lacks is drawn in its style. |
 | Style | One style per layer of the interface. Do not mix a filled set and an outline set in the same screen. A symbol missing from the chosen set is drawn in its style or taken from a set that matches. |
 | Shape | A state is told by its **shape** as well as its color, for color-blind players (healthy, suspect, infected, encrypted, isolated each have their own icon). |
-| Atlas | All icons go in one atlas (section 6). |
+| Atlas | Not needed for vector images. The PNG icons of the 3D view go in one atlas (section 6). |
 
 About 40 icons are expected: host states, severities, roles, screens, actions, network equipment.
 
@@ -138,6 +138,8 @@ Enforced by presets. A model that needs another value is an exception written in
 | Ambience loop | Streaming, Vorbis, mono or stereo as the file |
 | Music | Streaming, Vorbis, stereo |
 
+Models of the 3D kit (`Assets/_Art/3D/Kit/`) also get their outline directions baked into the tangents at import (`OutlinePostprocessor`). A vertex with a red color of 0 is left without outline: thin parts and architecture use it.
+
 A preset is applied by default through the Preset Manager (`ProjectSettings/`, changed in a dedicated PR requested by the lead).
 
 ## 7. Performance budget
@@ -158,10 +160,15 @@ This is a working hypothesis of the project, not a figure from the GDD. It is co
 
 | Measure | Limit | Where |
 |---|---|---|
-| Triangles in view | 60,000 | Stats window |
-| Draw calls per floor | 100 | Frame Debugger |
+| Triangles in view | 100,000 | Stats window |
+| Draw calls per floor | 250 | Frame Debugger |
 | Textures | 1 palette + 1 icon atlas, no texture per object | review |
 | Frame time | 16.6 ms (60 fps) on the reference machine | Profiler |
+
+The triangle and draw call limits were raised after the first measurement, on a test assembly of the floors that is not in the
+repository yet. The Paris floor, the heaviest, draws about 75,000 triangles with the outline and 163 draw calls with
+the GPU Resident Drawer, far under the frame time limit, with screen space ambient occlusion off. To be confirmed on
+the reference machine.
 
 ### How it is followed
 
@@ -171,7 +178,7 @@ This is a working hypothesis of the project, not a figure from the GDD. It is co
 
 | Date | Scene | Triangles | Draw calls | Frame time | Machine | Who |
 |---|---|---|---|---|---|---|
-| _to be filled at the first measurement_ | | | | | | |
+| 2026-12-27 | Paris floor, static, development build | 75,100 | 163 | 1.5 ms | Core Ultra 7 155H, Intel Arc (not the reference machine) | lead |
 
 ### Not built yet
 
@@ -184,6 +191,6 @@ Neither is part of T015. They need a board task.
 
 | Point | Why it is open | Decided in |
 |---|---|---|
-| Real budgets | Starting values, to confirm with a test asset (H14) | first test asset, then T042 |
+| Real budgets | Raised after a first measurement, not yet measured on the reference machine | first run on that machine |
 | Palette that changes during the crisis | Per-instance values or one material per state, to check with URP | T064 |
 | WebGL | A lighter 3D view may need lower budgets | T083 |

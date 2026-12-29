@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
 using Cybertrap.Core.Screens;
+using Cybertrap.UI.Kit;
 using Cybertrap.UI.Theme;
 using UnityEngine;
 using UnityEngine.UIElements;
+using KitElements = Cybertrap.UI.Kit.Kit;
 
 namespace Cybertrap.UI.Shell
 {
@@ -65,6 +67,7 @@ namespace Cybertrap.UI.Shell
 
             // A locked screen is greyed and has a padlock: never the color alone.
             tab.Lock.style.display = tab.IsLocked ? DisplayStyle.Flex : DisplayStyle.None;
+            tab.Lock.style.unityBackgroundImageTintColor = _palette.Text;
         }
 
         private static Tab NewTab(ScreenDefinition screen, string title, Action<ScreenDefinition> requested)
@@ -76,8 +79,7 @@ namespace Cybertrap.UI.Shell
             badge.AddToClassList("screen-tab__key");
             var name = new Label(title);
             name.AddToClassList("screen-tab__name");
-            var padlock = new Pictogram(PictogramShape.Lock);
-            padlock.AddToClassList("screen-tab__lock");
+            VisualElement padlock = KitElements.Icon(KitIconId.Lock, "screen-tab__lock");
 
             button.Add(badge);
             button.Add(name);

@@ -1,7 +1,7 @@
 # 0009. Render style of the 3D floors: flat colors with an outline
 
 - **Date**: 2026-12-21
-- **Status**: proposed. To be confirmed by a GPU measure on the target PC, then fixed in the art charter (T042).
+- **Status**: proposed. Written in the [art charter](../ART_CHARTER.md) (T042); still to be confirmed by a GPU measure on the target PC.
 - **Deciders**: dev lead
 - **Board task**: T029 (feeds T042, T043, T064)
 
@@ -22,6 +22,14 @@ Measure in the Editor (camera rendered 150 to 200 times in a render target): A 4
 ## Decision
 
 Take **B** as the render style, and **C** as the fallback if the GPU measure on the target PC is bad or if the outline costs too much in the model pipeline.
+
+## Update, 2026-12-28
+
+- The real outline is built: width fixed on screen, smoothed directions baked into the tangents at import.
+- B is kept on furniture and equipment. The architecture and the characters have no outline.
+- Measured in a development build on a test floor (not the reference machine): the outline and the contact shadows together cost about 0.1 ms of GPU time on integrated graphics. With the GPU Resident Drawer, now on, the floor takes 163 draw calls instead of about 870.
+- FBX pieces of the kit went through the pipeline (H14). The model import preset is still missing.
+- In crisis, the 3D shifts through the light and the outline color; the palette texture does not change.
 
 ## Consequences
 
