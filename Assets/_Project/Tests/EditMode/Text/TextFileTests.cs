@@ -15,10 +15,10 @@ namespace Cybertrap.Tests.EditMode.Text
         }
 
         [Test]
-        public void TextFile_HasTheNameOfEveryPrototypeSite()
+        public void TextFile_HasTheNameOfEverySite()
         {
             TextTable table = DataFiles.LoadTextTable();
-            ItModel model = ItModelLoader.Load(DataFiles.Read(DataFiles.PrototypeItModelPath)).Model;
+            ItModel model = ItModelLoader.Load(DataFiles.Read(DataFiles.ItModelPath)).Model;
 
             foreach (Site site in model.Sites)
             {

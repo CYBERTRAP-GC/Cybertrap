@@ -6,19 +6,19 @@
     "encrypted": "AL013"
   },
   "cues": [
-    { "atGameSeconds": 10, "host": "db-01", "alert": "AL001" },
-    { "atGameSeconds": 30, "host": "bak-01", "alert": "AL002" },
-    { "atGameSeconds": 50, "host": "PAR-WS-009", "alert": "AL004" },
-    { "atGameSeconds": 80, "host": "dc-01", "alert": "AL003" },
-    { "atGameSeconds": 120, "host": "STO-WS-011", "alert": "AL005" },
-    { "atGameSeconds": 160, "host": "PAR-WS-017", "alert": "AL006" },
-    { "atGameSeconds": 200, "host": "db-01", "alert": "AL007" },
-    { "atGameSeconds": 260, "host": "PAR-WS-017", "alert": "AL008" },
-    { "atGameSeconds": 320, "host": "LON-WS-018", "alert": "AL009" },
+    { "atGameSeconds": 10, "host": "srv-db-01", "alert": "AL001" },
+    { "atGameSeconds": 30, "host": "srv-bak-01", "alert": "AL002" },
+    { "atGameSeconds": 50, "host": "PC-FIN-009", "alert": "AL004" },
+    { "atGameSeconds": 80, "host": "srv-dc-01", "alert": "AL003" },
+    { "atGameSeconds": 120, "host": "PC-STO-011", "alert": "AL005" },
+    { "atGameSeconds": 160, "host": "PC-FIN-017", "alert": "AL006" },
+    { "atGameSeconds": 200, "host": "srv-db-01", "alert": "AL007" },
+    { "atGameSeconds": 260, "host": "PC-FIN-017", "alert": "AL008" },
+    { "atGameSeconds": 320, "host": "PC-TRD-018", "alert": "AL009" },
     { "atGameSeconds": 360, "alert": "AL010" },
-    { "atGameSeconds": 420, "host": "aria-01", "alert": "AL011" },
-    { "atGameSeconds": 480, "host": "PAR-WS-042", "action": "infect" },
-    { "atGameSeconds": 600, "host": "PAR-WS-042", "action": "encrypt" },
-    { "atGameSeconds": 660, "host": "PAR-WS-043", "action": "infect" }
+    { "atGameSeconds": 420, "host": "srv-aria-01", "alert": "AL011" },
+    { "atGameSeconds": 480, "host": "PC-FIN-042", "action": "infect" },
+    { "atGameSeconds": 600, "host": "PC-FIN-042", "action": "encrypt" },
+    { "atGameSeconds": 660, "host": "PC-FIN-043", "action": "infect" }
   ]
 }

@@ -12,7 +12,7 @@ namespace Cybertrap.Tests.EditMode
     internal static class DataFiles
     {
         public const string TextTablePath = "_Project/Data/Localization/texts.csv";
-        public const string PrototypeItModelPath = "_Project/Data/Scenario/it-model.prototype.json";
+        public const string ItModelPath = "_Project/Data/Scenario/it-model.json";
         public const string PrototypeAlertsPath = "_Project/Data/Scenario/alerts.prototype.csv";
         public const string PrototypeAlertScriptPath = "_Project/Data/Scenario/alert-script.prototype.json";
         public const string ThemeAssetPath = "Assets/_Project/UI/Theme/UITheme.asset";
