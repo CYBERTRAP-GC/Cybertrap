@@ -4,7 +4,8 @@
     "references": [
         "Cybertrap.Core",
         "Cybertrap.Simulation",
-        "Cybertrap.Content"
+        "Cybertrap.Content",
+        "Cybertrap.Economy"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

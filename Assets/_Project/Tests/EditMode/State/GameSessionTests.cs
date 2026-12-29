@@ -5,6 +5,7 @@ using Cybertrap.Content.Balance;
 using Cybertrap.Content.Schema;
 using Cybertrap.Core.Alerts;
 using Cybertrap.Core.Commands;
+using Cybertrap.Core.Market;
 using Cybertrap.Core.Model;
 using Cybertrap.Session;
 using NUnit.Framework;
@@ -34,6 +35,8 @@ namespace Cybertrap.Tests.EditMode.State
                 new BalanceSource("clock.json", DataFiles.Read("_Project/Data/Balance/clock.json")));
             var propagation = PropagationBalanceLoader.Load(new BalanceSource(
                 "propagation.json", DataFiles.Read("_Project/Data/Balance/propagation.json")));
+            var economy = EconomyBalanceLoader.Load(
+                new BalanceSource("economy.json", DataFiles.Read("_Project/Data/Balance/economy.json")));
             return new GameSession(new SessionSetup
             {
                 Model = model,
@@ -42,6 +45,7 @@ namespace Cybertrap.Tests.EditMode.State
                     DataFiles.Read(DataFiles.PrototypeAlertScriptPath), catalog, model).Value,
                 Clock = clock.Settings,
                 Propagation = propagation.Settings,
+                Economy = economy.Settings,
                 Seed = seed,
             });
         }
@@ -68,6 +72,8 @@ namespace Cybertrap.Tests.EditMode.State
         {
             var text = new StringBuilder();
             text.Append(session.Clock.StepCount);
+            session.Stock.TryRead(out StockQuote quote);
+            text.Append($"|{quote.Price:R}");
             for (int i = 0; i < session.Alerts.Count; i++)
             {
                 AlertEntry alert = session.Alerts.At(i);
@@ -135,6 +141,18 @@ namespace Cybertrap.Tests.EditMode.State
             Run(loaded, FramesAfterSave);
 
             Assert.That(Describe(loaded), Is.EqualTo(Describe(played)));
+        }
+
+        [Test]
+        public void RunFrame_DuringTheOutbreak_TheSharePriceFalls()
+        {
+            GameSession session = NewSession();
+            session.Stock.TryRead(out StockQuote before);
+
+            Run(session, FramesIntoTheOutbreak);
+
+            session.Stock.TryRead(out StockQuote after);
+            Assert.That(after.Price, Is.LessThan(before.Price));
         }
 
         private static int Held(GameSession session)

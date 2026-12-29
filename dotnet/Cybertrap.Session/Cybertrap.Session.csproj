@@ -10,6 +10,7 @@
   <ItemGroup>
     <ProjectReference Include="../Cybertrap.Content/Cybertrap.Content.csproj" />
     <ProjectReference Include="../Cybertrap.Core/Cybertrap.Core.csproj" />
+    <ProjectReference Include="../Cybertrap.Economy/Cybertrap.Economy.csproj" />
     <ProjectReference Include="../Cybertrap.Simulation/Cybertrap.Simulation.csproj" />
   </ItemGroup>
 </Project>

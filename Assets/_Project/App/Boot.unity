@@ -220,6 +220,7 @@ MonoBehaviour:
   _textFile: {fileID: 4900000, guid: da0db46958c4167acc53c212d6bbeb64, type: 3}
   _clockFile: {fileID: 4900000, guid: 21268ac9b7a312b488c341e2a2e82dfa, type: 3}
   _propagationFile: {fileID: 4900000, guid: 211f3bc5a2f27634c87477245cdfbf1c, type: 3}
+  _economyFile: {fileID: 4900000, guid: 4bfb7970e70a3e249921858eb25d6d3d, type: 3}
   _screenFile: {fileID: 4900000, guid: 69d3d31ae4485ac44aace025418ff9ca, type: 3}
   _itModelFile: {fileID: 4900000, guid: 1d6b8966ea2c22a4009a815f50443cb2, type: 3}
   _alertFile: {fileID: 4900000, guid: eab782aa93b876949bfaf1b71fae0865, type: 3}

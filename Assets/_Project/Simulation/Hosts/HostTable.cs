@@ -72,7 +72,7 @@ namespace Cybertrap.Simulation.Hosts
             }
         }
 
-        internal HostState StateBeforeIsolation(int hostIndex)
+        public HostState StateBeforeIsolation(int hostIndex)
         {
             CheckIndex(hostIndex);
             return _statesBeforeIsolation[hostIndex];

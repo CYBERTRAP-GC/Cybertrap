@@ -11,5 +11,8 @@
 
         /// <summary>The state of a host, by its index in the IT model.</summary>
         HostState StateOf(int hostIndex);
+
+        /// <summary>What an isolated host goes back to when released; healthy for any other host.</summary>
+        HostState StateBeforeIsolation(int hostIndex);
     }
 }

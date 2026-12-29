@@ -1,5 +1,6 @@
 using Cybertrap.Core.Alerts;
 using Cybertrap.Core.Clock;
+using Cybertrap.Core.Market;
 using Cybertrap.Core.Model;
 using Cybertrap.Core.Propagation;
 
@@ -17,6 +18,8 @@ namespace Cybertrap.Session
         public ClockSettings Clock { get; set; }
 
         public PropagationSettings Propagation { get; set; }
+
+        public EconomySettings Economy { get; set; }
 
         public ulong Seed { get; set; }
 
