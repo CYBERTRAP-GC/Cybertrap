@@ -49,6 +49,20 @@ namespace Cybertrap.Tests.EditMode.Floors3D
         }
 
         [Test]
+        public void Materials_ShareBar_FollowsTheTheme()
+        {
+            HostStateStyle style = Theme.Floors.HostState;
+            Material bar = Load("M_HostShareBar");
+
+            Assert.That(bar.GetVector("_Size"), Is.EqualTo(new Vector4(style.BarWidth, style.BarHeight)));
+            Assert.That(bar.GetFloat("_Drop"), Is.EqualTo(style.BarDrop));
+            Assert.That(bar.GetFloat("_Border"), Is.EqualTo(style.BarBorder));
+            Assert.That(bar.GetFloat("_StateStep"), Is.EqualTo(HostStatePalette.ColumnStep));
+            Vector2 healthy = PaletteLayout.CellCenterUv(PaletteLayout.HealthyColumn, PaletteLayout.DayRow);
+            Assert.That((Vector2)bar.GetVector("_HealthyUv"), Is.EqualTo(healthy));
+        }
+
+        [Test]
         public void Materials_Badge_HasOneAtlasCellPerState()
         {
             int states = Enum.GetValues(typeof(HostState)).Length;

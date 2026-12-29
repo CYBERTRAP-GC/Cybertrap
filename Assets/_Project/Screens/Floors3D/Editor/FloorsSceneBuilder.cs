@@ -27,6 +27,8 @@ namespace Cybertrap.Screens.Floors3D.Editor
         private const string PalettePath = "Assets/_Art/3D/T_Palette.png";
         private const string PaletteMaterialPath = Kit + "Materials/M_Palette.mat";
         private const string LitShader = "Universal Render Pipeline/Lit";
+        private const string ShareBarShader = "Cybertrap/HostShareBar";
+        private const string ShareBarMaterialPath = Kit + "States/M_HostShareBar.mat";
         private const float WallHeight = 3f;
         private const float WallOffset = 0.1f;
         private const float SectorHeight = 0.002f;
@@ -34,6 +36,7 @@ namespace Cybertrap.Screens.Floors3D.Editor
         private const float CasingDrop = 0.002f;
         private const float DeskTopHeight = 0.75f;
         private const float RackBadgeHeight = 2.3f;
+        private const float RackLabelHeight = 3.1f;
         private const float CameraFarPlane = 200f;
 
         private static readonly Vector3 RackSize = new Vector3(0.9f, 2f, 1.35f);
@@ -137,7 +140,8 @@ namespace Cybertrap.Screens.Floors3D.Editor
                 zones.Add(new FloorSite.Zone
                 {
                     DeskId = zone.DeskId,
-                    LabelAnchor = zone.LabelAnchor,
+                    Floor = zone.Desks.Length > 0 ? zone.Floor : default,
+                    LabelAnchor = zone.Racks.Length > 0 ? Above(zone.Racks) : default,
                     FirstStation = first,
                     StationCount = views.Count - first,
                 });
@@ -155,6 +159,12 @@ namespace Cybertrap.Screens.Floors3D.Editor
             site.Initialize(layout.Id, new Vector3(layout.Width, WallHeight, layout.Depth), floor, sides, corners,
                 zones.ToArray());
             return site;
+        }
+
+        private static Vector3 Above(Vector3[] racks)
+        {
+            var center = racks.Aggregate(Vector3.zero, (sum, rack) => sum + rack) / racks.Length;
+            return new Vector3(center.x, RackLabelHeight, center.z);
         }
 
         private static void BuildFloor(FloorsLayout.Site layout, Transform parent, Materials kit)
@@ -252,10 +262,12 @@ namespace Cybertrap.Screens.Floors3D.Editor
             tile.sharedMaterial = kit.HostTile;
             var badgeAt = at + new Vector3(0f, kit.Theme.Floors.HostState.BadgeHeight, MonitorOffset.z);
             var badge = Spawn("Badge", states, kit.BadgeQuad, badgeAt, 0f, kit.HostBadge);
+            var bar = Spawn("Bar", states, kit.BadgeQuad, badgeAt, 0f, kit.HostBar);
+            bar.enabled = false;
 
             var footprint = new Bounds(at + new Vector3(TileOffset.x, DeskVolume.y / 2f, TileOffset.z), DeskVolume);
             return new DeskView(string.Empty, HostState.Healthy, at + new Vector3(0f, 0f, MonitorOffset.z),
-                footprint, monitor, tile, badge, null);
+                footprint, monitor, tile, badge, null, bar);
         }
 
         // A rack is one server: its status bands carry the state, without a floor tile.
@@ -450,6 +462,7 @@ namespace Cybertrap.Screens.Floors3D.Editor
                 HostScreen = Load<Material>(Kit + "States/M_HostScreen.mat");
                 HostTile = Load<Material>(Kit + "States/M_HostTile.mat");
                 HostBadge = Load<Material>(Kit + "States/M_HostBadge.mat");
+                HostBar = LoadOrCreateShareBar(Theme);
                 Marker = Load<Material>(Kit + "States/M_SelectionMarker.mat");
                 Casing = Load<Material>(Kit + "States/M_SelectionCasing.mat");
                 BadgeQuad = Load<Mesh>(Kit + "States/BadgeQuad.asset");
@@ -471,6 +484,7 @@ namespace Cybertrap.Screens.Floors3D.Editor
             public Material HostScreen { get; }
             public Material HostTile { get; }
             public Material HostBadge { get; }
+            public Material HostBar { get; }
             public Material Marker { get; }
             public Material Casing { get; }
             public Mesh BadgeQuad { get; }
@@ -497,6 +511,30 @@ namespace Cybertrap.Screens.Floors3D.Editor
                 material.EnableKeyword("_SPECULARHIGHLIGHTS_OFF");
                 material.EnableKeyword("_ENVIRONMENTREFLECTIONS_OFF");
                 AssetDatabase.CreateAsset(material, PaletteMaterialPath);
+                return material;
+            }
+
+            // The values are the theme's, rewritten at each build so that a change in the theme reaches it.
+            private static Material LoadOrCreateShareBar(UITheme theme)
+            {
+                var material = AssetDatabase.LoadAssetAtPath<Material>(ShareBarMaterialPath);
+                if (material == null)
+                {
+                    material = new Material(Shader.Find(ShareBarShader)) { name = "M_HostShareBar" };
+                    AssetDatabase.CreateAsset(material, ShareBarMaterialPath);
+                }
+
+                var style = theme.Floors.HostState;
+                material.SetTexture("_Palette", Load<Texture2D>(PalettePath));
+                material.SetVector("_Size", new Vector4(style.BarWidth, style.BarHeight));
+                material.SetFloat("_Drop", style.BarDrop);
+                material.SetFloat("_Border", style.BarBorder);
+                material.SetFloat("_StateStep", HostStatePalette.ColumnStep);
+                material.SetVector("_HealthyUv",
+                    PaletteLayout.CellCenterUv(PaletteLayout.HealthyColumn, PaletteLayout.DayRow));
+                material.SetVector("_DarkUv",
+                    PaletteLayout.CellCenterUv(PaletteLayout.NightColumn, PaletteLayout.DayRow));
+                EditorUtility.SetDirty(material);
                 return material;
             }
 

@@ -32,6 +32,11 @@ namespace Cybertrap.Screens.Floors3D
         public struct Zone
         {
             public string DeskId;
+
+            /// <summary>Floor of a desk zone, x east and y north; empty for a server room.</summary>
+            public Rect Floor;
+
+            /// <summary>Where the name of a server room stands, above its racks.</summary>
             public Vector3 LabelAnchor;
             public int FirstStation;
             public int StationCount;

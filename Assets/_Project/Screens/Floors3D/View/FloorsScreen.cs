@@ -36,8 +36,10 @@ namespace Cybertrap.Screens.Floors3D
 
         // In the order of the IT model, which is the order of the tabs.
         private readonly List<FloorSite> _shown = new List<FloorSite>();
+        private readonly List<SiteStates> _states = new List<SiteStates>();
         private readonly List<string> _siteNames = new List<string>();
         private readonly List<HostState> _worst = new List<HostState>();
+        private FloorsContext _context;
         private FloorsHud _hud;
         private FloorsInput _input;
         private int _current;
@@ -49,6 +51,8 @@ namespace Cybertrap.Screens.Floors3D
         public IsometricRig Rig => _rig;
 
         public FloorSite CurrentSite => _shown[_current];
+
+        public SiteStates CurrentStates => _states[_current];
 
         public void Initialize(UITheme theme, StyleSheet[] styleSheets, GameObject world, Camera view,
             IsometricRig rig, SelectionView selection, CrisisView crisis, FloorSite[] sites)
@@ -71,6 +75,7 @@ namespace Cybertrap.Screens.Floors3D
                 root.styleSheets.Add(sheet);
             }
 
+            _context = context;
             foreach (var site in context.Model.Sites)
             {
                 var floor = Array.Find(_sites, candidate => candidate.SiteId == site.Id);
@@ -80,11 +85,13 @@ namespace Cybertrap.Screens.Floors3D
                     continue;
                 }
 
-                FloorsNames.Name(floor, context.Texts);
                 floor.gameObject.SetActive(false);
+                var states = new SiteStates(floor, context.Model, context.Texts, _theme.Floors.HostState.BarMinShare);
+                states.Refresh(context.Hosts);
                 _shown.Add(floor);
+                _states.Add(states);
                 _siteNames.Add(context.Texts.Get(site.NameKey));
-                _worst.Add(HostState.Healthy);
+                _worst.Add(states.Worst);
             }
 
             var colors = KitColors.Of(_theme, KitPalette.From(palette));
@@ -104,6 +111,7 @@ namespace Cybertrap.Screens.Floors3D
             _selection.Show(site.View);
             _rig.Show(site);
             _hud.ShowTabs(_siteNames, _worst, index, ShowSite);
+            _hud.ShowZones(site, ZoneTexts(site), _theme.Floors.HostState);
         }
 
         // The GDD has Tab go from one site to the next.
@@ -135,6 +143,52 @@ namespace Cybertrap.Screens.Floors3D
             _isShown = false;
             _world.SetActive(false);
             _hud.Hide();
+        }
+
+        /// <summary>Brings the desks and the tab markers up to the states of the hosts.</summary>
+        public void Refresh()
+        {
+            var isOutdated = false;
+            var isSelectionOutdated = false;
+            for (var i = 0; i < _states.Count; i++)
+            {
+                if (_states[i].Refresh(_context.Hosts))
+                {
+                    isOutdated |= _worst[i] != _states[i].Worst;
+                    isSelectionOutdated |= i == _current;
+                    _worst[i] = _states[i].Worst;
+                }
+            }
+
+            if (isOutdated)
+            {
+                _hud.ShowTabs(_siteNames, _worst, _current, ShowSite);
+            }
+
+            // The pictogram may have appeared or gone, and the line under the name changed.
+            if (isSelectionOutdated && _selection.Selected != DeskPicker.None)
+            {
+                _selection.Select(_selection.Selected);
+            }
+        }
+
+        private List<string> ZoneTexts(FloorSite site)
+        {
+            var states = _states[_current];
+            var texts = new List<string>();
+            foreach (var zone in site.Zones)
+            {
+                var hosts = 0;
+                for (var i = 0; i < zone.StationCount; i++)
+                {
+                    hosts += states.HostsOf(zone.FirstStation + i).Count;
+                }
+
+                var isServerRoom = !site.View.Desk(zone.FirstStation).HasTile;
+                texts.Add(FloorsNames.Zone(_context.Texts, zone.DeskId, hosts, isServerRoom));
+            }
+
+            return texts;
         }
 
         private FloorsInput NewInput()
@@ -173,6 +227,16 @@ namespace Cybertrap.Screens.Floors3D
 
             var keyboardStep = _theme.Floors.Camera.KeyboardPanSpeed * _camera.pixelHeight * Time.unscaledDeltaTime;
             _input.Read(Mouse.current, Keyboard.current, keyboardStep);
+            Refresh();
+        }
+
+        // After the rig moved the camera.
+        private void LateUpdate()
+        {
+            if (_isShown)
+            {
+                _hud.Follow(_camera, CurrentSite.transform.position);
+            }
         }
     }
 }

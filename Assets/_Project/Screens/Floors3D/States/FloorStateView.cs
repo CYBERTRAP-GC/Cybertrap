@@ -26,6 +26,8 @@ namespace Cybertrap.Screens.Floors3D
 
         public void SetState(int desk, HostState state) => _desks[desk].Show(state, _theme.Floors.HostState.ShowHealthyBadge);
 
+        public void SetShare(int desk, uint shares, bool mixed) => _desks[desk].ShowShares(shares, mixed);
+
         /// <summary>The renderer user values are not saved with the scene: they are set again on load.</summary>
         public void Refresh()
         {

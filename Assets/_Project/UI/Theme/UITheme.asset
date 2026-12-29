@@ -93,9 +93,14 @@ MonoBehaviour:
     _hostState:
       _pictograms: {fileID: 2800000, guid: c92dbccd9c3624342814b989d6405025, type: 3}
       _badgeDiameter: 0.48
-      _badgeHeight: 1.55
+      _badgeHeight: 1.72
       _tileOpacity: 0.6
       _showHealthyBadge: 0
+      _barWidth: 0.9
+      _barHeight: 0.13
+      _barGap: 0.03
+      _barBorder: 0.018
+      _barMinShare: 0.06
     _selection:
       _labelFont: {fileID: 12800000, guid: e58d9f4de8035bb48a90645c2281c99b, type: 3}
       _width: 2.2
@@ -105,7 +110,7 @@ MonoBehaviour:
       _dashLength: 0.24
       _gapLength: 0.16
       _floorOffset: 0.012
-      _labelHeight: 1.82
+      _labelHeight: 1.99
       _bareLabelHeight: 1.3
       _fontSize: 17
       _padding: {x: 12, y: 7}
