@@ -48,6 +48,7 @@ namespace Cybertrap.UI.Theme
         public const int KitCounterColumn = 9;
         public const int KitSkinColumn = 10;
         public const int KitClothingColumn = 11;
+        public const int KitFloorSectorColumn = 12;
 
         /// <summary>Cells nobody uses yet are painted with this color, so a wrong UV shows at once.</summary>
         public static readonly Color UnusedColor = Color.magenta;
@@ -109,6 +110,7 @@ namespace Cybertrap.UI.Theme
             yield return new Cell(KitCounterColumn, KitRow, kit.Counter);
             yield return new Cell(KitSkinColumn, KitRow, kit.Skin);
             yield return new Cell(KitClothingColumn, KitRow, kit.Clothing);
+            yield return new Cell(KitFloorSectorColumn, KitRow, kit.FloorSector);
         }
 
         private static IEnumerable<Cell> PaletteCells(PaletteSet set, int row, HostStateColors states)

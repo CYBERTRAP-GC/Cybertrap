@@ -11,17 +11,28 @@ namespace Cybertrap.Screens.Floors3D
         [SerializeField] private FloorStateView _floor;
         [SerializeField] private Camera _camera;
         [SerializeField] private MeshRenderer _marker;
+
+        [Tooltip("The square of a server rack, which is much smaller than a desk.")]
+        [SerializeField] private MeshRenderer _rackMarker;
         [SerializeField] private RectTransform _label;
         [SerializeField] private Text _hostName;
         [SerializeField] private int _selected = DeskPicker.None;
 
         public int Selected => _selected;
 
+        /// <summary>Another floor is on display: its desks are the ones that can be selected.</summary>
+        public void Show(FloorStateView floor)
+        {
+            _floor = floor;
+            Select(DeskPicker.None);
+        }
+
         public void Select(int desk)
         {
             _selected = desk;
             var shown = desk != DeskPicker.None;
-            _marker.gameObject.SetActive(shown);
+            _marker.gameObject.SetActive(false);
+            _rackMarker.gameObject.SetActive(false);
             _label.gameObject.SetActive(shown);
             if (!shown)
             {
@@ -30,8 +41,11 @@ namespace Cybertrap.Screens.Floors3D
 
             var view = _floor.Desk(desk);
             var style = _theme.Floors.Selection;
+            var marker = view.HasTile ? _marker : _rackMarker;
             var center = view.Footprint.center;
-            _marker.transform.position = new Vector3(center.x, style.FloorOffset, center.z);
+            var floorHeight = view.Footprint.min.y + style.FloorOffset;
+            marker.gameObject.SetActive(true);
+            marker.transform.position = new Vector3(center.x, floorHeight, center.z);
             _hostName.text = view.HostName;
             _label.sizeDelta = new Vector2(_hostName.preferredWidth, style.FontSize) + 2f * style.Padding;
             Place();

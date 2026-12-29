@@ -12,6 +12,7 @@
         "Cybertrap.UI",
         "Cybertrap.UI.Editor",
         "Cybertrap.Screens.Floors3D",
+        "Cybertrap.Screens.Floors3D.Editor",
         "Cybertrap.Screens.NetworkMap",
         "Cybertrap.Screens.Soc"
     ],

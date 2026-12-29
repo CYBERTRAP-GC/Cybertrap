@@ -15,7 +15,7 @@ namespace Cybertrap.Tests.PlayMode.Shell
     public sealed class ScreenSwitchTests
     {
         private const string BootScene = "Boot";
-        private const string FloorsScene = "OfficeMapPrototype";
+        private const string FloorsScene = "Screen_Floors";
         private const string NetworkScene = "Screen_Network";
         private const string SocScene = "Screen_Soc";
         private const float LoadTimeout = 10f;
@@ -67,13 +67,13 @@ namespace Cybertrap.Tests.PlayMode.Shell
 
             Scene floors = SceneManager.GetSceneByName(FloorsScene);
             Assert.That(floors.isLoaded, Is.True, "a screen stays loaded once visited");
-            Assert.That(floors.GetRootGameObjects().Any(root => root.activeSelf), Is.False);
+            Assert.That(ActiveCamerasOf(floors), Is.Empty, "a hidden screen draws nothing");
             Assert.That(Tab("network").ClassListContains(ScreenBar.ActiveClass), Is.True);
 
             Click(Tab("floors"));
             yield return null;
 
-            Assert.That(floors.GetRootGameObjects().Any(root => root.activeSelf), Is.True);
+            Assert.That(ActiveCamerasOf(floors), Is.Not.Empty);
             Scene network = SceneManager.GetSceneByName(NetworkScene);
             Assert.That(network.GetRootGameObjects().Any(root => root.activeSelf), Is.False);
         }
@@ -231,9 +231,15 @@ namespace Cybertrap.Tests.PlayMode.Shell
 
         private static Camera CameraOf(string scene)
         {
-            return SceneManager.GetSceneByName(scene).GetRootGameObjects()
-                .SelectMany(root => root.GetComponentsInChildren<Camera>())
-                .Single();
+            return ActiveCamerasOf(SceneManager.GetSceneByName(scene)).Single();
+        }
+
+        private static Camera[] ActiveCamerasOf(Scene scene)
+        {
+            return scene.GetRootGameObjects()
+                .SelectMany(root => root.GetComponentsInChildren<Camera>(true))
+                .Where(camera => camera.isActiveAndEnabled)
+                .ToArray();
         }
 
         private static VisualElement Root()

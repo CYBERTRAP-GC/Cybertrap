@@ -6,6 +6,7 @@ using Cybertrap.Content.Text;
 using Cybertrap.Core.Commands;
 using Cybertrap.Core.Screens;
 using Cybertrap.Core.Text;
+using Cybertrap.Screens.Floors3D;
 using Cybertrap.Screens.Soc.View;
 using Cybertrap.Session;
 using Cybertrap.UI.Shell;
@@ -116,7 +117,8 @@ namespace Cybertrap.App
             _shell.Show(context, palette);
 
             SocContext soc = SocContexts.Of(_session, context.Texts, context.Actor);
-            var feeder = new ScreenFeeder(data.Model, context.Texts, _theme, palette, soc);
+            var floors = new FloorsContext { Model = data.Model, Texts = context.Texts };
+            var feeder = new ScreenFeeder(data.Model, context.Texts, _theme, palette, soc, floors);
             _screens = new ScreenDirector(context.Screens, new ScreenStage(feeder.Feed), _shell, context.Texts);
         }
     }

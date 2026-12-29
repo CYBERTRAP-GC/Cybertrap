@@ -9,6 +9,7 @@ namespace Cybertrap.UI.Theme
     {
         [SerializeField] private HostStateStyle _hostState = new HostStateStyle();
         [SerializeField] private SelectionStyle _selection = new SelectionStyle();
+        [SerializeField] private FloorCameraStyle _camera = new FloorCameraStyle();
 
         [Header("Day and crisis light (Crisis01 = 0 and 1)")]
         [SerializeField] private SceneLightStyle _dayLight =
@@ -22,6 +23,8 @@ namespace Cybertrap.UI.Theme
         public HostStateStyle HostState => _hostState;
 
         public SelectionStyle Selection => _selection;
+
+        public FloorCameraStyle Camera => _camera;
 
         public SceneLightStyle DayLight => _dayLight;
 

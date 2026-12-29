@@ -1,5 +1,6 @@
 using Cybertrap.Core.Model;
 using Cybertrap.Core.Text;
+using Cybertrap.Screens.Floors3D;
 using Cybertrap.Screens.NetworkMap.View;
 using Cybertrap.Screens.Soc.View;
 using Cybertrap.UI.Theme;
@@ -19,14 +20,17 @@ namespace Cybertrap.App.Screens
         private readonly UITheme _theme;
         private readonly PaletteSet _palette;
         private readonly SocContext _soc;
+        private readonly FloorsContext _floors;
 
-        public ScreenFeeder(ItModel model, TextTable texts, UITheme theme, PaletteSet palette, SocContext soc)
+        public ScreenFeeder(ItModel model, TextTable texts, UITheme theme, PaletteSet palette, SocContext soc,
+            FloorsContext floors)
         {
             _model = model;
             _texts = texts;
             _theme = theme;
             _palette = palette;
             _soc = soc;
+            _floors = floors;
         }
 
         public void Feed(Scene scene)
@@ -43,6 +47,12 @@ namespace Cybertrap.App.Screens
                 if (soc != null)
                 {
                     soc.Show(_soc, _palette);
+                }
+
+                var floors = root.GetComponentInChildren<FloorsScreen>(true);
+                if (floors != null)
+                {
+                    floors.Show(_floors, _palette);
                 }
             }
         }

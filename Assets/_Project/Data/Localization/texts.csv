@@ -84,3 +84,21 @@ save.done,Partie sauvegardée
 save.failed,La partie n'a pas pu être sauvegardée
 load.done,Partie rechargée
 load.failed,La sauvegarde n'a pas pu être rechargée
+zone.paris-finance,Finance
+zone.paris-backoffice,Back-office
+zone.paris-it,Support IT
+zone.paris-direction,Direction
+zone.paris-serveurs,Salle serveurs
+zone.londres-marches,Salle de marchés
+zone.londres-support,Support et conformité
+zone.londres-serveurs,Local technique
+zone.stockholm-bureaux,Bureaux
+zone.stockholm-technique,Baie de sauvegarde
+zone.istanbul-bureaux,Bureaux
+zone.istanbul-technique,Local technique
+floors.station,{0} · îlot {1}
+floors.rack,{0} · serveur {1}
+floors.turn_left,Pivoter à gauche
+floors.turn_right,Pivoter à droite
+floors.whole_floor,Vue d'ensemble
+floors.help,Clic : choisir · second clic : zoomer · molette · glisser · A / E : pivoter · Tab : changer de site · F : vue d'ensemble

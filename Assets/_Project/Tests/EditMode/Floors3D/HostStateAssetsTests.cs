@@ -39,6 +39,15 @@ namespace Cybertrap.Tests.EditMode.Floors3D
             Assert.That(Load(name).GetFloat("_StateStep"), Is.EqualTo(HostStatePalette.ColumnStep));
         }
 
+        [TestCase("M_HostScreen")]
+        [TestCase("M_HostTile")]
+        public void Materials_StateShader_MovesTheHealthyCellOnly(string name)
+        {
+            Vector2 healthy = PaletteLayout.CellCenterUv(PaletteLayout.HealthyColumn, PaletteLayout.DayRow);
+
+            Assert.That(Load(name).GetFloat("_HealthyU"), Is.EqualTo(healthy.x));
+        }
+
         [Test]
         public void Materials_Badge_HasOneAtlasCellPerState()
         {

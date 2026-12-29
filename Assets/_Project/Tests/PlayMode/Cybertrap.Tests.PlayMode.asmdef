@@ -7,6 +7,7 @@
         "Cybertrap.Core",
         "Cybertrap.Content",
         "Cybertrap.UI",
+        "Cybertrap.Screens.Floors3D",
         "Unity.InputSystem",
         "Unity.InputSystem.TestFramework"
     ],
