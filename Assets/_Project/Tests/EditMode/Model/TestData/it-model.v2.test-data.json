@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 2,
+  "description": "Test data for the version 2 loader and validator tests. It is not scenario content.",
+  "sites": [
+    { "id": "paris", "nameKey": "site.paris", "activityWeight": 60, "utcOffsetHours": 1, "headquarters": true },
+    { "id": "london", "nameKey": "site.london", "activityWeight": 40, "utcOffsetHours": 0, "marketCritical": true }
+  ],
+  "desks": [
+    { "id": "par-open-1", "site": "paris", "zone": "open-space" },
+    { "id": "par-server-room", "site": "paris", "zone": "server-room" },
+    { "id": "lon-trading-1", "site": "london", "zone": "trading-floor" }
+  ],
+  "vlans": [
+    { "id": "par-users", "site": "paris", "tag": 10, "subnet": "10.1.10.0/24", "kind": "users" },
+    { "id": "par-servers", "site": "paris", "tag": 20, "subnet": "10.1.20.0/24", "kind": "servers" },
+    { "id": "par-it", "site": "paris", "tag": 30, "subnet": "10.1.30.0/24", "kind": "users" },
+    { "id": "lon-users", "site": "london", "tag": 10, "subnet": "10.2.10.0/24", "kind": "users" }
+  ],
+  "devices": [
+    { "id": "par-fw", "site": "paris", "kind": "firewall", "vlans": [ "par-users", "par-servers", "par-it" ] },
+    { "id": "par-vpn", "site": "paris", "kind": "vpnGateway", "vlans": [ "par-servers", "par-it" ] },
+    { "id": "lon-vpn", "site": "london", "kind": "vpnGateway", "vlans": [ "lon-users" ] }
+  ],
+  "links": [
+    { "id": "par-fw-vpn", "kind": "lan", "from": "par-fw", "to": "par-vpn" },
+    { "id": "par-lon-vpn", "kind": "vpn", "from": "par-vpn", "to": "lon-vpn" }
+  ],
+  "routes": [
+    { "fromVlan": "par-users", "toVlan": "par-servers", "via": "par-fw", "protocols": [ "SMB", "HTTPS" ] },
+    { "fromVlan": "par-it", "toVlan": "par-users", "via": "par-fw" }
+  ],
+  "interSiteFlows": [
+    { "fromVlan": "lon-users", "toVlan": "par-servers", "link": "par-lon-vpn", "protocols": [ "SMB" ] },
+    { "fromVlan": "par-it", "toVlan": "lon-users", "link": "par-lon-vpn", "protocols": [ "RDP" ] }
+  ],
+  "hostGroups": [
+    {
+      "id": "par-workstations", "site": "paris", "vlan": "par-users", "desk": "par-open-1",
+      "count": 4, "namePattern": "PAR-WS-{0:000}", "startIndex": 1, "edr": true
+    },
+    {
+      "id": "par-it-workstations", "site": "paris", "vlan": "par-it", "desk": "par-open-1",
+      "count": 2, "namePattern": "PAR-IT-{0:000}", "startIndex": 1, "edr": true, "itStaff": true,
+      "strongAuthentication": true
+    },
+    {
+      "id": "lon-workstations", "site": "london", "vlan": "lon-users", "desk": "lon-trading-1",
+      "count": 3, "namePattern": "LON-WS-{0:000}", "startIndex": 1
+    }
+  ],
+  "hosts": [
+    {
+      "id": "PAR-DC-01", "site": "paris", "vlan": "par-servers", "desk": "par-server-room",
+      "role": "domainController", "edr": true
+    },
+    { "id": "PAR-BAK-01", "site": "paris", "vlan": "par-servers", "desk": "par-server-room", "role": "backup" }
+  ],
+  "accounts": [
+    {
+      "id": "adm-domain", "kind": "admin", "privilege": "domain", "hosts": [ "PAR-DC-01" ],
+      "strongAuthentication": true
+    }
+  ],
+  "backups": [
+    { "id": "bak-online", "kind": "online", "host": "PAR-BAK-01", "covers": [ "PAR-DC-01" ] },
+    { "id": "bak-tapes", "kind": "offline", "covers": [ "PAR-DC-01", "PAR-BAK-01" ] }
+  ]
+}

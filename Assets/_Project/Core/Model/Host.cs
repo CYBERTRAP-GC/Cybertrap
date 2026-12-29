@@ -6,7 +6,7 @@ namespace Cybertrap.Core.Model
     {
         public Host(
             int index, string id, int siteIndex, int vlanIndex, int deskIndex, HostRole role,
-            IReadOnlyList<int> reachFromVlans)
+            IReadOnlyList<int> reachFromVlans, bool hasEdr, bool isItStaff)
         {
             Index = index;
             Id = id;
@@ -15,6 +15,8 @@ namespace Cybertrap.Core.Model
             DeskIndex = deskIndex;
             Role = role;
             ReachFromVlans = reachFromVlans;
+            HasEdr = hasEdr;
+            IsItStaff = isItStaff;
         }
 
         public int Index { get; }
@@ -29,5 +31,11 @@ namespace Cybertrap.Core.Model
 
         /// <summary>VLANs allowed to reach this host. Empty means the routes decide.</summary>
         public IReadOnlyList<int> ReachFromVlans { get; }
+
+        /// <summary>Protected by an EDR, which slows the attack down and may raise an alert.</summary>
+        public bool HasEdr { get; }
+
+        /// <summary>A workstation of the IT team, where privileged accounts may be captured.</summary>
+        public bool IsItStaff { get; }
     }
 }
