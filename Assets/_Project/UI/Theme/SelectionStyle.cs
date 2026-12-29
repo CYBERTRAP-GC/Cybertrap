@@ -15,7 +15,7 @@ namespace Cybertrap.UI.Theme
         [SerializeField] private float _dashLength = 0.24f;
         [SerializeField] private float _gapLength = 0.16f;
         [SerializeField] private float _floorOffset = 0.012f;
-        [SerializeField] private float _labelHeight = 1.82f;
+        [SerializeField] private float _labelHeight = 1.99f;
         [SerializeField] private float _bareLabelHeight = 1.3f;
         [SerializeField] private int _fontSize = 17;
         [SerializeField] private Vector2 _padding = new Vector2(12f, 7f);

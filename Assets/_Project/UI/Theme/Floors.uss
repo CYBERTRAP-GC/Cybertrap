@@ -8,3 +8,9 @@
 .floors-help { position: absolute; right: 24px; bottom: 20px; min-height: 40px; justify-content: center;
     padding: 0 14px; }
 .kit .floors-help__text { font-size: 15px; }
+
+/* Zone names over the floor: centred under their anchor, or above it for a server room. */
+.floors-zones { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.floors-zone { position: absolute; translate: -50% 0; padding: 3px 10px; }
+.floors-zone--above { translate: -50% -100%; }
+.kit .floors-zone__text { font-size: 15px; white-space: nowrap; }

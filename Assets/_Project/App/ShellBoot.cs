@@ -117,7 +117,7 @@ namespace Cybertrap.App
             _shell.Show(context, palette);
 
             SocContext soc = SocContexts.Of(_session, context.Texts, context.Actor);
-            var floors = new FloorsContext { Model = data.Model, Texts = context.Texts };
+            var floors = new FloorsContext { Model = data.Model, Texts = context.Texts, Hosts = _session.Hosts };
             var feeder = new ScreenFeeder(data.Model, context.Texts, _theme, palette, soc, floors);
             _screens = new ScreenDirector(context.Screens, new ScreenStage(feeder.Feed), _shell, context.Texts);
         }

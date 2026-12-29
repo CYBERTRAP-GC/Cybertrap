@@ -97,7 +97,13 @@ zone.stockholm-technique,Baie de sauvegarde
 zone.istanbul-bureaux,Bureaux
 zone.istanbul-technique,Local technique
 floors.station,{0} · îlot {1}
-floors.rack,{0} · serveur {1}
+floors.rack,{0} · {1}
+floors.station_hosts,{0} postes
+floors.state_count,{0} : {1}
+floors.zone_workstations_one,{0} · {1} poste
+floors.zone_workstations_many,{0} · {1} postes
+floors.zone_servers_one,{0} · {1} serveur
+floors.zone_servers_many,{0} · {1} serveurs
 floors.turn_left,Pivoter à gauche
 floors.turn_right,Pivoter à droite
 floors.whole_floor,Vue d'ensemble

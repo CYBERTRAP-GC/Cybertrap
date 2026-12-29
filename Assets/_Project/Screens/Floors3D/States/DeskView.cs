@@ -20,8 +20,14 @@ namespace Cybertrap.Screens.Floors3D
         [SerializeField] private MeshRenderer _badge;
         [SerializeField] private GameObject _reaction;
 
+        [Tooltip("Proportion bar of a desk whose hosts differ (decision D9). A rack has none.")]
+        [SerializeField] private MeshRenderer _bar;
+
+        private uint _shares;
+        private bool _isMixed;
+
         public DeskView(string hostName, HostState state, Vector3 anchor, Bounds footprint,
-            MeshRenderer screen, MeshRenderer tile, MeshRenderer badge, GameObject reaction)
+            MeshRenderer screen, MeshRenderer tile, MeshRenderer badge, GameObject reaction, MeshRenderer bar = null)
         {
             _hostName = hostName;
             _state = state;
@@ -31,11 +37,26 @@ namespace Cybertrap.Screens.Floors3D
             _tile = tile;
             _badge = badge;
             _reaction = reaction;
+            _bar = bar;
         }
 
         public string HostName => _hostName;
 
         public bool HasTile => _tile != null;
+
+        public bool BarShown => _bar != null && _bar.enabled;
+
+        /// <param name="shares">The five shares packed by <see cref="ShareCode"/>.</param>
+        public void ShowShares(uint shares, bool mixed)
+        {
+            _shares = shares;
+            _isMixed = mixed;
+            if (_bar != null)
+            {
+                _bar.SetShaderUserValue(shares);
+                _bar.enabled = mixed;
+            }
+        }
 
         /// <summary>The name is player text: the screen sets it from the language tables.</summary>
         public void SetName(string hostName) => _hostName = hostName;
@@ -46,6 +67,9 @@ namespace Cybertrap.Screens.Floors3D
 
         /// <summary>Floor point under the monitor: the pictogram and the label stand above it.</summary>
         public Vector3 Anchor => _anchor;
+
+        /// <summary>World position of the centre of the pictogram.</summary>
+        public Vector3 BadgePosition => _badge.transform.position;
 
         /// <summary>Volume of the desk and its seat, for picking and for the selection square.</summary>
         public Bounds Footprint => _footprint;
@@ -68,6 +92,9 @@ namespace Cybertrap.Screens.Floors3D
             {
                 _reaction.SetActive(state == HostState.Infected || state == HostState.Encrypted);
             }
+
+            // Renderer user values are lost when a floor is switched off and on again.
+            ShowShares(_shares, _isMixed);
         }
     }
 }

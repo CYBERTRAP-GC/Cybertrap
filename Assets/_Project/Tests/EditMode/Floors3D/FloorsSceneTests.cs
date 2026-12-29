@@ -90,19 +90,6 @@ namespace Cybertrap.Tests.EditMode.Floors3D
         }
 
         [Test]
-        public void Names_GiveEachStationItsZoneAndNumber()
-        {
-            TextTable texts = DataFiles.LoadTextTable();
-            var paris = _sites.Single(site => site.SiteId == "paris");
-
-            FloorsNames.Name(paris, texts);
-
-            var finance = paris.Zones.Single(zone => zone.DeskId == "paris-finance");
-            Assert.That(paris.View.Desk(finance.FirstStation + 1).HostName,
-                Is.EqualTo(texts.Format(FloorsConstants.StationNameKey, texts.Get("zone.paris-finance"), 2)));
-        }
-
-        [Test]
         public void Floors_AreRenderedWithNoMissingPiece()
         {
             var renderers = _sites.SelectMany(site => site.GetComponentsInChildren<MeshRenderer>(true)).ToArray();

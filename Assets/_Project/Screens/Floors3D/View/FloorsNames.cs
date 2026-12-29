@@ -1,23 +1,22 @@
+using Cybertrap.Core.Model;
 using Cybertrap.Core.Text;
 
 namespace Cybertrap.Screens.Floors3D
 {
-    /// <summary>Player names of the desks and racks, from the language tables.</summary>
+    /// <summary>Text keys and lines built from the data, for the floors screen.</summary>
     public static class FloorsNames
     {
-        /// <summary>Gives every desk and rack of a site its name: its zone and its number in the zone.</summary>
-        public static void Name(FloorSite site, TextTable texts)
+        /// <summary>The same words as on the host sheet of the SOC screen.</summary>
+        public static string StateKey(HostState state) =>
+            FloorsConstants.StateKeyPrefix + state.ToString().ToLowerInvariant();
+
+        /// <summary>The line over a zone: its name and how many workstations or servers it holds.</summary>
+        public static string Zone(TextTable texts, string deskId, int hosts, bool servers)
         {
-            foreach (var zone in site.Zones)
-            {
-                var zoneName = texts.Get(FloorsConstants.ZoneKeyPrefix + zone.DeskId);
-                for (var i = 0; i < zone.StationCount; i++)
-                {
-                    var station = site.View.Desk(zone.FirstStation + i);
-                    var key = station.HasTile ? FloorsConstants.StationNameKey : FloorsConstants.RackNameKey;
-                    station.SetName(texts.Format(key, zoneName, i + 1));
-                }
-            }
+            var key = servers
+                ? hosts == 1 ? FloorsConstants.ZoneServerKey : FloorsConstants.ZoneServersKey
+                : hosts == 1 ? FloorsConstants.ZoneWorkstationKey : FloorsConstants.ZoneWorkstationsKey;
+            return texts.Format(key, texts.Get(FloorsConstants.ZoneKeyPrefix + deskId), hosts);
         }
     }
 }

@@ -9,5 +9,8 @@ namespace Cybertrap.Screens.Floors3D
         public ItModel Model { get; set; }
 
         public TextTable Texts { get; set; }
+
+        /// <summary>The state of every host, read at each frame.</summary>
+        public IHostStates Hosts { get; set; }
     }
 }

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Cybertrap.Core.Model;
 using Cybertrap.Core.Text;
 using Cybertrap.UI.Kit;
+using Cybertrap.UI.Theme;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -17,6 +18,7 @@ namespace Cybertrap.Screens.Floors3D
         private readonly VisualElement _root;
         private readonly VisualElement _screen;
         private readonly VisualElement _tabs;
+        private readonly ZoneLabels _zones = new ZoneLabels();
         private KitColors _colors;
 
         public FloorsHud(VisualElement root, TextTable texts, KitColors colors, Action<int> turned, Action wholeFloor)
@@ -35,6 +37,8 @@ namespace Cybertrap.Screens.Floors3D
             _screen.pickingMode = PickingMode.Ignore;
             _tabs = Kit.Box("floors-tabs");
             _tabs.pickingMode = PickingMode.Ignore;
+            // Under the controls: a label never hides a button.
+            _screen.Add(_zones.Root);
             _screen.Add(_tabs);
             _screen.Add(NewControls(texts, turned, wholeFloor));
             _screen.Add(NewHelp(texts));
@@ -53,6 +57,15 @@ namespace Cybertrap.Screens.Floors3D
             }));
             Paint();
         }
+
+        public void ShowZones(FloorSite site, IReadOnlyList<string> texts, HostStateStyle pictograms)
+        {
+            _zones.Show(site, texts, pictograms);
+            Paint();
+        }
+
+        /// <summary>The camera moves: the zone labels follow it.</summary>
+        public void Follow(Camera view, Vector3 origin) => _zones.Place(view, origin);
 
         public void Show(float coveredTop)
         {

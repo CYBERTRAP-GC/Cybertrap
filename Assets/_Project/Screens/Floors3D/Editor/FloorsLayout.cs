@@ -29,7 +29,6 @@ namespace Cybertrap.Screens.Floors3D.Editor
         public sealed class Zone
         {
             public string DeskId;
-            public Vector3 LabelAnchor;
 
             /// <summary>The tinted floor of the zone: west, east, south and north edges.</summary>
             public Rect Floor;
@@ -128,30 +127,26 @@ namespace Cybertrap.Screens.Floors3D.Editor
                     new Zone
                     {
                         DeskId = "paris-backoffice", Floor = Area(-11.7f, 1.3f, -7.9f, -2.9f),
-                        LabelAnchor = new Vector3(-13.2f, 0f, -5f),
                         Desks = Block(new[] { -10.2f, -7.6f, -5f, -2.4f, 0.2f }, new[] { -6.6f, -3.9f }),
                     },
                     new Zone
                     {
                         DeskId = "paris-finance", Floor = Area(-10.9f, -2.9f, 0.4f, 5.4f),
-                        LabelAnchor = new Vector3(-13.2f, 0f, 2.8f),
                         Desks = Block(new[] { -9.4f, -6.8f, -4.2f }, new[] { 1.7f, 4.4f }),
                     },
                     new Zone
                     {
                         DeskId = "paris-it", Floor = Area(0.3f, 8.6f, 0.6f, 3.2f),
-                        LabelAnchor = new Vector3(3.35f, 0.2f, -0.55f),
                         Desks = Block(new[] { 1.9f, 4.6f, 7.3f }, new[] { 1.8f }),
                     },
                     new Zone
                     {
                         DeskId = "paris-direction", Floor = Area(4.3f, 11.8f, -8.8f, -3.2f),
-                        LabelAnchor = new Vector3(10f, 0f, -10f),
                         Desks = new[] { new Desk(5.8f, -6f, 2), new Desk(8.2f, -6f, 2), new Desk(10.6f, -6f, 2) },
                     },
                     new Zone
                     {
-                        DeskId = "paris-serveurs", LabelAnchor = new Vector3(2.4f, 3.5f, 9f), Racks = racks,
+                        DeskId = "paris-serveurs", Racks = racks,
                     },
                 },
             };
@@ -171,18 +166,16 @@ namespace Cybertrap.Screens.Floors3D.Editor
                 new Zone
                 {
                     DeskId = "londres-marches", Floor = Area(-8.9f, -0.7f, -4.1f, 1.2f),
-                    LabelAnchor = new Vector3(-4.8f, 0f, -5f),
                     Desks = Block(new[] { -7.4f, -4.8f, -2.2f }, new[] { -2.8f, -0.1f }),
                 },
                 new Zone
                 {
                     DeskId = "londres-support", Floor = Area(1.1f, 6.7f, -4.1f, 1.2f),
-                    LabelAnchor = new Vector3(3.9f, 0f, -5f),
                     Desks = Block(new[] { 2.6f, 5.2f }, new[] { -2.8f, -0.1f }),
                 },
                 new Zone
                 {
-                    DeskId = "londres-serveurs", LabelAnchor = new Vector3(8f, 3.5f, 8f),
+                    DeskId = "londres-serveurs",
                     Racks = new[] { new Vector3(7f, 0f, 6f), new Vector3(8.2f, 0f, 6f), new Vector3(9.4f, 0f, 6f) },
                 },
             },
@@ -202,12 +195,11 @@ namespace Cybertrap.Screens.Floors3D.Editor
                 new Zone
                 {
                     DeskId = "stockholm-bureaux", Floor = Area(-5.1f, 0.5f, -3.9f, 1.4f),
-                    LabelAnchor = new Vector3(-2.3f, 0f, -4.8f),
                     Desks = Block(new[] { -3.6f, -1f }, new[] { -2.6f, 0.1f }),
                 },
                 new Zone
                 {
-                    DeskId = "stockholm-technique", LabelAnchor = new Vector3(5f, 3.5f, 7f),
+                    DeskId = "stockholm-technique",
                     Racks = new[] { new Vector3(4.4f, 0f, 5.2f), new Vector3(5.6f, 0f, 5.2f) },
                 },
             },
@@ -227,12 +219,11 @@ namespace Cybertrap.Screens.Floors3D.Editor
                 new Zone
                 {
                     DeskId = "istanbul-bureaux", Floor = Area(-6.9f, 1.3f, -3.9f, 1.4f),
-                    LabelAnchor = new Vector3(-2.8f, 0f, -4.8f),
                     Desks = Block(new[] { -5.4f, -2.8f, -0.2f }, new[] { -2.6f, 0.1f }),
                 },
                 new Zone
                 {
-                    DeskId = "istanbul-technique", LabelAnchor = new Vector3(6f, 3.5f, 7f),
+                    DeskId = "istanbul-technique",
                     Racks = new[] { new Vector3(5.4f, 0f, 5.2f), new Vector3(6.6f, 0f, 5.2f) },
                 },
             },
