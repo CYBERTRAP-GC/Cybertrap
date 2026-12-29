@@ -52,6 +52,7 @@ Each module folder holds one `.asmdef` named after its assembly (`Assets/_Projec
 | `Cybertrap.Core` | nothing |
 | `Cybertrap.Simulation`, `Scenario`, `Economy`, `Content`, `UI` | `Core` |
 | `Cybertrap.Screens.*`, `Cybertrap.UI.Editor`, `Cybertrap.Sandbox.*` | `Core`, `UI` |
+| `Cybertrap.Screens.*.Editor` | `Core`, `UI`, its own screen |
 | `Cybertrap.Session` | `Core`, `Simulation`, `Scenario`, `Economy`, `Content` |
 | `Cybertrap.DevTools` | `Core`, `Simulation`, `Content` |
 | `Cybertrap.App`, tests | anything |

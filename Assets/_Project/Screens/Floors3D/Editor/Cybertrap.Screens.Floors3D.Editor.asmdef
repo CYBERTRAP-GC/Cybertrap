@@ -1,0 +1,21 @@
+{
+    "name": "Cybertrap.Screens.Floors3D.Editor",
+    "rootNamespace": "Cybertrap.Screens.Floors3D.Editor",
+    "references": [
+        "Cybertrap.Core",
+        "Cybertrap.UI",
+        "Cybertrap.Screens.Floors3D",
+        "UnityEngine.UI"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

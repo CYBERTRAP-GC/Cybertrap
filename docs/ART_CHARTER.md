@@ -59,6 +59,7 @@ Rules:
 | Glass | `#CFE3F4` | Plant pot | `#8A6B52` |
 | Desk top | `#ECF1F4` | Counter | `#94A3B3` |
 | Skin | `#E7C3A0` | Clothing | `#5B7FA6` |
+| Floor of a zone | `#B4C0CD` | | |
 
 ## 4. 3D
 

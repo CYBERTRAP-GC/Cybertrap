@@ -3,7 +3,7 @@
   "screens": [
     {
       "id": "floors",
-      "scene": "OfficeMapPrototype",
+      "scene": "Screen_Floors",
       "key": 1,
       "roles": ["SystemsAdmin"],
       "unlockAct": 1,

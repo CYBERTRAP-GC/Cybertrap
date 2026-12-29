@@ -47,6 +47,7 @@ MonoBehaviour:
     _counter: {r: 0.5803922, g: 0.6392157, b: 0.7019608, a: 1}
     _skin: {r: 0.9058824, g: 0.7647059, b: 0.627451, a: 1}
     _clothing: {r: 0.3568627, g: 0.4980392, b: 0.6509804, a: 1}
+    _floorSector: {r: 0.7058824, g: 0.7529412, b: 0.8, a: 1}
   _networkMapSizes:
     _deviceWidth: 4
     _deviceHeight: 2.6
@@ -110,6 +111,19 @@ MonoBehaviour:
       _padding: {x: 12, y: 7}
       _borderWidth: 1.5
       _leaderLength: 18
+    _camera:
+      _pitch: 30
+      _baseYaw: 45
+      _distance: 60
+      _fitMargin: 0.03
+      _deskHalfHeight: 2.6
+      _deskFocusHeight: 0.8
+      _zoomStep: 1.18
+      _turnSeconds: 0.35
+      _followRate: 12
+      _keyboardPanSpeed: 0.9
+      _sunPitch: 50
+      _sunYawOffset: 15
     _dayLight:
       _sun: {r: 1, g: 1, b: 1, a: 1}
       _sunIntensity: 0.707

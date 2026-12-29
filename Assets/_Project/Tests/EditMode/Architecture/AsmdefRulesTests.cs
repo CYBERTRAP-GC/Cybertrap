@@ -15,6 +15,7 @@ namespace Cybertrap.Tests.EditMode.Architecture
         private const string TestsPrefix = "Cybertrap.Tests.";
         private const string ScreensPrefix = "Cybertrap.Screens.";
         private const string SandboxPrefix = "Cybertrap.Sandbox.";
+        private const string EditorSuffix = ".Editor";
         private const string AppModule = "Cybertrap.App";
         private const string CoreModule = "Cybertrap.Core";
         private const string ContentModule = "Cybertrap.Content";
@@ -57,6 +58,15 @@ namespace Cybertrap.Tests.EditMode.Architecture
         private static bool TryGetAllowed(string module, out string[] allowed)
         {
             allowed = null;
+            // The editor tools of a screen also see their own screen.
+            if (module.StartsWith(ScreensPrefix, StringComparison.Ordinal)
+                && module.EndsWith(EditorSuffix, StringComparison.Ordinal))
+            {
+                string screen = module.Substring(0, module.Length - EditorSuffix.Length);
+                allowed = new[] { CoreModule, "Cybertrap.UI", screen };
+                return true;
+            }
+
             if (module.StartsWith(ScreensPrefix, StringComparison.Ordinal)
                 || module.StartsWith(SandboxPrefix, StringComparison.Ordinal))
             {

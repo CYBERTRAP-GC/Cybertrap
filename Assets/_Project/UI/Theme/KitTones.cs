@@ -23,6 +23,7 @@ namespace Cybertrap.UI.Theme
         [SerializeField] private Color _counter;
         [SerializeField] private Color _skin;
         [SerializeField] private Color _clothing;
+        [SerializeField] private Color _floorSector;
 
         public Color Floor => _floor;
 
@@ -48,5 +49,8 @@ namespace Cybertrap.UI.Theme
         public Color Skin => _skin;
 
         public Color Clothing => _clothing;
+
+        /// <summary>The floor under the desks of one zone, so that zones read apart (US17).</summary>
+        public Color FloorSector => _floorSector;
     }
 }

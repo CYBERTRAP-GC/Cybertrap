@@ -5,8 +5,8 @@ using UnityEngine;
 namespace Cybertrap.Screens.Floors3D
 {
     /// <summary>
-    /// The renderers of one desk. A desk stands for a group of hosts (ADR 0004): there is one of these per
-    /// desk, never one object per simulated host.
+    /// The renderers of one desk or server rack. A desk stands for a group of hosts (ADR 0004): there is one
+    /// of these per desk, never one object per simulated host. A rack has no floor tile.
     /// </summary>
     [Serializable]
     public sealed class DeskView
@@ -35,6 +35,11 @@ namespace Cybertrap.Screens.Floors3D
 
         public string HostName => _hostName;
 
+        public bool HasTile => _tile != null;
+
+        /// <summary>The name is player text: the screen sets it from the language tables.</summary>
+        public void SetName(string hostName) => _hostName = hostName;
+
         public HostState State => _state;
 
         public bool BadgeShown => _badge.enabled;
@@ -51,9 +56,13 @@ namespace Cybertrap.Screens.Floors3D
             _state = state;
             var index = (uint)state;
             _screen.SetShaderUserValue(index);
-            _tile.SetShaderUserValue(index);
             _badge.SetShaderUserValue(index);
-            _tile.enabled = state != HostState.Healthy;
+            if (_tile != null)
+            {
+                _tile.SetShaderUserValue(index);
+                _tile.enabled = state != HostState.Healthy;
+            }
+
             _badge.enabled = showHealthyBadge || state != HostState.Healthy;
             if (_reaction != null)
             {
