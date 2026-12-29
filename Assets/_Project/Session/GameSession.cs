@@ -10,6 +10,7 @@ using Cybertrap.Core.Randomness;
 using Cybertrap.Core.State;
 using Cybertrap.Simulation.Alerts;
 using Cybertrap.Simulation.Hosts;
+using Cybertrap.Simulation.Propagation;
 
 namespace Cybertrap.Session
 {
@@ -44,13 +45,16 @@ namespace Cybertrap.Session
             _desk = new AlertDesk(setup.Catalog, setup.Model.Hosts.Count, _events);
             var automaton = new HostAutomaton(_hosts, _events);
             _suspicion = new HostSuspicion(_desk, _events, automaton, _hosts);
-            _hostStateAlerts = new HostStateAlerts(_events, setup.Script.AlertByHostState, _desk);
+            _hostStateAlerts = new HostStateAlerts(
+                _events, setup.Script.AlertByHostState, _desk, setup.Model.Hosts,
+                setup.Propagation.DetectionAlertsPerVlan);
             var scenario = new ScriptedScenarioSystem(setup.Script, setup.Clock.StepsPerGameSecond, _desk, automaton);
             ClockCommands.Register(Commands, Clock, setup.TeamMode);
             AlertCommands.Register(Commands, _desk, _suspicion);
             _loop.AddSystem(SimulationPhase.ScenarioTriggers, scenario);
             _state = new GameState(Clock, random, Commands, _events);
             AddStateParts(scenario);
+            AddPropagation(setup, automaton);
         }
 
         public ItModel Model { get; }
@@ -108,6 +112,22 @@ namespace Cybertrap.Session
         {
             _hostStateAlerts.Dispose();
             _suspicion.Dispose();
+        }
+
+        // The compromised hosts are followed first, so the spread sees what has just been infected.
+        private void AddPropagation(SessionSetup setup, HostAutomaton automaton)
+        {
+            int stepsPerGameSecond = setup.Clock.StepsPerGameSecond;
+            var links = new LinkStates(setup.Model.Network.Links.Count);
+            var compromise = new CompromiseSystem(
+                setup.Model, setup.Propagation, stepsPerGameSecond, _hosts, automaton);
+            var spread = new SpreadSystem(
+                setup.Model, setup.Propagation, stepsPerGameSecond, _hosts, automaton, links, compromise);
+            _loop.AddSystem(SimulationPhase.Propagation, compromise);
+            _loop.AddSystem(SimulationPhase.Propagation, spread);
+            _state.Add(StatePart.Of<CompromiseState>(
+                SessionStateKeys.Compromise, compromise.Capture, compromise.Restore));
+            _state.Add(StatePart.Of<LinkStatesState>(SessionStateKeys.Links, links.Capture, links.Restore));
         }
 
         private void AddStateParts(ScriptedScenarioSystem scenario)

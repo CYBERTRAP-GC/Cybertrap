@@ -72,6 +72,7 @@ Option 2 for reach, option 1 for the draw, option 2 for the price, option 1 for 
 - An isolated host neither spreads nor gets infected.
 - An infected host becomes encrypted after a delay drawn between the two bounds. An encrypted host keeps spreading until it is isolated.
 - Isolating a host also stops its pending encryption, because the host automaton (T020) has no transition from isolated to encrypted. This is generous compared with reality.
+- The alerts the engine raises on its own (US25): an encryption at once, an infection only when an EDR detects it. One VLAN gets at most `detectionAlertsPerVlan` alerts of each kind, so that a spreading attack does not drown the SOC feed.
 
 ### Stock price (T039)
 

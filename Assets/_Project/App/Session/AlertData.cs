@@ -3,6 +3,7 @@ using Cybertrap.Content.Schema;
 using Cybertrap.Core.Alerts;
 using Cybertrap.Core.Clock;
 using Cybertrap.Core.Model;
+using Cybertrap.Core.Propagation;
 using Cybertrap.Session;
 using UnityEngine;
 
@@ -24,7 +25,8 @@ namespace Cybertrap.App.Session
 
         public AlertScript Script { get; }
 
-        public SessionSetup NewSetup(ClockSettings clock, ulong seed, bool teamMode)
+        public SessionSetup NewSetup(
+            ClockSettings clock, PropagationSettings propagation, ulong seed, bool teamMode)
         {
             return new SessionSetup
             {
@@ -32,6 +34,7 @@ namespace Cybertrap.App.Session
                 Catalog = Catalog,
                 Script = Script,
                 Clock = clock,
+                Propagation = propagation,
                 Seed = seed,
                 TeamMode = teamMode,
             };

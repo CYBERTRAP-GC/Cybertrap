@@ -7,5 +7,7 @@ namespace Cybertrap.Session
         public const string Alerts = "alerts";
         public const string Suspicion = "suspicion";
         public const string Scenario = "scenario";
+        public const string Compromise = "compromise";
+        public const string Links = "links";
     }
 }

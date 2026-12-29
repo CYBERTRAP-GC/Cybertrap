@@ -11,5 +11,6 @@
   "encryptionDelayMaxGameSeconds": 1800,
   "edrAlertChancePercent": 70,
   "edrAlertDelayMinGameSeconds": 120,
-  "edrAlertDelayMaxGameSeconds": 600
+  "edrAlertDelayMaxGameSeconds": 600,
+  "detectionAlertsPerVlan": 3
 }

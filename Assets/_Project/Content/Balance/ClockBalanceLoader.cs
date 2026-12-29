@@ -25,27 +25,10 @@ namespace Cybertrap.Content.Balance
                 return BalanceLoadResult<ClockSettings>.Failure(errors);
             }
 
-            ClockSettings settings = Build(merged, Label(file, overlays), errors);
+            ClockSettings settings = Build(merged, BalanceDocument.Label(file, overlays), errors);
             return settings != null
                 ? BalanceLoadResult<ClockSettings>.Success(settings)
                 : BalanceLoadResult<ClockSettings>.Failure(errors);
-        }
-
-        // Once overlays are merged an error can come from any of them, so say so.
-        private static string Label(BalanceSource file, IReadOnlyList<BalanceSource> overlays)
-        {
-            if (overlays == null || overlays.Count == 0)
-            {
-                return file.Name;
-            }
-
-            var names = new List<string>();
-            foreach (BalanceSource overlay in overlays)
-            {
-                names.Add(overlay.Name);
-            }
-
-            return $"{file.Name} (with {string.Join(", ", names)})";
         }
 
         private static ClockSettings Build(JObject merged, string label, List<string> errors)

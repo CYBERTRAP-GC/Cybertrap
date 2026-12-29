@@ -48,15 +48,34 @@ namespace Cybertrap.Tests.EditMode.Alerts
             Assert.That(_desk.Count, Is.EqualTo(0));
         }
 
+        // Two VLANs of two hosts.
+        private static List<Host> Hosts()
+        {
+            var hosts = new List<Host>();
+            for (int i = 0; i < HostCount; i++)
+            {
+                hosts.Add(new Host(
+                    i, "host-" + i, 0, i / 2, 0, HostRole.Workstation, Array.Empty<int>(), false, false));
+            }
+
+            return hosts;
+        }
+
+        private HostStateAlerts StateAlerts(HostState state, int maxPerVlan = HostCount)
+        {
+            var byState = new Dictionary<HostState, string> { { state, AlertSample.Attack } };
+            return new HostStateAlerts(_events, byState, _desk, Hosts(), maxPerVlan);
+        }
+
         [Test]
         public void HostStateAlerts_NamedState_RaisesItsAlertAtTheStepOfTheChange()
         {
             var automaton = new HostAutomaton(new HostTable(HostCount), _events);
-            var byState = new Dictionary<HostState, string> { { HostState.Infected, AlertSample.Attack } };
-            using var alerts = new HostStateAlerts(_events, byState, _desk);
+            using HostStateAlerts alerts = StateAlerts(HostState.Encrypted);
 
             automaton.TryApply(2, HostTrigger.Infect);
-            _events.Flush(7);
+            automaton.TryApply(2, HostTrigger.Encrypt);
+            _events.FlushUntilEmpty(7);
 
             Assert.That(_desk.Count, Is.EqualTo(1));
             Assert.That(_desk.At(0).HostIndex, Is.EqualTo(2));
@@ -64,18 +83,53 @@ namespace Cybertrap.Tests.EditMode.Alerts
         }
 
         [Test]
+        public void HostStateAlerts_Infection_IsToldOnlyOnceDetected()
+        {
+            var automaton = new HostAutomaton(new HostTable(HostCount), _events);
+            using HostStateAlerts alerts = StateAlerts(HostState.Infected);
+            automaton.TryApply(2, HostTrigger.Infect);
+            _events.FlushUntilEmpty(1);
+            Assert.That(_desk.Count, Is.Zero);
+
+            _events.Publish(new InfectionDetected(2));
+            _events.FlushUntilEmpty(2);
+
+            Assert.That(_desk.Count, Is.EqualTo(1));
+            Assert.That(_desk.At(0).HostIndex, Is.EqualTo(2));
+        }
+
+        [Test]
+        public void HostStateAlerts_SameVlan_StopsAtTheCap()
+        {
+            using HostStateAlerts alerts = StateAlerts(HostState.Infected, maxPerVlan: 1);
+
+            for (int host = 0; host < HostCount; host++)
+            {
+                _events.Publish(new InfectionDetected(host));
+            }
+
+            _events.FlushUntilEmpty(1);
+
+            Assert.That(_desk.Count, Is.EqualTo(2));
+            Assert.That(_desk.At(0).HostIndex, Is.EqualTo(0));
+            Assert.That(_desk.At(1).HostIndex, Is.EqualTo(2));
+        }
+
+        [Test]
         public void HostStateAlerts_ReleaseFromIsolationOrDisposed_RaisesNothing()
         {
             var automaton = new HostAutomaton(new HostTable(HostCount), _events);
-            var byState = new Dictionary<HostState, string> { { HostState.Infected, AlertSample.Attack } };
-            var alerts = new HostStateAlerts(_events, byState, _desk);
+            HostStateAlerts alerts = StateAlerts(HostState.Encrypted);
             automaton.TryApply(2, HostTrigger.Infect);
+            automaton.TryApply(2, HostTrigger.Encrypt);
             automaton.TryApply(2, HostTrigger.Isolate);
             automaton.TryApply(2, HostTrigger.Release);
-            _events.Flush(1);
+            _events.FlushUntilEmpty(1);
             alerts.Dispose();
             automaton.TryApply(3, HostTrigger.Infect);
-            _events.Flush(2);
+            automaton.TryApply(3, HostTrigger.Encrypt);
+            _events.Publish(new InfectionDetected(3));
+            _events.FlushUntilEmpty(2);
 
             Assert.That(_desk.Count, Is.EqualTo(1));
         }
