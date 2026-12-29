@@ -25,6 +25,13 @@ namespace Cybertrap.App.Session
         {
             _game = game;
             _logSnapshots = options.LogSnapshots;
+
+            // The others wait for this machine: a team game goes on when its window loses the focus.
+            if (options.Mode != NetworkMode.Solo)
+            {
+                Application.runInBackground = true;
+            }
+
             if (options.Mode == NetworkMode.Host)
             {
                 _transport = NgoTransport.Listen(options.Port);
