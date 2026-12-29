@@ -33,6 +33,52 @@ namespace Cybertrap.Simulation.Alerts
 
         public int Revision { get; private set; }
 
+        public AlertDeskState Capture()
+        {
+            var state = new AlertDeskState { Alerts = new List<SavedAlert>(_entries.Count) };
+            for (int i = 0; i < _entries.Count; i++)
+            {
+                AlertEntry entry = _entries[i];
+                state.Alerts.Add(new SavedAlert
+                {
+                    Alert = entry.AlertId,
+                    Host = entry.HostIndex,
+                    Step = entry.Step,
+                    Verdict = _verdicts[i],
+                });
+            }
+
+            return state;
+        }
+
+        /// <summary>Takes a captured feed back. It publishes nothing; <see cref="Revision"/> moves so screens redraw.</summary>
+        public void Restore(AlertDeskState state)
+        {
+            if (state?.Alerts == null)
+            {
+                throw new ArgumentException("no alert list", nameof(state));
+            }
+
+            foreach (SavedAlert saved in state.Alerts)
+            {
+                if (saved == null || !_catalog.Contains(saved.Alert) || !IsHost(saved.Host)
+                    || !Enum.IsDefined(typeof(AlertVerdict), saved.Verdict))
+                {
+                    throw new ArgumentException("a saved alert does not fit this game", nameof(state));
+                }
+            }
+
+            _entries.Clear();
+            _verdicts.Clear();
+            foreach (SavedAlert saved in state.Alerts)
+            {
+                _entries.Add(new AlertEntry(_entries.Count + 1, saved.Alert, saved.Host, saved.Step));
+                _verdicts.Add(saved.Verdict);
+            }
+
+            Revision++;
+        }
+
         public AlertEntry At(int index)
         {
             return _entries[index];
@@ -75,7 +121,7 @@ namespace Cybertrap.Simulation.Alerts
                 throw new ArgumentException($"Unknown alert id '{alertId}'.", nameof(alertId));
             }
 
-            if (hostIndex != AlertRaised.NoHost && (hostIndex < 0 || hostIndex >= _hostCount))
+            if (!IsHost(hostIndex))
             {
                 throw new ArgumentOutOfRangeException(nameof(hostIndex), hostIndex, "unknown host");
             }
@@ -86,6 +132,11 @@ namespace Cybertrap.Simulation.Alerts
             Revision++;
             _events.Publish(new AlertRaised(entry.Number, alertId, hostIndex));
             return entry.Number;
+        }
+
+        private bool IsHost(int hostIndex)
+        {
+            return hostIndex == AlertRaised.NoHost || (hostIndex >= 0 && hostIndex < _hostCount);
         }
     }
 }

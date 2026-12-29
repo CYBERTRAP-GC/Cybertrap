@@ -32,6 +32,46 @@ namespace Cybertrap.Simulation.Hosts
             return _states[hostIndex];
         }
 
+        public HostTableState Capture()
+        {
+            var state = new HostTableState
+            {
+                States = new byte[Count],
+                StatesBeforeIsolation = new byte[Count],
+            };
+            for (int i = 0; i < Count; i++)
+            {
+                state.States[i] = (byte)_states[i];
+                state.StatesBeforeIsolation[i] = (byte)_statesBeforeIsolation[i];
+            }
+
+            return state;
+        }
+
+        /// <summary>Takes a captured table back. It publishes nothing: nothing happened to the hosts.</summary>
+        public void Restore(HostTableState state)
+        {
+            if (state?.States?.Length != Count || state.StatesBeforeIsolation?.Length != Count)
+            {
+                throw new ArgumentException($"the saved hosts are not the {Count} of this model", nameof(state));
+            }
+
+            for (int i = 0; i < Count; i++)
+            {
+                if (!Enum.IsDefined(typeof(HostState), (HostState)state.States[i])
+                    || !Enum.IsDefined(typeof(HostState), (HostState)state.StatesBeforeIsolation[i]))
+                {
+                    throw new ArgumentException($"host {i} has an unknown state", nameof(state));
+                }
+            }
+
+            for (int i = 0; i < Count; i++)
+            {
+                _states[i] = (HostState)state.States[i];
+                _statesBeforeIsolation[i] = (HostState)state.StatesBeforeIsolation[i];
+            }
+        }
+
         internal HostState StateBeforeIsolation(int hostIndex)
         {
             CheckIndex(hostIndex);

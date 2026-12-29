@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Compiles the files of Assets/_Project/Session, which stay where Unity expects them. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../Assets/_Project/Session/**/*.cs" LinkBase="Session" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Cybertrap.Content/Cybertrap.Content.csproj" />
+    <ProjectReference Include="../Cybertrap.Core/Cybertrap.Core.csproj" />
+    <ProjectReference Include="../Cybertrap.Simulation/Cybertrap.Simulation.csproj" />
+  </ItemGroup>
+</Project>

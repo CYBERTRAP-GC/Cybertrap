@@ -6,12 +6,10 @@ using Cybertrap.Content.Screens;
 using Cybertrap.Content.Text;
 using Cybertrap.Core.Clock;
 using Cybertrap.Core.Commands;
-using Cybertrap.Core.Events;
-using Cybertrap.Core.Loop;
-using Cybertrap.Core.Randomness;
 using Cybertrap.Core.Screens;
 using Cybertrap.Core.Text;
 using Cybertrap.Screens.Soc.View;
+using Cybertrap.Session;
 using Cybertrap.UI.Shell;
 using Cybertrap.UI.Theme;
 using UnityEngine;
@@ -20,12 +18,11 @@ namespace Cybertrap.App
 {
     /// <summary>
     /// The boot scene: it stays loaded for the whole game, runs the clock, draws the shared interface
-    /// and loads the screens on top of itself (decision D6). Its session holds the clock and the scripted
-    /// alerts; the game session replaces it.
+    /// and loads the screens on top of itself (decision D6). The game itself is in its session.
     /// </summary>
     public sealed class ShellBoot : MonoBehaviour
     {
-        // Nothing draws a random number yet, the loop still wants a generator.
+        // Nothing draws a random number yet. The new-game screen will choose it.
         private const ulong Seed = 1;
 
         // The solo player, until the lobby gives names and roles (T118).
@@ -51,8 +48,9 @@ namespace Cybertrap.App
         [Tooltip("Paint the interface with the crisis palette instead of the day palette.")]
         [SerializeField] private bool _crisisPalette;
 
-        private SimulationLoop _loop;
-        private AlertSession _alerts;
+        private GameSession _session;
+        private QuickSave _quickSave;
+        private TextTable _texts;
         private ScreenDirector _screens;
 
         private void Start()
@@ -70,34 +68,42 @@ namespace Cybertrap.App
 
         private void Update()
         {
-            _loop?.RunFrame(Time.unscaledDeltaTime);
+            if (_session == null)
+            {
+                return;
+            }
+
+            string notice = _quickSave.Tick();
+            if (notice != null)
+            {
+                _shell.ShowNotice(_texts.Get(notice));
+            }
+
+            _session.RunFrame(Time.unscaledDeltaTime);
             _screens?.Tick();
         }
 
         private void OnDestroy()
         {
-            _alerts?.Dispose();
+            _session?.Dispose();
         }
 
         private void Open(TextTable texts, ClockSettings settings, ScreenTable screenTable, AlertData data)
         {
-            var clock = new GameClock(settings);
-            var events = new EventBus();
-            var commands = new CommandBus(() => clock.StepCount);
-            ClockCommands.Register(commands, clock, _teamMode);
-            _loop = new SimulationLoop(clock, commands, events, new SimRandom(Seed));
-            _alerts = new AlertSession(data, _loop, events, commands, settings.StepsPerGameSecond);
+            _texts = texts;
+            _session = new GameSession(data.NewSetup(settings, Seed, _teamMode));
+            _quickSave = new QuickSave(_session, !_teamMode || _playerRole == ActorRole.Trainer);
 
             var acts = new OpeningAct();
             var context = new ShellContext
             {
                 Texts = texts,
-                Clock = clock,
+                Clock = _session.Clock,
                 Stock = new UnlistedStock(),
                 Acts = acts,
                 Screens = new ScreenNavigator(screenTable, acts, _playerRole, _teamMode),
                 NoticeSeconds = _theme.Shell.NoticeSeconds,
-                Commands = commands,
+                Commands = _session.Commands,
                 Actor = new Actor(_playerRole, PlayerId),
             };
             ShowInterface(context, data);
@@ -109,7 +115,7 @@ namespace Cybertrap.App
             _backgroundCamera.backgroundColor = palette.Night;
             _shell.Show(context, palette);
 
-            SocContext soc = _alerts.NewSocContext(context.Texts, context.Actor);
+            SocContext soc = SocContexts.Of(_session, context.Texts, context.Actor);
             var feeder = new ScreenFeeder(data.Model, context.Texts, _theme, palette, soc);
             _screens = new ScreenDirector(context.Screens, new ScreenStage(feeder.Feed), _shell, context.Texts);
         }

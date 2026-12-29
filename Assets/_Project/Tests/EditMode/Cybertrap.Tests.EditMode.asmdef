@@ -6,6 +6,7 @@
         "UnityEditor.TestRunner",
         "Cybertrap.Core",
         "Cybertrap.Simulation",
+        "Cybertrap.Session",
         "Cybertrap.Content",
         "Cybertrap.UI",
         "Cybertrap.UI.Editor",

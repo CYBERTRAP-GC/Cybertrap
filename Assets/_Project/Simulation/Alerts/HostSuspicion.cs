@@ -51,6 +51,24 @@ namespace Cybertrap.Simulation.Alerts
             }
         }
 
+        public HostSuspicionState Capture()
+        {
+            var flagged = new List<int>(_flagged);
+            flagged.Sort();
+            return new HostSuspicionState { Flagged = flagged };
+        }
+
+        public void Restore(HostSuspicionState state)
+        {
+            if (state?.Flagged == null)
+            {
+                throw new ArgumentException("no list of flagged hosts", nameof(state));
+            }
+
+            _flagged.Clear();
+            _flagged.UnionWith(state.Flagged);
+        }
+
         public void Dispose()
         {
             _subscription.Dispose();

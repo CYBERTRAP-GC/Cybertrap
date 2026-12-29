@@ -11,10 +11,12 @@ namespace Cybertrap.Core.Loop
     /// Runs the simulation. Each frame the session calls <see cref="RunFrame"/> with the real time that
     /// passed, and it does, in this order:
     /// <list type="number">
-    /// <item>runs the queued commands (they run between steps, so a paused clock can be resumed),</item>
+    /// <item>runs the queued commands (they run between steps, so a paused clock can be resumed) and delivers their events,</item>
     /// <item>asks the clock how many steps are due,</item>
-    /// <item>for each step: runs every system, phase by phase (see <see cref="SimulationPhase"/>), then delivers the events of the step in one batch.</item>
+    /// <item>for each step: runs every system, phase by phase (see <see cref="SimulationPhase"/>), then delivers the events of the step.</item>
     /// </list>
+    /// Events are delivered until none is left, so between two frames nothing is waiting and the game
+    /// can be saved.
     /// With the same seed and the same commands at the same steps, a run gives the same result.
     /// If a system throws, the exception goes to the caller and the steps still due in that frame are lost:
     /// the world is then in an unknown state, which is a bug to fix, not something to recover from.
@@ -84,6 +86,7 @@ namespace Cybertrap.Core.Loop
             {
                 _commands.ExecutePending();
                 long completed = _clock.StepCount;
+                _events.FlushUntilEmpty(completed);
                 int steps = _clock.Advance(realSeconds);
                 for (int i = 1; i <= steps; i++)
                 {
@@ -110,7 +113,7 @@ namespace Cybertrap.Core.Loop
                 }
             }
 
-            _events.Flush(step);
+            _events.FlushUntilEmpty(step);
         }
     }
 }

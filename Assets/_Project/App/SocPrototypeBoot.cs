@@ -3,11 +3,9 @@ using Cybertrap.Content.Balance;
 using Cybertrap.Content.Text;
 using Cybertrap.Core.Clock;
 using Cybertrap.Core.Commands;
-using Cybertrap.Core.Events;
-using Cybertrap.Core.Loop;
-using Cybertrap.Core.Randomness;
 using Cybertrap.Core.Text;
 using Cybertrap.Screens.Soc.View;
+using Cybertrap.Session;
 using Cybertrap.UI.Theme;
 using UnityEngine;
 
@@ -15,11 +13,11 @@ namespace Cybertrap.App
 {
     /// <summary>
     /// Opens the SOC screen prototype (T023) on its own, without the boot scene: loads the data files and
-    /// runs the alert session on the real clock and event bus.
+    /// runs a game session on them.
     /// </summary>
     public sealed class SocPrototypeBoot : MonoBehaviour
     {
-        // The prototype draws no random number yet, the loop still wants a generator.
+        // The prototype draws no random number yet.
         private const ulong Seed = 1;
 
         // The solo player, until the lobby gives names and roles (T118).
@@ -36,8 +34,7 @@ namespace Cybertrap.App
         [Tooltip("Paint the screen with the crisis palette instead of the day palette.")]
         [SerializeField] private bool _crisisPalette = true;
 
-        private SimulationLoop _loop;
-        private AlertSession _alerts;
+        private GameSession _session;
 
         private void Start()
         {
@@ -53,22 +50,18 @@ namespace Cybertrap.App
 
         private void Update()
         {
-            _loop?.RunFrame(Time.unscaledDeltaTime);
+            _session?.RunFrame(Time.unscaledDeltaTime);
         }
 
         private void OnDestroy()
         {
-            _alerts?.Dispose();
+            _session?.Dispose();
         }
 
         private void Open(AlertData data, TextTable texts, ClockSettings settings)
         {
-            var clock = new GameClock(settings);
-            var events = new EventBus();
-            var commands = new CommandBus(() => clock.StepCount);
-            _loop = new SimulationLoop(clock, commands, events, new SimRandom(Seed));
-            _alerts = new AlertSession(data, _loop, events, commands, settings.StepsPerGameSecond);
-            SocContext context = _alerts.NewSocContext(texts, new Actor(ActorRole.SocAnalyst, PlayerId));
+            _session = new GameSession(data.NewSetup(settings, Seed, false));
+            SocContext context = SocContexts.Of(_session, texts, new Actor(ActorRole.SocAnalyst, PlayerId));
             _screen.Show(context, _crisisPalette ? _theme.Crisis : _theme.Day);
         }
     }
