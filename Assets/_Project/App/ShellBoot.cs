@@ -1,3 +1,4 @@
+using System;
 using Cybertrap.App.Placeholders;
 using Cybertrap.App.Screens;
 using Cybertrap.App.Session;
@@ -9,6 +10,7 @@ using Cybertrap.Core.Text;
 using Cybertrap.Screens.Floors3D;
 using Cybertrap.Screens.Soc.View;
 using Cybertrap.Session;
+using Cybertrap.Session.Network;
 using Cybertrap.UI.Shell;
 using Cybertrap.UI.Theme;
 using UnityEngine;
@@ -50,6 +52,7 @@ namespace Cybertrap.App
         [SerializeField] private bool _crisisPalette;
 
         private GameSession _session;
+        private TeamLink _link;
         private QuickSave _quickSave;
         private TextTable _texts;
         private ScreenDirector _screens;
@@ -60,11 +63,32 @@ namespace Cybertrap.App
             BalanceData balance = BalanceData.Load(_clockFile, _propagationFile, _economyFile, this);
             ScreenTableLoadResult screens = ScreenTableLoader.Load(_screenFile.text);
             AlertData alerts = AlertData.Load(_itModelFile, _alertFile, _alertScriptFile, this);
+            NetworkLaunchOptions network = ReadNetworkOptions();
             if (LoadErrors.Check(_textFile, texts.Errors, this) & LoadErrors.Check(_screenFile, screens.Errors, this)
                 & balance != null & alerts != null)
             {
-                Open(texts.Table, alerts.NewSetup(balance, Seed, _teamMode), screens.Table, alerts);
+                Open(texts.Table, alerts.NewSetup(balance, Seed, _teamMode));
+                _link = TeamLink.Open(_session, network);
+                ShowInterface(NewContext(texts.Table, screens.Table), alerts);
             }
+        }
+
+        // A team game is asked for on the command line until the lobby exists (T118).
+        private NetworkLaunchOptions ReadNetworkOptions()
+        {
+            NetworkLaunchOptions options = NetworkLaunchOptions.Parse(Environment.GetCommandLineArgs(), out string error);
+            if (error != null)
+            {
+                Debug.LogError(error);
+            }
+
+            if (options.Mode != NetworkMode.Solo)
+            {
+                _teamMode = true;
+                _playerRole = options.Role;
+            }
+
+            return options;
         }
 
         private void Update()
@@ -74,40 +98,54 @@ namespace Cybertrap.App
                 return;
             }
 
-            string notice = _quickSave.Tick();
-            if (notice != null)
+            Notify(_quickSave.Tick());
+            if (_link.RunsTheGame)
             {
-                _shell.ShowNotice(_texts.Get(notice));
+                _session.RunFrame(Time.unscaledDeltaTime);
             }
 
-            _session.RunFrame(Time.unscaledDeltaTime);
+            Notify(_link.Tick(Time.unscaledDeltaTime));
             _screens?.Tick();
+        }
+
+        private void Notify(string textKey)
+        {
+            if (textKey != null)
+            {
+                _shell.ShowNotice(_texts.Get(textKey));
+            }
         }
 
         private void OnDestroy()
         {
+            _link?.Dispose();
             _session?.Dispose();
         }
 
-        private void Open(TextTable texts, SessionSetup setup, ScreenTable screenTable, AlertData data)
+        private void Open(TextTable texts, SessionSetup setup)
         {
             _texts = texts;
             _session = new GameSession(setup);
             _quickSave = new QuickSave(_session, !_teamMode || _playerRole == ActorRole.Trainer);
+        }
 
+        private ShellContext NewContext(TextTable texts, ScreenTable screenTable)
+        {
             var acts = new OpeningAct();
-            var context = new ShellContext
+
+            // The trainer has no screen of their own: they follow every one.
+            bool keptToOneScreen = _teamMode && _playerRole != ActorRole.Trainer;
+            return new ShellContext
             {
                 Texts = texts,
                 Clock = _session.Clock,
                 Stock = _session.Stock,
                 Acts = acts,
-                Screens = new ScreenNavigator(screenTable, acts, _playerRole, _teamMode),
+                Screens = new ScreenNavigator(screenTable, acts, _playerRole, keptToOneScreen),
                 NoticeSeconds = _theme.Shell.NoticeSeconds,
-                Commands = _session.Commands,
+                Commands = _link.Commands,
                 Actor = new Actor(_playerRole, PlayerId),
             };
-            ShowInterface(context, data);
         }
 
         private void ShowInterface(ShellContext context, AlertData data)
@@ -117,6 +155,7 @@ namespace Cybertrap.App
             _shell.Show(context, palette);
 
             SocContext soc = SocContexts.Of(_session, context.Texts, context.Actor);
+            soc.Commands = _link.Commands;
             var floors = new FloorsContext { Model = data.Model, Texts = context.Texts, Hosts = _session.Hosts };
             var feeder = new ScreenFeeder(data.Model, context.Texts, _theme, palette, soc, floors);
             _screens = new ScreenDirector(context.Screens, new ScreenStage(feeder.Feed), _shell, context.Texts);

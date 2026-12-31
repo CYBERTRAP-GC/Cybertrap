@@ -327,7 +327,7 @@ public sealed class HostTable {
       <tr><td><code>Cybertrap.Scenario</code></td><td>Act sequencer, triggers, dialogue glue</td><td>Core</td></tr>
       <tr><td><code>Cybertrap.Economy</code></td><td>Stock model, budget, score, end conditions</td><td>Core</td></tr>
       <tr><td><code>Cybertrap.Content</code></td><td>Loading and checking data files, the text table</td><td>Core</td></tr>
-      <tr><td><code>Cybertrap.Session</code></td><td>Local session, network session, recorder, save and load</td><td>Core, Simulation, Scenario, Economy, Content</td></tr>
+      <tr><td><code>Cybertrap.Session</code></td><td>Local session, host and player sides of a team game, recorder, save and load</td><td>Core, Simulation, Scenario, Economy, Content</td></tr>
       <tr><td><code>Cybertrap.UI</code></td><td>Theme, shared components, HUD</td><td>Core</td></tr>
       <tr><td><code>Cybertrap.Screens.*</code></td><td>One assembly per screen: Floors3D, NetworkMap, Soc, CrisisCell, Debrief</td><td>Core, UI, and the session interface only</td></tr>
       <tr><td><code>Cybertrap.App</code></td><td>Boot scene, wiring, settings, audio</td><td>Everything</td></tr>
@@ -336,7 +336,7 @@ public sealed class HostTable {
     </tbody>
   </table></div>
   <p>Two consequences are worth stating. The three rule modules do not know each other: the scenario raises an alert by submitting a command with the system as actor, and the economy reacts to events like any screen. Screens do not know each other either: "open this flow in the Network screen" is a navigation request sent through the interface layer.</p>
-  <p>This adds three folders to the list in <code>CONVENTIONS.md</code>: <code>Session</code>, <code>Content</code> and <code>App</code>. <code>Multiplayer</code> would then hold only the network transport and the network session.</p>
+  <p>This adds three folders to the list in <code>CONVENTIONS.md</code>: <code>Session</code>, <code>Content</code> and <code>App</code>. <code>Multiplayer</code> holds only the network transport; the host and player sides of a team game are in <code>Session</code>, where they are tested without the engine.</p>
 
   <h2 id="session">Solo, one PC, network</h2>
   <p>Screens talk to the game through one small interface. They do not know whether the game is running here or on another machine.</p>
@@ -351,10 +351,10 @@ public sealed class HostTable {
     <tbody>
       <tr><td>Solo</td><td>A local session. One player holds all five roles, at a slower tempo.</td><td>Nothing else. Needed for the vertical slice (S4) and the solo alpha (S8).</td></tr>
       <tr><td>Team on one PC (US54)</td><td>The same local session, with one view per role. This is the GDD's fallback if the network mode fails.</td><td>Filtering what each role sees, which the network mode needs anyway.</td></tr>
-      <tr><td>Team on a network (US52, US53)</td><td>One machine, the host, runs the simulation. Other players send commands and receive events. A player who joins or reconnects (US55) receives a full snapshot, in the same format as a save file.</td><td>A transport and a few message types. Prototype in S3 (T041), full mode from S9 (T118, T119).</td></tr>
+      <tr><td>Team on a network (US52, US53)</td><td>One machine, the host, runs the simulation. Other players send commands and get the game back as a snapshot, in the same format as a save file: on joining (US55), then a few times a second while it changes. Event batches are not sent yet.</td><td><code>ITransport</code>, <code>HostSession</code> and <code>ClientSession</code>; Netcode for GameObjects behind the transport. Prototype in S3 (T041), full mode from S9 (T118, T119).</td></tr>
     </tbody>
   </table></div>
-  <p>Because the simulation is not made of GameObjects, a framework that replicates GameObjects fits badly. The lighter route is to use a transport as a pipe and send our own three kinds of message: commands, events, snapshots. See decision D4. The network mode is for a local network only: no Internet play and no relay server (record 0003).</p>
+  <p>Because the simulation is not made of GameObjects, a framework that replicates GameObjects fits badly. The lighter route is to use a transport as a pipe and send our own messages: join, commands, snapshots. See decision D4 and record 0008. The network mode is for a local network only: no Internet play and no relay server (record 0003).</p>
   <p>In team mode a player sees only the screen of their role, so the navigation keys 1 to 4 are turned off and the state view is filtered per role. The Crisis cell screen is shared by the crisis lead and the communication role (record 0003).</p>
 
   <h2 id="save">Saving, replay and the debrief</h2>

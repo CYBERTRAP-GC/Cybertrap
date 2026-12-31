@@ -28,7 +28,7 @@ namespace Cybertrap.UI.Shell
         /// <summary>From the theme: how long a notice stays, in real seconds.</summary>
         public float NoticeSeconds { get; set; }
 
-        public CommandBus Commands { get; set; }
+        public ICommandChannel Commands { get; set; }
 
         /// <summary>Who plays in front of this screen.</summary>
         public Actor Actor { get; set; }

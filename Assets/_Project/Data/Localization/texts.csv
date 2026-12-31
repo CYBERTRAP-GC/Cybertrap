@@ -108,3 +108,8 @@ floors.turn_left,Pivoter à gauche
 floors.turn_right,Pivoter à droite
 floors.whole_floor,Vue d'ensemble
 floors.help,Clic : choisir · second clic : zoomer · molette · glisser · A / E : pivoter · Tab : changer de site · F : vue d'ensemble
+team.joined,Connecté à la partie
+team.lost,Connexion perdue : nouvelle tentative
+team.failed,Impossible de rejoindre la partie
+team.player.joined,Un joueur a rejoint la partie
+team.player.left,Un joueur a quitté la partie

@@ -62,11 +62,22 @@ Test for T041: one trainer PC and two client PCs on a real local network.
 
 | # | Criterion | Result |
 | -- | --------- | ------ |
-| 1 | Full snapshot at 3,000 hosts: size and transfer time, within a limit to set after the first measure | to fill |
-| 2 | A client joins mid-game and shows the same state as the host | to fill |
-| 3 | Ten minutes of play without desynchronisation | to fill |
-| 4 | A client disconnects and reconnects, the game continues | to fill |
+| 1 | Full snapshot at 3,000 hosts: size and transfer time, within a limit to set after the first measure | 28 KB of text at the start, 54 KB once the whole network has fallen; 0.5 to 20 KB once compressed. Writing and loading it take 2 to 9 ms each outside the engine, not measured in the player. Transfer time on a LAN: to measure |
+| 2 | A client joins mid-game and shows the same state as the host | Met on one PC |
+| 3 | Ten minutes of play without desynchronisation | Met on one PC over an 11 minute game covering the whole outbreak, with two players one after the other (4.5 and 5.5 minutes): 2,392 snapshots applied, each identical to the host's |
+| 4 | A client disconnects and reconnects, the game continues | Met on one PC: a client closed and started again, and a client that reconnected by itself after the host restarted |
 | 5 | Days really spent, against the 2 planned | to fill |
+
+These results come from a Windows player of the prototype run several times on a single PC (host and up to two clients on the loopback address). The test on a real local network with three PCs is still to run.
+
+What the prototype settled while it was built (Netcode for GameObjects 2.14.0):
+
+- The clients get the whole snapshot again, up to four times a second while the game changes. No event batch is sent: there is nothing to serialise per event and a client cannot drift, at a cost of 80 KB/s per player in the worst case. T053 keeps event batches open if traffic, sounds or animations ask for them.
+- The interface is simpler than planned above: `ITransport` only sends bytes, and `Session` defines the messages (join, refusal, snapshot, command).
+- The trainer PC runs a server without a local client: the trainer plays on the local session.
+- A player whose machine dies without closing the connection is noticed after about 30 s (transport timeout); the game goes on meanwhile.
+- A client sends commands and the host runs them under the role given on joining, whatever the message says.
+- Until the lobby exists (T118), a team game is started from the command line: `-host`, or `-join <address> -role <role>`, with `-netport` and `-netlog`.
 
 If the criteria fail with the first library, try the other one. T053 then decides: go, or fall back to one PC.
 

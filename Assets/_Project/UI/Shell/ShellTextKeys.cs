@@ -21,6 +21,12 @@ namespace Cybertrap.UI.Shell
         public const string GameLoaded = "load.done";
         public const string GameNotLoaded = "load.failed";
 
+        public const string TeamJoined = "team.joined";
+        public const string TeamLost = "team.lost";
+        public const string TeamFailed = "team.failed";
+        public const string PlayerJoined = "team.player.joined";
+        public const string PlayerLeft = "team.player.left";
+
         private const string ActNamePrefix = "act.";
 
         public static string ActName(int act)
